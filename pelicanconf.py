@@ -1,6 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*- #
 from __future__ import unicode_literals
+import sys
+reload(sys)
+sys.setdefaultencoding("utf-8")
 
 AUTHOR = u'Michal Parusinski'
 SITENAME = u'Michal Parusinski - Personal Site'
@@ -11,6 +14,7 @@ PATH = 'content'
 TIMEZONE = 'Europe/Paris'
 
 DEFAULT_LANG = u'en'
+LOCALE = "en_US.UTF-8"
 
 # Feed generation is usually not desired when developing
 FEED_ALL_ATOM = None
@@ -35,4 +39,4 @@ DELETE_OUTPUT_DIRECTORY = False
 # Uncomment following line if you want document-relative URLs when developing
 #RELATIVE_URLS = True
 
-THEME = "/home/michalparusinski/Dev/pelican-themes/aboutwilson"
+THEME = "/home/michalparusinski/Dev/pelican-themes/Flex"
