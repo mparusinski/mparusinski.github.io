@@ -8,6 +8,7 @@ sys.setdefaultencoding("utf-8")
 AUTHOR = u'Michal Parusinski'
 SITENAME = u'Michal Parusinski - Personal Site'
 SITEURL = ''
+SITELOGO = SITEURL + '/images/profile.jpg'
 
 PATH = 'content'
 
@@ -22,6 +23,11 @@ CATEGORY_FEED_ATOM = None
 TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
+
+EXTRA_PATH_METADATA = {
+    'extra/robots.txt': { 'path': 'robots.txt' }
+}
+STATIC_PATH = ['extra/robots.txt']
 
 # Blogroll
 # LINKS = (('Pelican', 'http://getpelican.com/'),
