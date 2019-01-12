@@ -15,4 +15,4 @@ Strasbourg. Il aime aussi jouer au go, pratiquer des arts martiaux et
 apprendre des langues.
 
 `Cirriculum Vitae
-[FRANCAIS] <http://michal.parusinski.me/wp-content/uploads/2018/01/cv_10-1.pdf>`__
+[FRANCAIS] <https://www.dropbox.com/s/j1ck66vplwcx68n/cv_10.pdf?dl=0>`__
