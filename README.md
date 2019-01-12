@@ -42,6 +42,17 @@ python -m pelican.server
 cd ..
 ```
 
+# Updating the pages
+
+```sh
+cd output
+git checkout master
+git pull origin master
+# ADD stuff
+git commit -m "Commit name"
+git push origin master
+```
+
 # References
 
 1. [https://rsip22.github.io/blog/create-a-blog-with-pelican-and-github-pages.html](https://rsip22.github.io/blog/create-a-blog-with-pelican-and-github-pages.html)
