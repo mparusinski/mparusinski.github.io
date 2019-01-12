@@ -51,6 +51,7 @@ git pull origin master
 # ADD stuff
 git commit -m "Commit name"
 git push origin master
+cd ../
 ```
 
 # References
