@@ -1,5 +1,13 @@
 # Setting up virtual environment
 
+Make sure you have Git LFS installed
+
+```sh
+sudo apt install git-lfs
+git lfs install
+git lfs fetch
+```
+
 Requires Python 2.7
 
 ```sh
