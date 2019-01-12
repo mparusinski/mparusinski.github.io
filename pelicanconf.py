@@ -7,8 +7,8 @@ sys.setdefaultencoding("utf-8")
 
 AUTHOR = u'Michal Parusinski'
 SITENAME = u'Michal Parusinski - Personal Site'
-SITEURL = ''
-SITELOGO = SITEURL + '/images/profile.jpg'
+SITEURL = 'mparusinski.github.io'
+SITELOGO = '/images/profile.jpg'
 GOOGLE_ANALYTICS = "UA-132336188-1"
 
 PATH = 'content'
