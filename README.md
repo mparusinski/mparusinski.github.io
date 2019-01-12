@@ -9,7 +9,22 @@ source ./bin/activate
 pip install -r requirements.txt
 ```
 
+Themes need to be installed:
+
+```sh
+mkdir -p ~/Development
+pushd ~/Development
+git clone --recursive https://github.com/getpelican/pelican-themes
+popd
+```
+
 # Running Pelican server
+
+## Linux
+
+```sh
+./develop_server.sh start 8080
+```
 
 ## Windows
 
@@ -18,3 +33,7 @@ cd output
 python -m pelican.server
 cd ..
 ```
+
+# References
+
+1. [https://rsip22.github.io/blog/create-a-blog-with-pelican-and-github-pages.html](https://rsip22.github.io/blog/create-a-blog-with-pelican-and-github-pages.html)
