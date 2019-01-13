@@ -7,7 +7,8 @@ sys.setdefaultencoding("utf-8")
 
 AUTHOR = u'Michal Parusinski'
 SITENAME = u'Michal Parusinski - Personal Site'
-SITEURL = 'mparusinski.github.io'
+SITEURL = 'https://michal.parusinski.me' # To disable during dev
+# SITEURL = 'http://127.0.0.1:8080' # To enable for dev
 SITELOGO = '/images/profile.jpg'
 GOOGLE_ANALYTICS = "UA-132336188-1"
 
@@ -19,6 +20,9 @@ DEFAULT_LANG = u'en'
 LOCALE = "en_US.UTF-8"
 
 # Feed generation is usually not desired when developing
+FEED_ALL_RSS = 'feeds/all.rss.xml' # To disable during dev
+CATEGORY_FEED_RSS = 'feeds/%s.rss.xml' # To disable during dev
+
 FEED_ALL_ATOM = None
 CATEGORY_FEED_ATOM = None
 TRANSLATION_FEED_ATOM = None
@@ -35,10 +39,8 @@ STATIC_PATH = ['extra/robots.txt']
 #         ('Python.org', 'http://python.org/'),)
 
 # Social widget
-SOCIAL = (('Facebook',
-    'https://www.facebook.com/search/top/?q=Micha%C5%82%20Parusi%C5%84ski'),
-    ('LinkedIn', 'https://www.linkedin.com/in/michal-parusinski-b7b18458/'),
-    ('GitHub', 'https://github.com/mparusinski'),)
+SOCIAL = (('linkedin', 'https://www.linkedin.com/in/michal-parusinski-b7b18458/'),
+    	  ('github', 'https://github.com/mparusinski'),)
 
 DEFAULT_PAGINATION = 10
 
