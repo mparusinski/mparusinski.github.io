@@ -4,7 +4,7 @@ Pixel Pal (PART 2) : Gathering data for Pixel Pal
 :author: Michal Parusinski
 :category: Linux, HiDPI, PixelPal
 :slug: pixel-pal-gathering-data
-:status: draft
+:status: published
 
 Pixel Pal is a project I have started whose purpose is to bring new life to 
 old icon themes. Many old icon themes are in raster format and are not

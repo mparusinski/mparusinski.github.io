@@ -4,7 +4,7 @@ Pixel Pal (PART 1) : Adapting old icon themes for HiDPI screens
 :author: Michal Parusinski
 :category: Linux, HiDPI, PixelPal
 :slug: pixel-pal-adapting-old-icon-themes-for-hidpi-screens
-:status: draft
+:status: published
 
 I am starting a new open source project. The goal of this project
 is to solve a recurring issue with HiDPI support. The issues is that 
