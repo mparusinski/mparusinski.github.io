@@ -11,10 +11,9 @@ git lfs fetch
 Requires Python 2.7
 
 ```sh
-pip install virtualenv
-virtualenv -p /usr/bin/python .
-source ./bin/activate
-pip install -r requirements.txt
+conda env create -f environment.yml --name mparusinski-github-io-src
+conda develop . -n mparusinski-github-io-src
+conda activate mparusinski-github-io-src
 ```
 
 Themes need to be installed:

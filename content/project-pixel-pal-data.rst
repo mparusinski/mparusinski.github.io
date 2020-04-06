@@ -23,12 +23,9 @@ versions.
 Thankfully due to open source a lot of icons themes are available for which we
 have both. There are some requirements:
 
-1. The icon theme's licence needs to allow use theme to make a derivative
-   product. To be safe I will stick to open source licences.
-2. There needs to be enough data to teach a network. However I will
-   intentionally not get too much data to explore data augmentation techniques.
-3. Ability to split data well in various sets: training, validation, test and
-real world data
+1. The icon theme's licence needs to allow use theme to make a derivative product. To be safe I will stick to open source licences.
+2. There needs to be enough data to teach a network. However I will intentionally not get too much data to explore data augmentation techniques.
+3. Ability to split data well in various sets: training, validation, test and real world data
 
 Let me explain the splitting of the data a little more by using an analogy.
 Training a network is a bit like taking a course at university. You get
@@ -48,6 +45,7 @@ is done by splitting our real training data into a smaller training data set
 and a validation data set.
 
 So to recap we have :
+
 1. Training data : Use for training the network
 2. Validation data : Use for evaluating the training
 3. Test data : Use for evaluating the performance of the network

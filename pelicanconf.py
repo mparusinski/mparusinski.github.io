@@ -2,13 +2,14 @@
 # -*- coding: utf-8 -*- #
 from __future__ import unicode_literals
 import sys
+
 reload(sys)
 sys.setdefaultencoding("utf-8")
 
 AUTHOR = u'Michal Parusinski'
 SITENAME = u'Michal Parusinski - Personal Site'
 SITEURL = 'https://michal.parusinski.me' # To disable during dev
-# SITEURL = 'http://127.0.0.1:8000' # To enable for dev
+# SITEURL = 'http://127.0.0.1:8080' # To enable for dev
 SITELOGO = '/images/profile.jpg'
 GOOGLE_ANALYTICS = "UA-132336188-1"
 

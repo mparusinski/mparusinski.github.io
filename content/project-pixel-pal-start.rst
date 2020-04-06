@@ -1,5 +1,5 @@
 Pixel Pal (PART 1) : Adapting old icon themes for HiDPI screens
-######################################################
+###############################################################
 :date: 2020-01-27 18:46
 :author: Michal Parusinski
 :category: Linux, HiDPI, PixelPal
