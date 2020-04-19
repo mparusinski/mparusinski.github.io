@@ -1,4 +1,4 @@
-Pixel Pal (PART 3) : Measuring performance
+Pixel Pal (PART 3) : Measuring model quality
 #################################################
 :date: 2020-04-11 15:29
 :author: Michal Parusinski
@@ -17,7 +17,7 @@ This is the third article about this project. Here are the other two:
 1. `Part #1 Explaining the project <https://michal.parusinski.me/pixel-pal-adapting-old-icon-themes-for-hidpi-screens.html>`_.
 2. `Part #2 Building the dataset <https://michal.parusinski.me/pixel-pal-gathering-data.html>`_
 
-In this part I will be talking about metrics. Before going on about training
+In this part I will be talking about losses, metrics and targets. Before going on about training
 deep learning networks to up sample intelligently icon images, we need
 ways to measure if our models are doing a good job. Especially we need
 to know if a model does better than simply pixel doubling.
@@ -47,4 +47,25 @@ For information the metrics for the pair of images above are :
 1. Peak Signal to Noise Ratio: 16.913143157958984
 2. Structural Similarity     : 0.8310688138008118
 
-So we should to better than that.
+Measuring how similar two images are is already a good element. It provides us an idea of how well
+our models are working. However there are some limits to metrics:
+
+1. Metrics are not always differentiable. However training neural networks require a way to measure
+the distance between the wanted output and the output the network is producing. This is where *losses* 
+come into play.
+2. You need to have some good baselines. In other words the metric in itself is not useful, you need
+to have an objectif. Something like do better than simple pixel doubling or bicubic interpolation.
+3. Metrics will be sensitive to the data you use. You may land on images that are easy to upsample
+and the metric may be deceptively good. This is why you should compute the metrics on the entire 
+dataset and do some statistics on it.
+4. Metrics are not perfect. In the end we want something to be visually pleasing not something that 
+maximise a mathematical function. This is why you should also visually look at the result of the
+neural networks.
+
+To train the network will use a loss function. Loss function are ways to measure the distance
+between the ideal output and the current output. In our case we will use mean squared error as
+it is simple and fits our purpose. In general always make sure you are using an appropriate
+loss function.
+
+In terms of baselines my objectif will be to perform better thant straight upsampling via
+nearest and bilinear interpolation.
