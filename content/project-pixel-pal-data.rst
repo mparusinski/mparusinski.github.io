@@ -10,7 +10,8 @@ Pixel Pal is a project I have started whose purpose is to bring new life to
 old icon themes. Many old icon themes are in raster format and are not
 available for HiDPI screens (their resolution are too small). Currently the 
 only way to handle old icon themes is to resample them by the desired factor,
-but the icons look pixelated.
+but the icons look pixelated. The goal of this project is to use deep learning
+to upsample small icons into icons for HiDPI screens.
 
 To solve this I will use artificial intelligence and more precisely deep
 learning. The idea is to teach a neural network how to upsample icons in a 
