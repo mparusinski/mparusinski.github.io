@@ -16,3 +16,6 @@ apprendre des langues.
 
 `Cirriculum Vitae
 [FRANCAIS] <https://www.dropbox.com/s/j1ck66vplwcx68n/cv_10.pdf?dl=0>`__
+
+`Clé PGP 88C10C6C
+<https://keys.openpgp.org/search?q=michal%40parusinski.me>`__
