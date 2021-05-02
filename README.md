@@ -11,16 +11,15 @@ git lfs fetch
 Requires Python 2.7
 
 ```sh
-conda env create -f environment.yml --name mparusinski-github-io-src
-conda develop . -n mparusinski-github-io-src
-conda activate mparusinski-github-io-src
+virtualenv venv
+pip install -r requirements.txt
 ```
 
 Themes need to be installed:
 
 ```sh
-mkdir -p ~/Development
-pushd ~/Development
+mkdir -p ~/dev
+pushd ~/dev
 git clone --recursive https://github.com/getpelican/pelican-themes
 popd
 ```

@@ -2,16 +2,15 @@
 # -*- coding: utf-8 -*- #
 from __future__ import unicode_literals
 import sys
+from importlib import reload
 
 reload(sys)
-sys.setdefaultencoding("utf-8")
 
 AUTHOR = u'Michal Parusinski'
 SITENAME = u'Michal Parusinski - Personal Site'
 SITEURL = 'https://michal.parusinski.me' # To disable during dev
 # SITEURL = 'http://127.0.0.1:8080' # To enable for dev
 SITELOGO = '/images/profile.jpg'
-GOOGLE_ANALYTICS = "UA-132336188-1"
 
 PATH = 'content'
 
@@ -48,4 +47,5 @@ DELETE_OUTPUT_DIRECTORY = False
 # Uncomment following line if you want document-relative URLs when developing
 #RELATIVE_URLS = True
 
-THEME = "/home/michalparusinski/Development/pelican-themes/Flex"
+THEME = "/home/michalparusinski/dev/pelican-themes/Flex/"
+
