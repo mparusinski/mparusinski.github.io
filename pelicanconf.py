@@ -3,13 +3,13 @@
 from __future__ import unicode_literals
 import sys
 from importlib import reload
+import os
 
 reload(sys)
 
 AUTHOR = u'Michal Parusinski'
 SITENAME = u'Michal Parusinski - Personal Site'
-SITEURL = 'https://michal.parusinski.me' # To disable during dev
-#SITEURL = 'http://127.0.0.1:8080' # To enable for dev
+SITEURL = 'https://michal.parusinski.me' if os.environ.get('ENV', 'PRD') == 'PRD' else 'http://localhost:8000'
 SITELOGO = '/images/profile.jpg'
 
 PATH = 'content'

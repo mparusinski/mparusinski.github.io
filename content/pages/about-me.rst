@@ -14,7 +14,7 @@ SERTIT ICube which is part of the University of Strasbourg. He also
 enjoys playing go, practising martial arts and studying languages.
 
 `Cirriculum Vitae
-[ENGLISH] <http://michal.parusinski.me/wp-content/uploads/2018/01/cv_10_english-1.pdf>`__
+[ENGLISH] <{static}/pdfs/cv_en.pdf>`__
 
 `PGP key 88C10C6C
 <https://keys.openpgp.org/search?q=michal%40parusinski.me>`__
