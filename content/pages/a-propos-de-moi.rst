@@ -15,7 +15,7 @@ Strasbourg. Il aime aussi jouer au go, pratiquer des arts martiaux et
 apprendre des langues.
 
 `Cirriculum Vitae
-[FRANCAIS] <{static}/pdfs/cv_fr.pdf>`__
+[FRANCAIS] <{static}/pdfs/cv_2021_fr.pdf>`__
 
 `Clé PGP 88C10C6C
 <https://keys.openpgp.org/search?q=michal%40parusinski.me>`__
