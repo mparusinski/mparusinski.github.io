@@ -6,33 +6,65 @@ Pixel Pal (PART 2) : Gathering data for Pixel Pal
 :slug: pixel-pal-gathering-data
 :status: published
 
-Keywords
-- AppImage
-- Docker
-- Application
-- Linux
-- Package
-- Distribution
-- Snap / Flatpak
-- Nix / Steam
-- Container
-- Convert
+In Linux, software is conventionally distributed through packages, usually compressed folders including
+executables, installations scripts and various configuration files. These packaging formats come in various
+flavors like deb packages, RPMs, and many others. While very useful, these packaging formats have a downside:
+they are distribution specific. Even if two distributions use the same packaging format, like say Ubuntu
+and Debian, they are not compatible. Meaning that a deb package built for debian will almost always not work on
+Ubuntu and vice-versa. In goes even further, packages may not be compatible between two different release
+of the same Linux distribution, for instance Debian stable and Debian unstable. The main consequence
+of this limitation is that software needs to be built for every Linux distribution out there.
 
-1000 to 2000 words
+For simple open source software this isn't usually a big issue, as volunteers can usually take the code
+and release it for the distribution of their choice making small adjustments to the code (at least in 
+principle). For more complicated software and proprietary software this is trickier. Recently new
+universal, meaning distribution agnostic, packaging formats have been created. The main ones are Flatpak, Snaps
+and AppImage. But there are many others, technically Docker is also a means to distributed software (usually
+server-side software) on many Linux distributions (as well as Windows). Steam can also be counted, if you
+think about it. And even Nix packages are in some way distribution agnostic as you can install Nix
+on many Linux distributions.
 
-Need a link for the project
+I personally think AppImage lack a little bit of love. It is not as feature complete as Flatpak or Snaps, which
+handle sandboxing, software distribution, and sharing frameworks, but it is very simple and easy to grasp.
+It is already fairly popular amongst QT applications, electron applications, and some games like OpenRA. 
+By the way that is no coincidence, among the tools to build appimages, some are specifically tailored
+for QT applications and electron applications. This, in my view, creates a disparity, so I wondered
+if I can make a difference. So I decided to create another tool to create AppImages, but from Docker
+containers, a tool I am familiar with. Furthermore the creation of Docker images and containers is very
+well documented and the collection of publically available Docker images is very large.
+The tool's name `docker2appimage` available on Github at https://github.com/mparusinski/docker2appimage.
 
-Universal packaging on Linux: Snap, Flatpak but also AppImages
-One could also count nix, steam and docker.
+If you have a container called `relaxed_beaver` to create an AppImage which triggers the container default 
+command.
 
-AppImage is simple and easy to use but ways to create AppImages.
-Very good support for QT and electron apps.
-New way to build AppImages from Docker containers.
+.. code-block:: shell
+   docker2appimage relaxed_beaver
 
-Why?
-- Creating Docker containers well supported
-- Docker containers is a great starting point for building applications
-- Lots of docker containers available
+You can perform more complex tasks like request `docker2appimage` to create a container from the
+alpine Docker image and create a container that calls `ls` and give the AppImage the name `alpine-ls`
 
-Limitation?
-- Docker is focused on server and CLI application (not GUI)
+.. code-block:: shell
+   docker2appimage -x ls --name alpine-ls -i alpine
+   
+In order to work the tool requires the `appimagetool` AppImage to be accessible on the path as well
+`imagemagick` to be installed on the system. The entire tool is a simple shell script for it is designed
+to be portable.
+
+Most Docker images are server side software (e.g. nginx), OS containers (e.g. alpine) and programming
+frameworks. Naturally `docker2appimage` will fit well to create CLI only AppImage. This is not what 
+AppImage are usually intended, they are usually intended for Desktop applications. It is still possible
+to create GUI applications, and there is a case for CLI AppImages as a replacement for statically compiled
+binaries.
+
+There are some limitations of course. Many Docker images default commands are shells like bash, sh, ...
+one might even include Python as a type of shell. AppImage works by doing tricks with environment variables
+and Fuse to create a pseudo virtual environment where a command is launched from within the AppImage. 
+This makes handling shell commands trickier, so it is not supported, instead it is better to use
+the `-x` flag that allows the user to specify the command to launch.
+
+Many enhancements are planned, the main one being testing the tool with more Docker images/containers,
+more Linux distributions. Planned features include support for Dockerfile, custom AppImage icons and 
+more. The project is still young but it going well.
+
+
+
