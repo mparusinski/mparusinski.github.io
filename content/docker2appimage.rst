@@ -1,9 +1,9 @@
-Pixel Pal (PART 2) : Gathering data for Pixel Pal
-#################################################
-:date: 2022-09-04 16:00
+Converting docker containers into AppImages
+###########################################
+:date: 2022-09-03 16:00
 :author: Michal Parusinski
 :category: Linux, packaging, AppImage, Docker
-:slug: pixel-pal-gathering-data
+:slug: converting-docker-containers-into-appimages
 :status: published
 
 In Linux, software is conventionally distributed through packages, usually compressed folders including
@@ -40,12 +40,14 @@ If you have a container called `relaxed_beaver`, to create an AppImage which tri
 command, you run.
 
 .. code-block:: shell
+
    docker2appimage relaxed_beaver
 
 You can perform more complex tasks like request `docker2appimage` to create a container from the
 alpine Docker image and create a container that calls `ls` and give the AppImage the name `alpine-ls`
 
 .. code-block:: shell
+
    docker2appimage -x ls --name alpine-ls -i alpine
    
 In order to work the tool requires the `appimagetool` AppImage to be accessible on the path as well
@@ -56,6 +58,7 @@ Here is an even more complex example where we create an universal binary for rip
 grep
 
 .. code-block:: shell
+
    docker run -it --name=ripgrep ubuntu # Creates a container called neofetch
    apt-get update && apt-get install -y ripgrep # Command within the container 
    exit # Leave the container
