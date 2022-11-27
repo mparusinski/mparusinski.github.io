@@ -5,16 +5,22 @@ A propos de moi
 :slug: a-propos-de-moi
 :status: published
 
-Michal Parusinski est un ingénieur logiciel, mathématicien et un leadeur
-technique. Après avoir fini ses études à Imperial College London, il a
-fait de la recherche au Crypto groupe de l'Université Catholique de
-Louvain, il a travaillé sur des logiciels de Business Analytics à IBM et
-comme leadeur technique à Amadeus à Sophia Antipolis. Il a travaillé
-comme ingénieur de recherche au SERTIT ICube à l'Université de
-Strasbourg. Il travaille 
-actuellement en mission chez Amadeus, en tant que Consultant pour Eekem.
-Il aime aussi jouer au go, pratiquer des arts martiaux et
-apprendre des langues.
+Michal Parusinski est un ingénieur logiciel, diplomé d'un master mathématique
+et informatique de l'Imperial College London avec mention très bien. Après
+ses études il a travaillé au sein du groupe Crypto de l'Université Catholique
+de Louvain sur la conception de puce résitant aux cyberattaques, puis sur la
+suite logiciel business analytics SPSS chez IBM et enfin sur la décomission
+des mainframes à Amadeus à Sophia Antipolis.  Ces derniers année il a travaillé en tant
+d'ingénieur logiciel specialisé dans l'intelligence artificielle chez
+ICube-SERTIT (Université de Strasbourg) dans le traitement d'images satellites
+suite au catastrophes naturelles. Depuis 2022 il travaille en mission chez Amadeus
+en tant consultant de chez Eekem. Durant ses études, sa carrière et dans son
+temps personnel, il a developpé une expertise en programmation en C++, Java,
+Python, Haskell, et Javascript et dans diverses techonologies informatique
+comme Linux, les bases de données SQL, les APIs web, l'intégration continue ou
+encore les technologies big data et cloud.  Il aime aussi les jeux de sociétés
+et de plateau et pratique des arts martiaux, notamment du taekwondo ITF à
+Strasbourg.
 
 `Cirriculum Vitae
 [FRANCAIS] <{static}/pdfs/cv_2021_fr.pdf>`__

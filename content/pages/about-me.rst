@@ -5,14 +5,20 @@ About Me
 :slug: about-me
 :status: published
 
-Michal Parusinski is a software developer, mathematician and technical
-leader. After finishing his studies at Imperial College London, he did
-research work at Université Catholique de Louvain's Crypto group, worked
-at IBM on Business Analytics software and as technical leader at Amadeus
-in Sophia Antipolis. He worked as a research engineer for
-SERTIT ICube which is part of the University of Strasbourg. 
-He currently works with Amadeus as a consultant for Eekem. He also
-enjoys playing go, practising martial arts and studying languages.
+Michal Parusinski is a software developer, with a master's degree in m
+mathematics and computer science from Imperial College London with
+first class honours.
+After his studies, he work within the research group Crypto at Université Catholique de Louvain on
+building cyberattack-proof chips, then he work on the business analytics software 
+suite SPSS at IBM and finally on the decommision of mainframes at Amadeus (Sophia-Antipolis).
+Recently he worked as a software engineer specialised in artificial intelligence for ICube-SERTIT 
+(Strasbourg University) on processing satellite imagery following natural disasters.
+From 2022 he is working for Amadeus as a consultant from Eekem.
+During his studies, his career and in this personal projects, he developed an expertise in
+programming in C++, Java, Python, Haskell as well as Javascript and in diverse IT technologies
+like Linux, SQL databases, web APIs, continuous developement/deployment as well as 
+big data and cloud technologies. He also enjoys board games, and martial arts, in particular he
+practices taekwondo ITF in Strasbourg.
 
 `Cirriculum Vitae
 [ENGLISH] <{static}/pdfs/cv_2021_en.pdf>`__
