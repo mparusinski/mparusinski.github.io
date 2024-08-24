@@ -8,7 +8,7 @@ PELICANOPTS=
 
 BASEDIR=$(pwd)
 INPUTDIR=$BASEDIR/content
-OUTPUTDIR=$BASEDIR/output
+OUTPUTDIR=$BASEDIR/dev-output
 CONFFILE=$BASEDIR/pelicanconf.py
 
 ###
@@ -60,7 +60,7 @@ function shut_down(){
 }
 
 function start_up(){
-  local port=$1
+  local port="${1:-8080}"
   echo "Starting up Pelican and HTTP server"
   shift
   $PELICAN --debug --autoreload -r $INPUTDIR -o $OUTPUTDIR -s $CONFFILE $PELICANOPTS &

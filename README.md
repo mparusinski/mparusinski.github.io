@@ -26,27 +26,19 @@ popd
 
 # Running Pelican server
 
-## Linux
-
 ```sh
+nix-shell
 ./develop_server.sh start 8080
-```
-
-## Windows
-
-```batch
-cd output
-python -m pelican.server
-cd ..
 ```
 
 # Updating the pages
 
 ```sh
-cd output
+./publish.sh
+cd prd-output
 git checkout master
 git pull origin master
-# ADD stuff
+# Check new content and update files
 git commit -m "Commit name"
 git push origin master
 cd ../

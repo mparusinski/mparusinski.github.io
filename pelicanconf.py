@@ -9,7 +9,7 @@ reload(sys)
 
 AUTHOR = u'Michal Parusinski'
 SITENAME = u'Michal Parusinski - Personal Site'
-SITEURL = 'https://michal.parusinski.me' if os.environ.get('ENV', 'PRD') == 'PRD' else 'http://localhost:8000'
+SITEURL = 'https://michal.parusinski.me' if os.environ.get('ENV', 'DEV') == 'PRD' else 'http://localhost:8080'
 SITELOGO = '/images/profile.jpg'
 
 PATH = 'content'
@@ -48,5 +48,21 @@ DELETE_OUTPUT_DIRECTORY = False
 # Uncomment following line if you want document-relative URLs when developing
 #RELATIVE_URLS = True
 
-THEME = "/home/michalparusinski/dev/pelican-themes/Flex/"
+THEME = "/home/mparus/Projets/pelican-themes/Flex/"
 
+MARKDOWN = {
+    'extension_configs': {
+        'markdown.extensions.extra': {},
+        'markdown.extensions.admonition': {},
+        'markdown.extensions.codehilite': {
+            'css_class': 'highlight'
+        },
+        'markdown.extensions.meta': {},
+        'smarty' : {
+            'smart_angled_quotes' : 'true'
+        },
+        'markdown.extensions.toc': {
+            'permalink': 'true',
+        },
+    }
+}
