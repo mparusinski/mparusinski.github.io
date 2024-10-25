@@ -1,0 +1,97 @@
+Title: Managing secrets in Nix using Agenix
+Date: 2024-10-25 21:26
+Modified: 2024-10-25 21:26
+Category: NixOS
+Tags: Linux, NixOS, Agenix, Secrets
+Slug: managin-secrets-in-nix-using-agenix
+Authors: Michal Parusinski
+Summary: How to manage secrets in Nix using Agenix
+Status: draft
+
+If tomorrow my laptop were to go in flames, I would lose two things.
+First I would lose my data, and this is what backups are for. The
+second thing I would lose is my configuration (software installed,
+network setup, ...). Nix offers a way to perserve this (assuming 
+the configuration is replicated externally like GitHub).
+
+But storing one's configuration is Nix comes with challenges. One of those 
+challenges is how to handle secrets. Some parts of the configuration
+is tied to secrets : passwords, keys, API tokens, ... . The question
+is how to manage this. Usually it requires some form of cryptography.
+
+# How I store my nix configuration
+
+Before I explain Agenix, I think it is worth to explain how I manage
+my Nix configuration on the various machines I have installed Nix.
+This is because Agenix integrates to my nix configuration, and
+Agenix makes more sense in context.
+
+
+There is the file layout of my Nix configuration over at (GitHub)[https://github.com/mparusinski/nix-config/]
+
+```bash
+.
+├── build.sh
+├── flake.lock
+├── flake.nix
+├── modules
+│   ├── nixos
+│   │   ├── users.nix 
+│   │   ├── ...
+│   │   └── gc.nix
+│   └── home-manager
+│       ├── git.nix
+│       ├── ...
+│       └── zsh.nix
+└── hosts
+    ├── dell-precision-7530
+    │   ├── configuration.nix
+    │   ├── hardware-configuration.nix
+    │   └── home.nix
+    └── wsl1
+        ├── configuration.nix
+        └── home.nix
+```
+
+(The layout is inspired from ...) TODO: Find source
+
+There are two parts each divided into two subparts :
+* The build system build on top of Nix and Flakes
+    * `flake.nix` and `flake.lock` describe how to build a nix configuration on a given system.
+    * `build.sh` which launches the appropriate Nix build command for the underlying system.
+* Nix modules which defines the system configuration
+    * `modules` defines reusable configuration code across various systems
+    * `hosts` defines configuration for given systems.
+
+Naively secrets (passwords, keys, API tokens, ...) would be stored in plain text somewhere
+in the files mentionned here.
+
+# Agenix explained
+
+To include secrets safely in a Git repository storing configuration there are multiple options.
+A common choice to externalize secrets. Essentially storing them not in Git. That could be 
+simple files one has to place manually, key vaults, etc. But in that case you can't simply 
+replicate configuration unless you maintain those secrets. Another choice is to encrypt the
+secrets before hand, and, it has to be said, making sure the encryption key does not end up in Git.
+
+Agenix offers a way to include those secrets encrypted in Git. Furthermore Agenix is aware
+of actors involved. By actors I mean the repository maintainer, i.e. you, the systems that
+will have to decrypt the secrets, ...
+
+Agenix is build on top of [age](https://github.com/FiloSottile/age) which is an encryption tool.
+Its particularity is Age encrypted secrets can have multiple recipients and can use SSH
+asymetric encryption (a key for encryption, a key for decryption). Agenix uses `age` to make
+the secret decryptable by authorized actors : you and the systems (which have their own 
+SSH keys) that need to access the secrets and no one else.
+
+To be used Agenix needs to be installed to encrypt secrets but you also need to 
+specify the nix configuration to setup agenix (so it can manage secrets) which
+amount of having it installed, the secrets specified and when to use them.
+
+# Managing secrets
+
+# Limitations
+
+From my experience sometimes Agenix does not always work smoothly with
+Nix. For instance in one case the nix build system would invalidate
+a configuration because the Agenix path would not exist **yet**.
