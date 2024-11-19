@@ -90,6 +90,45 @@ amount of having it installed, the secrets specified and when to use them.
 
 # Managing secrets
 
+The first step is to install Nix. In my case I am using flakes so I followed
+the steps from [install guide for flakes](https://github.com/ryantm/agenix?tab=readme-ov-file#install-module-via-flakes).
+
+So more details about using flakes for your NixOS configuration see this [link](https://nixos-and-flakes.thiscute.world/nixos-with-flakes/nixos-with-flakes-enabled)
+If you want to pass agenix to your configuration module file (usually named `configuration.nix`) 
+you need to specify the `specialArgs = { inherit inputs; }` option when calling 
+`nixpkgs.lib.nixosSystem`. To check if agenix is correctly installed run `agenix -h`.
+
+Now that agenix is installed the next step is to setup secrets. Inside your
+nix configuration folder do the following
+
+```bash
+mkdir secrets
+cd secrets
+touch secrets.nix
+```
+
+This means that the `secrets.nix` file will be version controlled. And start 
+editing the `secrets.nix` file.
+
+```nix
+let
+  # SSH public keys of the users who will be adding secrets through agenix
+  john = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJCizmOo5KevfHd6pqwxVjgvVYWv4Az5TbAclvuhF2AC";
+  users = [ john ];
+
+  # SSH public keys of the systems who will need to access the secrets
+  webserver = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDA1+TbC/tXsVAKUjSzipoC0ibOgSWuNvzVdb8Xxwi0T";
+  systems = [ webserver ];
+in
+  {
+    # Specify for each secret who has access to it
+    "apikey.age".publicKeys = users ++ systems;
+  }
+```
+
+Once this is done you can create the secret files. In the above example that would 
+`agenix -e apikey.age`.
+
 # Limitations
 
 From my experience sometimes Agenix does not always work smoothly with
