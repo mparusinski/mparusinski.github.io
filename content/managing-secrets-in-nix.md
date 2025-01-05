@@ -6,7 +6,7 @@ Tags: Linux, NixOS, Agenix, Secrets
 Slug: managin-secrets-in-nix-using-agenix
 Authors: Michal Parusinski
 Summary: How to manage secrets in Nix using Agenix
-Status: draft
+Status: published
 
 If tomorrow my laptop were to go in flames, I would lose two things.
 First I would lose my data, and this is what backups are for. The
@@ -127,10 +127,25 @@ in
 ```
 
 Once this is done you can create the secret files. In the above example that would 
-`agenix -e apikey.age`.
+`agenix -e apikey.age`. This file contains the encrypted secret to be used.
+
+Once you have done you will need to specify the secrets twice in the configuration nix
+files: once to declare the secret with the location of the age encrypted file, the
+second time to link the secret to some configuration item.
+
+```nix
+{   # configuration.nix
+    ...
+    age.secrets.apikey.file = relativepathto/secrets/apikey.age; 
+    ...
+    # some service requiring the above secret
+    services.special.config.adminFile = config.age.secrets.apikey.path;
+}
 
 # Limitations
 
 From my experience sometimes Agenix does not always work smoothly with
 Nix. For instance in one case the nix build system would invalidate
-a configuration because the Agenix path would not exist **yet**.
+a prometheus configuration because the Agenix path would not exist **yet**.
+This had to with the prometheus Nix module validating the generate configuration
+yaml (see [here](https://mynixos.com/nixpkgs/option/services.prometheus.checkConfig)).
