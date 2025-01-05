@@ -12,6 +12,10 @@ SITENAME = u'Michal Parusinski - Personal Site'
 SITEURL = 'https://michal.parusinski.me' if os.environ.get('ENV', 'DEV') == 'PRD' else 'http://localhost:8080'
 SITELOGO = '/images/profile.jpg'
 
+# Analytics
+MATOMO_SITE_ID = 1
+MATOMO_URL = "stats.parusinski.me"
+
 PATH = 'content'
 
 TIMEZONE = 'Europe/Paris'
