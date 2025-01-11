@@ -52,8 +52,7 @@ DELETE_OUTPUT_DIRECTORY = False
 # Uncomment following line if you want document-relative URLs when developing
 #RELATIVE_URLS = True
 
-THEME = "/home/mparus/Projets/pelican-themes/Flex/"
-
+THEME = os.environ.get("PELICAN_THEME")
 MARKDOWN = {
     'extension_configs': {
         'markdown.extensions.extra': {},
