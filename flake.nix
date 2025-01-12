@@ -21,15 +21,8 @@
       (python3.withPackages (ps: [ ps.pelican ps.markdown ]))
     ];
     inherit (gitignore.lib) gitignoreSource;
-  in {
-    devShells.${system}.default = pkgs.mkShell {
-      buildInputs = deps;
-      shellHook = ''
-        export PELICAN_THEME=${pelican-themes}/Flex
-      '';
-    };
-    packages.${system}.default = pkgs.stdenv.mkDerivation {
-      name = "michal.parusinski.me";
+    static-website = pkgs.stdenv.mkDerivation {
+      name = "blog";
       src = gitignoreSource ./.;
       nativeBuildInputs = deps;
       buildPhase = ''
@@ -40,6 +33,26 @@
         mkdir -p $out
         cp -r output/* $out 
       '';
+    };
+  in {
+    devShells.${system}.default = pkgs.mkShell {
+      buildInputs = deps;
+      shellHook = ''
+        export PELICAN_THEME=${pelican-themes}/Flex
+      '';
+    };
+    packages.${system}.default = static-website;
+    apps.${system}.default = let 
+      serv = pkgs.writeShellApplication {
+        name = "serve";
+        runtimeInputs = [ static-website ] ++ deps;
+        text = ''
+          pelican --relative-urls -p 8080 -l ${static-website}/
+        '';
+      };
+    in {
+      type = "app";
+      program = "${serv}/bin/serve";
     };
   };
 }
