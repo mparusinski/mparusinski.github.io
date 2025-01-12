@@ -140,3 +140,6 @@ pip-selfcheck.json
 dev-output
 pelican.pid
 srv.pid
+
+# nix flake stuff
+result
