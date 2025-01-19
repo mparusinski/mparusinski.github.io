@@ -10,24 +10,26 @@
   outputs = { self, nixpkgs, gitignore }: let 
     system = "x86_64-linux";
     pkgs = import nixpkgs { inherit system; };
-    pelican-themes = pkgs.fetchFromGitHub {
-      owner = "getpelican";
-      repo = "pelican-themes";
+    # Note: fetchFromGitHub doesn't do submodules
+    #       we fetch the theme directly
+    pelican-flex-theme = pkgs.fetchFromGitHub {
+      owner = "alexandrevicenzi";
+      repo = "Flex";
       rev = "master";
-      sha256 = "sha256-sn+b86zWdo8dko57ayq+Suw2rsW3wLJkx0D3IhfjAfQ=";
+      sha256 = "sha256-I/WEqFMZbnJvX4NMeqB+o9LzD4im1BwOwgaqqDqbL2s=";
     };
     deps = with pkgs; [
-      pelican-themes
+      pelican-flex-theme
       (python3.withPackages (ps: [ ps.pelican ps.markdown ]))
     ];
     inherit (gitignore.lib) gitignoreSource;
     static-website = pkgs.stdenv.mkDerivation {
       name = "blog";
+      version = "0.2.0";
       src = gitignoreSource ./.;
       nativeBuildInputs = deps;
       buildPhase = ''
-        export PELICAN_THEME=${pelican-themes}/Flex
-        pelican content -o output -s pelicanconf.py
+        PELICAN_THEME=${pelican-flex-theme} pelican content -o output -s pelicanconf.py
       '';
       installPhase = ''
         mkdir -p $out
@@ -38,7 +40,7 @@
     devShells.${system}.default = pkgs.mkShell {
       buildInputs = deps;
       shellHook = ''
-        export PELICAN_THEME=${pelican-themes}/Flex
+        export PELICAN_THEME=${pelican-flex-theme}
       '';
     };
     packages.${system}.default = static-website;

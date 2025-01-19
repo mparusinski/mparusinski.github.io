@@ -1,13 +1,15 @@
 Title: Publishing a pelican blog using nix
-Date: 2025-01-11 09:00
+Date: 2025-01-19 12:00
 Category: Nix
 Tags: pelican, nix
 Slug: publish-blog-using-nix
 Authors: Michal Parusinski
-Summary: How I use nix with pelican to publish this blog
-Status: draft
+Summary: How to publish a static blog using Nix flakes
+Status: published
 
-This website is statically generated using [pelican](https://getpelican.com/) and using [nix flakes](https://nixos.wiki/wiki/Flakes). Here is how it is done.
+This website is statically generated using [pelican](https://getpelican.com/) and working on the 
+website is done via [nix flakes](https://nixos.wiki/wiki/Flakes). 
+Here is how
 
 # Overview
 
@@ -36,8 +38,8 @@ to automate as much as possible to leave
 as little friction.
 
 I will explain how I use Nix flakes to manage
-dependencies, build the website, run it locally
-and how I publish it.
+dependencies, build the website and run it locally.
+I will leave publishing for another future article.
 
 # Creating a development environment (nix-shell)
 
@@ -97,21 +99,21 @@ using `fetchFromGitHub`:
     outputs = { self, nixpkgs }: let
         system = "x86_64-linux";
         pkgs = import nixpkgs { inherit system; }
-        pelican-themes = pkgs.fetchFromGitHub {
-            owner = "getpelican";
-            repo = "pelican-themes";
+        pelican-flex-theme = pkgs.fetchFromGitHub {
+            owner = "alexandrevicenzi";
+            repo = "Flex";
             rev = "master";
-            sha256 = "sha256-sn+b86zWdo8dko57ayq+Suw2rsW3wLJkx0D3IhfjAfQ=";
+            sha256 = "sha256-I/WEqFMZbnJvX4NMeqB+o9LzD4im1BwOwgaqqDqbL2s=";
         };
         deps = with pkgs; [
-            pelican-themes
+            pelican-flex-theme
             (python3.withPackages (ps: [ ps.pelican ps.markdown ]))
         ];
     in {
         devShells.${system} = pkgs.mkShell {
             buildInputs = deps;
             shellHook = ''
-              export PELICAN_THEME=${pelican-themes}/Flex
+              export PELICAN_THEME=${pelican-flex-theme}
             '';
         };
     };
@@ -119,7 +121,7 @@ using `fetchFromGitHub`:
 ```
 
 Now after running `nix develop` I can access the 
-path to the *Flex* theme via the environment
+path to the *Just-Read* theme via the environment
 variable **PELICAN_THEME** (which happen to be
 what I use in `pelicanconf.py`).
 
@@ -142,21 +144,21 @@ This will be done later through `nix run`.
     outputs = { self, nixpkgs }: let
         system = "x86_64-linux";
         pkgs = import nixpkgs { inherit system; }
-        pelican-themes = pkgs.fetchFromGitHub {
-            owner = "getpelican";
-            repo = "pelican-themes";
+        pelican-flex-theme = pkgs.fetchFromGitHub {
+            owner = "alexandrevicenzi";
+            repo = "Flex";
             rev = "master";
-            sha256 = "sha256-sn+b86zWdo8dko57ayq+Suw2rsW3wLJkx0D3IhfjAfQ=";
+            sha256 = "sha256-I/WEqFMZbnJvX4NMeqB+o9LzD4im1BwOwgaqqDqbL2s=";
         };
         deps = with pkgs; [
-            pelican-themes
+            pelican-flex-theme
             (python3.withPackages (ps: [ ps.pelican ps.markdown ]))
         ];
     in {
         devShells.${system} = pkgs.mkShell {
             buildInputs = deps;
             shellHook = ''
-              export PELICAN_THEME=${pelican-themes}/Flex
+              export PELICAN_THEME=${pelican-flex-theme}
             '';
         };
         packages.${system}.default = pkgs.stdenv.mkDerivation {
@@ -164,7 +166,7 @@ This will be done later through `nix run`.
             src = ./.;
             nativeBuildInputs = deps;
             buildPhase = ''
-                export PELICAN_THEME=${pelican-themes}/Flex
+                export PELICAN_THEME=${pelican-themes}/Just-Read
                 pelican content -o output -s pelicanconf.py
             '';
             installPhase = ''
@@ -198,20 +200,20 @@ which filters the source folder using the .gitignore file.
         };
     }
     outputs = { self, nixpkgs, gitignore }: let
-        # previous code omitted ...
+        # ... previous code omitted ...
         deps = with pkgs; [
             pelican-themes
             (python3.withPackages (ps: [ ps.pelican ps.markdown ]))
         ];
         inherit (gitignore.lib) gitignoreSource;
     in {
-        # previous code omitted ...
+        # ... previous code omitted ...
         packages.${system}.default = pkgs.stdenv.mkDerivation {
             name = "my-website";
             src = gitignoreSource ./.;
             nativeBuildInputs = deps;
             buildPhase = ''
-                export PELICAN_THEME=${pelican-themes}/Flex
+                export PELICAN_THEME=${pelican-flex-theme}
                 pelican content -o output -s pelicanconf.py
             '';
             installPhase = ''
@@ -229,12 +231,88 @@ Now you can build the website by running the command
 nix build
 ```
 
-You can access the website in the `/nix/store` or more
-simply within the `result` folder.
+You can access the website in the `result` folder (which
+is a link to the created derivation in the nix store).
 
 # Lauching the website locally
 
+To run the locally we define an application in 
+the Nix flake file. To do it will be done in three
+steps :
+1. Create a shell script to run the website (using
+nix of course)
+2. Define an application in `flake.nix`
+3. Make the shell script and the package a
+dependency of the application
+
+Here is how it is done:
+
+```nix
+{
+    # ... inputs ...
+    outputs = { self, nixpkgs, gitignore }: let
+        # ... previous code omitted ...
+        deps = with pkgs; [
+            pelican-flex-theme
+            (python3.withPackages (ps: [ ps.pelican ps.markdown ]))
+        ];
+        inherit (gitignore.lib) gitignoreSource;
+        static-website = pkgs.stdenv.mkDerivation {
+            name = "my-website";
+            src = gitignoreSource ./.;
+            nativeBuildInputs = deps;
+            buildPhase = ''
+                export PELICAN_THEME=${pelican-flex-theme}
+                pelican content -o output -s pelicanconf.py
+            '';
+            installPhase = ''
+                mkdir -p $out
+                cp -r output/* $out
+            '';
+        };
+    in {
+        # ... previous code omitted ...
+        packages.${system}.default = static-website;
+        apps.${system}.default = let
+            serv = pkgs.writeShellApplication {
+                name = "serve";
+                runtimeInputs = [ static-website ] ++ deps;
+                text = ''
+                    pelican --relative-urls -p 8080 -l ${static-website}
+                '';
+            };
+        in {
+            type = "app";
+            program =" ${serv}/bin/serve";
+        }
+    };
+}
+```
+
+In the above code we factorise the code by moving the package
+definition into the `static-website` variable in the 
+`let ... in ...` clause. We also create a subcomponent as
+a shell application deriviation called `serv` which 
+simply run the pelican local server.
+
+To run the website locally simply do
+```bash
+nix run
+```
+
+![resulting_image](images/pelican-flake-static-website.png)
 
 
+# Summary
 
+In this article I show how to use Nix flakes
+to manage the development lifecycle a 
+statically generate webpage using pelican.
 
+Nix flakes are used to manage the development 
+environment (like virtual environments in Python),
+build the website (like in `make build`) and run the
+website locally (like a `docker run`).
+
+For more blog posts about Nix and NixOS the following 
+RSS feed is available.

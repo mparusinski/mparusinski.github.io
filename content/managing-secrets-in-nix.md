@@ -2,7 +2,7 @@ Title: Managing secrets in Nix using Agenix
 Date: 2024-10-25 21:26
 Modified: 2024-10-25 21:26
 Category: NixOS
-Tags: Linux, NixOS, Agenix, Secrets
+Tags: linux, nix, security
 Slug: managin-secrets-in-nix-using-agenix
 Authors: Michal Parusinski
 Summary: How to manage secrets in Nix using Agenix
