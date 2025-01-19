@@ -21,16 +21,12 @@ PATH = 'content'
 TIMEZONE = 'Europe/Paris'
 
 DEFAULT_LANG = u'en'
-LOCALE = "en_US.UTF-8"
+LOCALE = "en_IE.UTF-8"
 
-# Feed generation is usually not desired when developing
-FEED_ALL_RSS = 'feeds/all.rss.xml' # To disable during dev
-CATEGORY_FEED_RSS = 'feeds/{slug}.rss.xml' # To disable during dev
-
-FEED_ALL_ATOM = None
-CATEGORY_FEED_ATOM = None
-TRANSLATION_FEED_ATOM = None
-AUTHOR_FEED_ATOM = None
+FEED_ALL_RSS = 'feeds/all.rss.xml'
+CATEGORY_FEED_RSS = 'feeds/{slug}.rss.xml'
+FEED_ALL_ATOM = 'feeds/all.atom.xml'
+CATEGORY_FEED_ATOM = 'feeds/{slug}.atom.xml'
 
 EXTRA_PATH_METADATA = {
     'extra/robots.txt': { 'path': 'robots.txt' }

@@ -324,4 +324,4 @@ build the website (like in `make build`) and run the
 website locally (like a `docker run`).
 
 For more blog posts about Nix and NixOS the following 
-RSS feed is available.
+RSS feed is available over [here](/feeds/nix.rss.xml).
