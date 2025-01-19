@@ -1,7 +1,7 @@
 Title: Converting Archlinux with BTRFS into NixOS
 Date: 2024-08-24 11:39
 Modified: 2024-08-24 11:39
-Category: Nix
+Category: nix
 Tags: linux, nix, btrfs
 Slug: arch-btrfs-into-nixos
 Authors: Michal Parusinski

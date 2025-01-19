@@ -1,6 +1,6 @@
 Title: Publishing a pelican blog using nix
 Date: 2025-01-19 12:00
-Category: Nix
+Category: nix
 Tags: pelican, nix
 Slug: publish-blog-using-nix
 Authors: Michal Parusinski
@@ -302,6 +302,15 @@ nix run
 
 ![resulting_image](images/pelican-flake-static-website.png)
 
+## Updating the website
+
+Now if you make changes to your website (e.g. add a new
+article markdown file) you may not see the changes
+after running `nix run` or `nix build`, the most
+likely reason for this is that flakes that the
+latest state of the git repository; meaning
+you may need to `git add` files for changes to 
+be reflected.
 
 # Summary
 

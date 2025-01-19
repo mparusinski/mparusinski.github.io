@@ -25,7 +25,6 @@
     inherit (gitignore.lib) gitignoreSource;
     static-website = pkgs.stdenv.mkDerivation {
       name = "blog";
-      version = "0.2.0";
       src = gitignoreSource ./.;
       nativeBuildInputs = deps;
       buildPhase = ''
@@ -49,7 +48,8 @@
         name = "serve";
         runtimeInputs = [ static-website ] ++ deps;
         text = ''
-          pelican --relative-urls -p 8080 -l ${static-website}/
+          ls -d ${static-website}
+          pelican --relative-urls -p 8080 -l ${static-website}
         '';
       };
     in {
