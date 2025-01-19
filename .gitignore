@@ -143,3 +143,4 @@ srv.pid
 
 # nix flake stuff
 result
+output/
