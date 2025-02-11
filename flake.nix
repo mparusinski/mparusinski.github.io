@@ -26,9 +26,10 @@
     static-website = pkgs.stdenv.mkDerivation {
       name = "blog";
       src = gitignoreSource ./.;
-      version = "0.1.1";
+      version = "0.1.2";
       nativeBuildInputs = deps;
       buildPhase = ''
+        rm -rf output/*
         PELICAN_THEME=${pelican-flex-theme} pelican content -o output -s pelicanconf.py
       '';
       installPhase = ''

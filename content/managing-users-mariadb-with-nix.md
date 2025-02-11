@@ -13,13 +13,12 @@ to declare a list of mariadb/mysql users, alongside
 passwords, and permissions using nix. And while 
 nix has some options for this (e.g. `services.mysql.ensureUsers.*.name`).
 Some aspects can't be declared with nix options
-like the password or which databases it has write access to.
+like the credentials or its permissions for given databases.
 
 There is a way to solve this using nix using three steps:
   1. Declaring the user configuration in an object
-  2. Creating a script using `pkgs.writeShellScriptBin` that will configure the database
-  3. Creating systemd units which will apply the configuration
-  automatically on system start
+  2. Creating nix packaged scripts that will apply a configuration to the database
+  3. Creating a systemd unit that runs the previous scripts when appropriate
 
 In this article I will go into details on how this is done.
 Note: although I focus on MySQL/MariaDB, the underlying principles
@@ -40,7 +39,7 @@ dbUsecaseConfig = {
 };
 ```
 
-Should be self explanatory. `passwordFile` is a path to 
+Should be self explanatory. Note `passwordFile` is a path to 
 a file, here I use `agenix` to manage secrets, which decrypts the 
 password file with adequate permissions to prevent leaks
 (see article about [agenix]({filename}/managing-secrets-in-nix.md)).
@@ -61,7 +60,7 @@ writeShellScript "file-name"
   '';
 ```
 
-The file name here is not very important, but the content of the file.
+The file name here is not very important. The content of the script, however, is.
 To make this modular, I use a function that takes a configuration as input
 and produces a corresponding shell script:
 
@@ -81,7 +80,7 @@ applyMySQLConf =
 ```
 
 The details will depends on the use case. For instance for a PostgreSQL database
-the actual commands will change.
+the actual commands used in the script will change.
 
 To generate a script for a given configuration will look this:
 
@@ -97,8 +96,8 @@ usecaseConfScript = applyMySQLConf dbUsecaseConfig;
 
 # Automatically apply the configuration using systemd
 
-Now, we have a script to apply a configuration, but
-nothing actually applies the configuration. This is 
+Now, we have a script which applies a configuration, but
+nothing actually runs the script. This is 
 solved by using systemd services :
 
 ```nix
@@ -118,7 +117,7 @@ systemd.services.apply-mysql-conf = {
 ```
 
 I personally use one systemd service to apply all configurations
-for the database.
+for the database. You may prefer using multiple systemd unit files.
 
 # Creating a Nix module
 
