@@ -35,13 +35,6 @@ nix-shell
 
 ```sh
 ./publish.sh
-cd prd-output
-git checkout master
-git pull origin master
-# Check new content and update files
-git commit -m "Commit name"
-git push origin master
-cd ../
 ```
 
 # References
