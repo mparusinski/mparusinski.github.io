@@ -4,7 +4,10 @@ Category: nix
 Tags: pelican, nix
 Slug: manage-db-users-with-nix
 Authors: Michal Parusinski
-Summary: How to manage users declaratively using nix
+Summary: How to manage data users, specifically for MySQL/MariaDB
+         using Nix. The process involved declaring user configurations,
+         creating scripts to apply configurations and automating the 
+         process with systemd.
 Status: published
 
 Recently I had the following challenge: manage database

@@ -4,7 +4,9 @@ Category: nix
 Tags: pelican, nix
 Slug: publish-website-using-nix
 Authors: Michal Parusinski
-Summary: How to publish a static website using Nix flakes
+Summary: How to publish a static website using Nix,
+         specifically a website genrated with Pelican
+         and managed with Nix Flakes.
 Status: published
 
 This website is statically generated using [pelican](https://getpelican.com/) and development on the 

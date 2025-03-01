@@ -5,7 +5,9 @@ Category: nix
 Tags: linux, nix, security
 Slug: managin-secrets-in-nix-using-agenix
 Authors: Michal Parusinski
-Summary: How to manage secrets in Nix using Agenix
+Summary: How to manage secrets in a Nix configuration
+         using Agenix, a tool built on top of the 
+         `age` encryption tool.
 Status: published
 
 If tomorrow my laptop were to go in flames, I would lose two things.
