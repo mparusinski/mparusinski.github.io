@@ -145,3 +145,5 @@ srv.pid
 result
 output/
 .direnv
+.pre-commit-config.yaml
+
