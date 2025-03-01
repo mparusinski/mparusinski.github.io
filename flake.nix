@@ -48,7 +48,7 @@
           hooks = {
             nixpkgs-fmt.enable = true;
             pylint.enable = true;
-            markdownlint.enable = true;
+            mdl.enable = true;
           };
         };
       };
