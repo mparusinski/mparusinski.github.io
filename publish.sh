@@ -1,5 +1,4 @@
-#!/usr/bin/env nix-shell
-#! nix-shell -i bash 
+#!/usr/bin/env bash
 
 set -x
 # cd to the directory of the script
@@ -10,7 +9,7 @@ ENV=PRD pelican content -o prd-output -s pelicanconf.py
 
 # Add and commit changes
 pushd prd-output
-git add **.html **.css **.xml **.png tag/*.html
+git add */**.html */**.css **.xml **.png tag/*.html
 git commit -m "$(date)"
 
 # Push changes
