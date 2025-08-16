@@ -1,8 +1,0 @@
-name: mparusinski-github-io-src
-channels:
-  - conda-forge
-dependencies:         # everything under this, installed by conda
-  - python=2.7
-  - pip
-  - pip:
-      - -r file:requirements.txt

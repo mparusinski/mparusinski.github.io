@@ -1,23 +1,43 @@
-# Setting up virtual environment
+# Prerequisites
 
 Make sure you have Git LFS installed
 
-```sh
-sudo apt install git-lfs
+```bash
+sudo pacman -S git-lfs
 git lfs install
 git lfs fetch
 ```
 
-Requires Python 2.7
+Clone the project
 
-```sh
+```bash
+git clone --recursive git@github.com:mparusinski/mparusinski.github.io-src.git
+```
+
+# Run locally
+
+Requires Python 3 (last tested on python 3.13)
+
+```bash
+sudo pacman -S python
+```
+
+To setup up the virtual environment if not done already
+
+```bash
 virtualenv venv
 pip install -r requirements.txt
 ```
 
+Activate the virtual environment
+
+```bash
+source venv/bin/activate
+```
+
 Themes need to be installed:
 
-```sh
+```bash
 mkdir -p ~/dev
 pushd ~/dev
 git clone --recursive https://github.com/getpelican/pelican-themes
@@ -27,7 +47,6 @@ popd
 # Running Pelican server
 
 ```sh
-nix-shell
 ./develop_server.sh start 8080
 ```
 

@@ -2,3 +2,4 @@ fabric
 ipaddress
 pelican
 reload
+markdown
