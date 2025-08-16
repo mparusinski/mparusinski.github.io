@@ -7,12 +7,12 @@ Authors: Michal Parusinski
 Summary: Switching systemd-boot to GRUB on Archlinux
          so I can use tools snapper to create snapshots
          before updating archlinux
-Status: draft
+Status: published
 
 I intend to use BTRFS snapshots, snapper and pac-snap
 to be able to rollback archlinux if an update goes 
-wrong. However I use systemd-boot and the tools
-I intend to use required Grub
+wrong. However current it uses systemd-boot and the tools
+I intend to use required GRUB.
 
 # Requirements
 
@@ -49,7 +49,6 @@ You need to copy `options` field to `GRUB_CMDLINE_LINUX` but do not copy
 
 Then generate the GRUB configuration `grub-mkconfig -o /boot/grub/grub.cfg`
 and check the content of the file.
-
 
 For more articles about Linux the following 
 RSS feed is available over [here](/feeds/linux.rss.xml).

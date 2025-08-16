@@ -4,7 +4,10 @@ Category: xmonad
 Tags: xmonad, highdpi, lowdpi
 Slug: switching-between-high-low-dpi
 Authors: Michal Parusinski
-Summary: TODO: To be written (multiple lines)
+Summary: I have created scripts to help automatically switch 
+         between low DPI and high DPI settings in XMonad which
+         comes in handy on a high DPI laptop that may be connected
+         to low DPI monitors
 Status: published
 
 # Context
