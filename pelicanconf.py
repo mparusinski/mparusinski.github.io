@@ -8,9 +8,24 @@ import os
 reload(sys)
 
 AUTHOR = u'Michal Parusinski'
-SITENAME = u'Michal Parusinski - Personal Site'
+SITENAME = u'Michal Parusinski'
+SITESUBTITLE = u'Senior Software Engineer'
+SITEDESCRIPTION = u'Michal Parusinski\s Personal Blog'
 SITEURL = 'https://michal.parusinski.me' if os.environ.get('ENV', 'DEV') == 'PRD' else 'http://localhost:8080'
-SITELOGO = '/images/profile.jpg'
+SITELOGO = SITEURL + '/images/profile.jpg'
+FAVICON = SITEURL + '/images/favicon.ico'
+
+# Visual style
+BROWSER_COLOR = "#333333"
+ROBOTS = "index, follow"
+
+# Copyright and legal stuff
+CC_LICENSE = {
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike",
+    "version": "4.0",
+    "slug": "by-nc-sa"
+}
+COPYRIGHT_YEAR = 2025
 
 # Analytics
 MATOMO_SITE_ID = 1
@@ -21,6 +36,7 @@ PATH = 'content'
 TIMEZONE = 'Europe/Paris'
 
 DEFAULT_LANG = u'en'
+OG_LOCALE = "en_IE"
 LOCALE = "en_IE.UTF-8"
 
 FEED_ALL_RSS = 'feeds/all.rss.xml'
