@@ -4,13 +4,14 @@ from __future__ import unicode_literals
 import sys
 from importlib import reload
 import os
+from datetime import datetime
 
 reload(sys)
 
 AUTHOR = u'Michal Parusinski'
 SITENAME = u'Michal Parusinski'
 SITESUBTITLE = u'Senior Software Engineer'
-SITEDESCRIPTION = u'Michal Parusinski\s Personal Blog'
+SITEDESCRIPTION = u'Personal Blog'
 SITEURL = 'https://michal.parusinski.me' if os.environ.get('ENV', 'DEV') == 'PRD' else 'http://localhost:8080'
 SITELOGO = SITEURL + '/images/profile.jpg'
 FAVICON = SITEURL + '/images/favicon.ico'
@@ -25,7 +26,7 @@ CC_LICENSE = {
     "version": "4.0",
     "slug": "by-nc-sa"
 }
-COPYRIGHT_YEAR = 2025
+COPYRIGHT_YEAR = datetime.now().year
 
 # Analytics
 MATOMO_SITE_ID = 1
@@ -56,7 +57,14 @@ STATIC_PATHS = ['images', 'pdfs']
 
 # Social widget
 SOCIAL = (('linkedin', 'https://www.linkedin.com/in/michal-parusinski-b7b18458/'),
-    	  ('github', 'https://github.com/mparusinski'),)
+    	  ('github', 'https://github.com/mparusinski'),
+          ('rss', '/feeds/all.atom.xml'))
+
+MAIN_MENU = True
+MENUITEMS = (('Archives', '/archives.html'),
+             ('Categories', '/categories.html'),
+             ('Tags', '/tags.html'))
+
 
 DEFAULT_PAGINATION = 10
 
