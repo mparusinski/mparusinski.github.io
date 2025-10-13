@@ -1,7 +1,7 @@
 Snaps, Flatpaks, AppImage which one is ahead?
 #############################################
 :date: 2019-01-13 13:28
-:author: michalparusinski
+:author: Michal Parusinski
 :category: Linux
 :slug: snaps-flatpaks-appimages-which-one-is-ahead
 :status: published

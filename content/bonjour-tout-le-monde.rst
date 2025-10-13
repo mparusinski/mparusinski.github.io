@@ -1,7 +1,7 @@
 New blog | Nouveau blog
 #######################
 :date: 2018-01-06 18:37
-:author: michalparusinski
+:author: Michal Parusinski
 :category: Non classé
 :slug: bonjour-tout-le-monde
 :status: published

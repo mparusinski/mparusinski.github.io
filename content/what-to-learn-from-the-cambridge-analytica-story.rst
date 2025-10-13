@@ -1,7 +1,7 @@
 What to learn from the Cambridge Analytica story
 ################################################
 :date: 2018-03-30 12:14
-:author: michalparusinski
+:author: Michal Parusinski
 :category: Non classé
 :slug: what-to-learn-from-the-cambridge-analytica-story
 :status: published

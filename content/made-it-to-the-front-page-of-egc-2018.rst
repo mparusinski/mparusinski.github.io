@@ -1,7 +1,7 @@
 Made it to the front page of EGC 2018
 #####################################
 :date: 2018-05-19 17:03
-:author: michalparusinski
+:author: Michal Parusinski
 :category: Non classé
 :slug: made-it-to-the-front-page-of-egc-2018
 :status: published

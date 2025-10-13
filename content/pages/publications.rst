@@ -1,7 +1,7 @@
 Publications
 ############
 :date: 2018-01-10 16:59
-:author: michalparusinski
+:author: Michal Parusinski
 :slug: publications
 :status: published
 

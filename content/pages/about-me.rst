@@ -1,7 +1,7 @@
 About Me
 ########
 :date: 2018-01-07 10:09
-:author: michalparusinski
+:author: Michal Parusinski
 :slug: about-me
 :status: published
 
