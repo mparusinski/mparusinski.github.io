@@ -9,7 +9,7 @@ ENV=PRD pelican content -o prd-output -s pelicanconf.py
 
 # Add and commit changes
 pushd prd-output
-git add **.html **.css **.xml **.png **.jpg **.ico tag/*.html
+git add **.html */**.html **.css **.xml **.png **.jpg **.ico tag/*.html
 git commit -m "$(date)"
 
 # Push changes
