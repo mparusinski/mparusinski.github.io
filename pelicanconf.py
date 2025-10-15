@@ -58,7 +58,8 @@ STATIC_PATHS = ['images', 'pdfs']
 # Social widget
 SOCIAL = (('linkedin', 'https://www.linkedin.com/in/michal-parusinski-b7b18458/'),
     	  ('github', 'https://github.com/mparusinski'),
-          ('rss', '/feeds/all.atom.xml'))
+          ('rss', '/feeds/all.atom.xml'),
+          ('mastodon', 'https://ieji.de/@mparus'))
 
 MAIN_MENU = True
 MENUITEMS = (('Archives', '/archives.html'),
