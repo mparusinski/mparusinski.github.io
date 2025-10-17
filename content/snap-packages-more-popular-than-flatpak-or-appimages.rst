@@ -173,7 +173,7 @@ I tried being impartial and accurate but you should take everything I state with
 Try researching on your own.
 
 Because counting on my own whether each piece of software on Linux is or not available as a Snaps, as a
-FlatPak or as an AppImage is time consuming, I decided to take a subset of populare Linux applications. 
+FlatPak or as an AppImage is time consuming, I decided to take a subset of popular Linux applications. 
 To avoid putting personal bias in the list I choose the set of software listed on `FossMint <https://www.fossmint.com/most-used-linux-applications/>`_. 
 I excluded *Google Drive* and *Evernote* as they are not official packaged for Linux. This should give
 us a rough idea of the percentage of applications moving to universal packaging.
@@ -224,7 +224,7 @@ What holding back either Snaps, FlatPak or AppImage?
 What stops developers from using Snaps, FlatPaks or AppImages?
 I searched various forums and GitHub for answers. Here are some of the main reasons:
 
-* **Lack of time, resources or motivition:** This is one of the main reasons for not seeing a package format being adopted. See for instance the following links `1 <https://github.com/albertlauncher/albert/issues/407>`_, `2 <https://sourceforge.net/p/freecol/improvement-requests/218/>`_, `3 <https://github.com/freeorion/freeorion/issues/1236>`_, `4 <https://github.com/f4exb/sdrangel/issues/113>`_, ... . This should not be surprising because most software is developed by hobbyists and they don't necessarily have the time to learn/build for a new packaging format.
+* **Lack of time, resources or motivation:** This is one of the main reasons for not seeing a package format being adopted. See for instance the following links `1 <https://github.com/albertlauncher/albert/issues/407>`_, `2 <https://sourceforge.net/p/freecol/improvement-requests/218/>`_, `3 <https://github.com/freeorion/freeorion/issues/1236>`_, `4 <https://github.com/f4exb/sdrangel/issues/113>`_, ... . This should not be surprising because most software is developed by hobbyists and they don't necessarily have the time to learn/build for a new packaging format.
 * **Not even packaged:** I was surprised to see lots of software projects not even packaging on Linux to begin with (for instance *rsync* and *tmux*). These projects just assume **maintainers** will package
 * **Software no longer developed**: Lots of software are no longer being developed. For instance, *Frozen Bubble* was last updated in **2010** whilst *Banshee* was last updated in **2014**. It is hard to expect projects with no developers to magically create a Snaps, FlatPaks or AppImages.
 * **Lack of agreement over which format to use**: This is not frequent but fairly telling. If Snaps, FlatPak or AppImage are supposed to be the **Universal Package Format** how come we have **3** of them. *RStudio* `could not agree <https://github.com/rstudio/rstudio/issues/3079>`_ over which format to use.

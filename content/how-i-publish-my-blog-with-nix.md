@@ -5,7 +5,7 @@ Tags: pelican, nix
 Slug: publish-website-using-nix
 Authors: Michal Parusinski
 Summary: How to publish a static website using Nix,
-         specifically a website genrated with Pelican
+         specifically a website generated with Pelican
          and managed with Nix Flakes.
 Status: published
 
@@ -289,7 +289,7 @@ Here is how it is done:
 
 In the above code we refactor the code by moving the package
 definition into the `static-website` variable in the 
-`let ... in ...` clause. We also create a subcomponent as
+`let ... in ...` clause. We also create a sub-component as
 a shell application derivation called `serv` which 
 simply run the pelican local server.
 

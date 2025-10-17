@@ -54,7 +54,7 @@ our models are working. However there are some limits to metrics:
 the distance between the wanted output and the output the network is producing. This is where *losses* 
 come into play.
 2. You need to have some good baselines. In other words the metric in itself is not useful, you need
-to have an objectif. Something like do better than simple pixel doubling or bicubic interpolation.
+to have an objective. Something like do better than simple pixel doubling or bi-cubic interpolation.
 3. Metrics will be sensitive to the data you use. You may land on images that are easy to upsample
 and the metric may be deceptively good. This is why you should compute the metrics on the entire 
 dataset and do some statistics on it.
@@ -67,5 +67,5 @@ between the ideal output and the current output. In our case we will use mean sq
 it is simple and fits our purpose. In general always make sure you are using an appropriate
 loss function.
 
-In terms of baselines my objectif will be to perform better thant straight upsampling via
-nearest and bilinear interpolation.
+In terms of baselines my objectify will be to perform better than straight upsampling via
+nearest and bi-linear interpolation.

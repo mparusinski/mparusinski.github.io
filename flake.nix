@@ -21,6 +21,10 @@
     deps = with pkgs; [
       pelican-flex-theme
       (python3.withPackages (ps: [ ps.pelican ps.markdown ]))
+      (aspellWithDicts (dicts: with dicts; [
+        en
+        en-computers
+      ]))
     ];
     inherit (gitignore.lib) gitignoreSource;
     static-website = pkgs.stdenv.mkDerivation {

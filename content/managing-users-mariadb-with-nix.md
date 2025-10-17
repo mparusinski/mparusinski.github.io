@@ -12,7 +12,7 @@ Status: published
 
 Recently I had the following challenge: manage database
 (robotic) users using nix. More specifically I wanted
-to declare a list of mariadb/mysql users, alongside
+to declare a list of MariaDB/MySQL users, alongside
 passwords, and permissions using nix. And while 
 nix has some options for this (e.g. `services.mysql.ensureUsers.*.name`).
 Some aspects can't be declared with nix options

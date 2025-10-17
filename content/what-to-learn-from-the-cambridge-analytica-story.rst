@@ -54,7 +54,7 @@ https://www.techradar.com/how-to/internet/facebook-privacy-and-security-tips-130
    have serious limitations in practice (see
    .\ https://www.eff.org/deeplinks/2010/04/facebook-timeline). So even
    if Facebook is secure it is hard to guarantee all your Facebook
-   friends access Facebook securily (many people have malware on their
+   friends access Facebook securely (many people have malware on their
    computer). To summarise it is far harder to restrict access to your
    content on your Facebook than you might think, so it might be wise to
    treat it as public discourse.

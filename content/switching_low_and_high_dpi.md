@@ -28,7 +28,7 @@ High DPI monitors have such a high resolution they require bigger fonts
 and upscaling.
 
 In general on Linux, Wayland based window managers and desktop 
-environmenti, like Gnome or Hyprland handle the best high DPI settings. 
+environments, like Gnome or Hyprland handle the best high DPI settings. 
 They support fractional scaling (for when monitors are 
 halfway between low and high DPI). They work nicely with 
 mixed setups like described above.

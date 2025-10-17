@@ -8,7 +8,7 @@ Made it to the front page of EGC 2018
 
 |image0|
 
-Apparently I made to the front page of the European Go Congree 2018
+Apparently I made to the front page of the European Go Congress 2018
 (Pisa) web page.
 
 `EGC's article <https://egc2018.it/en/news/view/id-32.html>`__

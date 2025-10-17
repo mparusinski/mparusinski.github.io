@@ -1,7 +1,7 @@
 Title: Switching systemd-boot to GRUB on Archlinux
 Date: 2025-08-14 12:00
-Category: linux
-Tags: archlinux, linux
+Category: Linux
+Tags: archlinux, Linux
 Slug: swap-systemd-boot-with-grub
 Authors: Michal Parusinski
 Summary: Switching systemd-boot to GRUB on Archlinux

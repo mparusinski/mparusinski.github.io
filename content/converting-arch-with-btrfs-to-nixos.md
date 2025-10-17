@@ -2,10 +2,10 @@ Title: Converting Archlinux with BTRFS into NixOS
 Date: 2024-08-24 11:39
 Modified: 2025-03-01 14:04
 Category: nix
-Tags: linux, nix, btrfs
+Tags: Linux, nix, BTRFS
 Slug: arch-btrfs-into-nixos
 Authors: Michal Parusinski
-Summary: How to convert an Arch Linux system using a Btrfs filesystem into a NixOS
+Summary: How to convert an Arch Linux system using a BTRFS filesystem into a NixOS
          system without reformatting or using a USB live distro.
 Status: published
 
@@ -13,14 +13,14 @@ Recently I have converted my laptop from Archlinux into NixOS without
 reformatting or plugging a USB live distro and kept my home partition as is.
 This was done from the existing Archlinux install.
 
-The former system was installed on top a BTRFS root subvolume. I use that to my 
+The former system was installed on top a BTRFS root sub-volume. I use that to my 
 advantage. These steps are for NixOS specifically but in principle could be
 done with other distributions.
 
 ## Former setup
 
 The former setup is Arch installed on top of BTRFS with full disk encryption
-with systemd-boot (on EFI). Two subvolumes were used : `root` and `home` used
+with systemd-boot (on EFI). Two sub-volumes were used : `root` and `home` used
 respectively for `/` and `/home/`. The layout can be summarized by
 
 ```bash
@@ -38,7 +38,7 @@ ID 257 gen 2394 top level 5 path home
 (... some lines are omitted here)
 ```
 
-The goal will be to create a new `root` subvolume for NixOS called `nixos_root`
+The goal will be to create a new `root` sub-volume for NixOS called `nixos_root`
 
 ## Installing NixOS tools
 

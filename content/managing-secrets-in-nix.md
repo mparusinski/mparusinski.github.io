@@ -3,7 +3,7 @@ Date: 2024-10-25 21:26
 Modified: 2024-10-25 21:26
 Category: nix
 Tags: linux, nix, security
-Slug: managin-secrets-in-nix-using-agenix
+Slug: managing-secrets-in-nix-using-agenix
 Authors: Michal Parusinski
 Summary: How to manage secrets in a Nix configuration
          using Agenix, a tool built on top of the 
@@ -13,7 +13,7 @@ Status: published
 If tomorrow my laptop were to go in flames, I would lose two things.
 First I would lose my data, and this is what backups are for. The
 second thing I would lose is my configuration (software installed,
-network setup, ...). Nix offers a way to perserve this (assuming 
+network setup, ...). Nix offers a way to preserve this (assuming 
 the configuration is replicated externally like GitHub).
 
 But storing one's configuration is Nix comes with challenges. One of those 
@@ -57,7 +57,7 @@ There is the file layout of my Nix configuration over at (GitHub)[https://github
 
 (The layout is inspired from ...) TODO: Find source
 
-There are two parts each divided into two subparts :
+There are two parts each divided into two sub-parts :
 * The build system build on top of Nix and Flakes
     * `flake.nix` and `flake.lock` describe how to build a nix configuration on a given system.
     * `build.sh` which launches the appropriate Nix build command for the underlying system.
@@ -66,7 +66,7 @@ There are two parts each divided into two subparts :
     * `hosts` defines configuration for given systems.
 
 Naively secrets (passwords, keys, API tokens, ...) would be stored in plain text somewhere
-in the files mentionned here.
+in the files mentioned here.
 
 # Agenix explained
 
@@ -82,7 +82,7 @@ will have to decrypt the secrets, ...
 
 Agenix is build on top of [age](https://github.com/FiloSottile/age) which is an encryption tool.
 Its particularity is Age encrypted secrets can have multiple recipients and can use SSH
-asymetric encryption (a key for encryption, a key for decryption). Agenix uses `age` to make
+asymmetric encryption (a key for encryption, a key for decryption). Agenix uses `age` to make
 the secret decryptable by authorized actors : you and the systems (which have their own 
 SSH keys) that need to access the secrets and no one else.
 
