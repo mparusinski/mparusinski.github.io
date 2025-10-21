@@ -10,7 +10,7 @@ reload(sys)
 
 AUTHOR = u'Michal Parusinski'
 SITENAME = u'Michal Parusinski'
-SITESUBTITLE = u'Senior Software Engineer'
+SITESUBTITLE = u'Senior Software and ML Engineer'
 SITEDESCRIPTION = u'Personal Blog'
 SITEURL = 'https://michal.parusinski.me' if os.environ.get('ENV', 'DEV') == 'PRD' else 'http://localhost:8080'
 SITELOGO = SITEURL + '/images/profile.jpg'

@@ -7,12 +7,11 @@ About Me
 
 Problem solving, innovative and creative with a fondness for challenging myself 🥊
 
-Over 20 years of experience in software development for Unix/Linux systems, with a focus on system level and functional programming languages.
+Over 20 years of experience in software development for Unix/Linux systems with experience in mathematics, statistics and artificial intelligence.
 
-Graduated with first class honours at from Imperial College London in Mathematics and Computer Science. Published two scientific papers and submitted one patent.
+Graduated with first class honours at from Imperial College London in Mathematics and Computer Science. Published two scientific papers relating to applied machine learning and submitted one patent.
 
 As a hobby I enjoy martial arts and combat sports, with 9 years of experience in a combination of Taekwondo, Krav Maga, Muay Thaï, Kung Fu and Ju Jitsu.
-
 
 Books read
 ----------
