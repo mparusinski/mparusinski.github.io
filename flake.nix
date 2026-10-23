@@ -72,7 +72,7 @@
             check-added-large-files.enable = true;
           };
         };
-      in
+    in
     {
       # `nix flake check` runs every hook against the whole repo (useful in CI)
       checks = forAllSystems (pkgs: {
@@ -82,7 +82,7 @@
       # `nix build` -> ./result contains the built site (uses publishconf.py
       packages = forAllSystems (pkgs: {
         default = pkgs.stdenvNoCC.mkDerivation {
-          pname = "pelican-site";
+          pname = "michal-parusinski-me";
           version = "0.1.0";
           src = self;
 
@@ -90,6 +90,7 @@
 
           buildPhase = ''
             runHook preBuild
+            export PELICAN_THEME=${flex-theme}
             pelican content -s publishconf.py -o output
             runHook postBuild
           '';
@@ -130,7 +131,7 @@
               pkgs.git
             ] ++ hooks.enabledPackages;
 
-            shell = ''
+            shellHook = ''
               ${hooks.shellHook}
               export PELICAN_THEME=${flex-theme}
               echo "Pelican dev shell - try: pelican --autoreload --listen"
