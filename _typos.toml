@@ -1,6 +1,7 @@
 [default]
 # Lines containing this HTML comment are skipped
 extend-ignore-re = ['(?Rm)^.*<!-- spellcheck-ignore -->$']
+locale = "en-gb"
 
 [default.extend-words]
 nixos = "nixos"
