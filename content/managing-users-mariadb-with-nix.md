@@ -6,14 +6,14 @@ Slug: manage-db-users-with-nix
 Authors: Michal Parusinski
 Summary: How to manage data users, specifically for MySQL/MariaDB
          using Nix. The process involved declaring user configurations,
-         creating scripts to apply configurations and automating the 
+         creating scripts to apply configurations and automating the
          process with systemd.
 Status: published
 
 Recently I had the following challenge: manage database
 (robotic) users using nix. More specifically I wanted
 to declare a list of MariaDB/MySQL users, alongside
-passwords, and permissions using nix. And while 
+passwords, and permissions using nix. And while
 nix has some options for this (e.g. `services.mysql.ensureUsers.*.name`).
 Some aspects can't be declared with nix options
 like the credentials or its permissions for given databases.
@@ -42,16 +42,16 @@ dbUsecaseConfig = {
 };
 ```
 
-Should be self explanatory. Note `passwordFile` is a path to 
-a file, here I use `agenix` to manage secrets, which decrypts the 
+Should be self explanatory. Note `passwordFile` is a path to
+a file, here I use `agenix` to manage secrets, which decrypts the
 password file with adequate permissions to prevent leaks
 (see article about [agenix]({filename}/managing-secrets-in-nix.md)).
 
 # Set up script to apply configuration
 
-The second step is to create a script that applies the 
+The second step is to create a script that applies the
 configuration. This is done using `pkgs.writeShellScript`
-which generates a shell script and stores it as nix 
+which generates a shell script and stores it as nix
 component (under `/nix/store/`).
 
 The syntax of the function
@@ -68,7 +68,7 @@ To make this modular, I use a function that takes a configuration as input
 and produces a corresponding shell script:
 
 ```nix
-applyMySQLConf = 
+applyMySQLConf =
   {
     database,
     passwordFile,
@@ -100,7 +100,7 @@ usecaseConfScript = applyMySQLConf dbUsecaseConfig;
 # Automatically apply the configuration using systemd
 
 Now, we have a script which applies a configuration, but
-nothing actually runs the script. This is 
+nothing actually runs the script. This is
 solved by using systemd services :
 
 ```nix
@@ -109,7 +109,7 @@ systemd.services.apply-mysql-conf = {
   wants = [ "mysql.service" ];
   wantedBy = [ "multi-user.target" ];
   serviceConfig = {
-    PremissionsStartOnly = true;
+    PermissionsStartOnly = true;
     RemainAfterExit = true;
     ExecStart = ''
       ${usecaseConfScript}
@@ -296,8 +296,8 @@ as so:
 # Summary
 
 In this article I show to apply
-MySQL user configuration automatically using Nix and 
+MySQL user configuration automatically using Nix and
 put all of this in a module.
 
-For more articles about Nix and NixOS the following 
+For more articles about Nix and NixOS the following
 RSS feed is available over [here](/feeds/nix.rss.xml).
