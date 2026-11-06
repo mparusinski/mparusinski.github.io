@@ -1,0 +1,9 @@
+[default]
+# Lines containing this HTML comment are skipped
+extend-ignore-re = ['(?Rm)^.*<!-- spellcheck-ignore -->$']
+
+[default.extend-words]
+nixos = "nixos"
+
+[files]
+extend-exclude = ["output/", "cache/"]

@@ -70,6 +70,12 @@
             trim-trailing-whitespace.enable = true;
             check-yaml.enable = true;
             check-added-large-files.enable = true;
+
+            # Detect typos
+            typos = {
+              enable = true;
+              files = "^content/";
+            };
           };
         };
     in
