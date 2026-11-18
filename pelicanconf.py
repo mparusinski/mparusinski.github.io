@@ -25,9 +25,9 @@ ROBOTS = "index, follow"
 
 # Copyright and legal stuff
 CC_LICENSE = {
-    "name": "Creative Commons Attribution-NonCommercial-ShareAlike",
+    "name": "Creative Commons Attribution-ShareAlike",
     "version": "4.0",
-    "slug": "by-nc-sa",
+    "slug": "by-sa",
 }
 COPYRIGHT_YEAR = datetime.now().year
 
