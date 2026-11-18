@@ -1,9 +1,8 @@
 # Prerequisites
 
-Make sure you have Git LFS installed
+Make sure you have Git LFS and Nix (with flakes enabled) installed
 
 ```bash
-sudo pacman -S git-lfs
 git lfs install
 git lfs fetch
 ```
@@ -12,48 +11,40 @@ Clone the project
 
 ```bash
 git clone --recursive git@github.com:mparusinski/mparusinski.github.io-src.git
+cd mparusinski.github.io-src
 ```
 
 # Run locally
 
-Requires Python 3 (last tested on python 3.13)
+Enter the Nix dev shell (provides Pelican, the Flex theme and the
+pre-commit hooks):
 
 ```bash
-sudo pacman -S python
+nix develop
 ```
 
-To setup up the virtual environment if not done already
+Start the live-reloading dev server on http://localhost:8000:
 
 ```bash
-virtualenv venv
-pip install -r requirements.txt
+nix run
 ```
 
-Activate the virtual environment
+# Build and publish
+
+Build the static site into `./result` (uses `publishconf.py`):
 
 ```bash
-source venv/bin/activate
+nix build
 ```
 
-Themes need to be installed:
+Publish to GitHub Pages by syncing the build into the `prd-output`
+submodule (the `mparusinski.github.io` repository) and pushing it:
 
 ```bash
-mkdir -p ~/dev
-pushd ~/dev
-git clone --recursive https://github.com/getpelican/pelican-themes
-popd
-```
-
-# Running Pelican server
-
-```sh
-./develop_server.sh start 8080
-```
-
-# Updating the pages
-
-```sh
-./publish.sh
+cp -r result/* prd-output/
+git -C prd-output add -A
+git -C prd-output commit -m "publish: update site"
+git -C prd-output push
 ```
 
 # References
