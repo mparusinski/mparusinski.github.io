@@ -51,11 +51,13 @@ EXTRA_PATH_METADATA = {
     # each stub is copied verbatim to its target path.
     "extra/contact-redirect.html.txt": {"path": "pages/contact.html"},
     "extra/about-me-redirect.html.txt": {"path": "pages/about-me.html"},
+    "extra/cv-redirect.html.txt": {"path": "pages/cv.html"},
 }
 STATIC_PATH = [
     "extra/robots.txt",
     "extra/contact-redirect.html.txt",
     "extra/about-me-redirect.html.txt",
+    "extra/cv-redirect.html.txt",
 ]
 STATIC_PATHS = [
     "images",
@@ -63,6 +65,7 @@ STATIC_PATHS = [
     "extra/robots.txt",
     "extra/contact-redirect.html.txt",
     "extra/about-me-redirect.html.txt",
+    "extra/cv-redirect.html.txt",
 ]
 
 # Blogroll
