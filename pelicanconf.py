@@ -8,7 +8,10 @@ reload(sys)
 
 AUTHOR = "Michal Parusinski"
 SITENAME = "Michal Parusinski"
-SITESUBTITLE = "Senior Software and ML Engineer"
+SITESUBTITLE = """
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+"""
 SITEDESCRIPTION = "Personal Blog"
 SITEURL = (
     "https://michal.parusinski.me"
@@ -76,10 +79,11 @@ REDIRECTS = {
 
 # Social widget
 SOCIAL = (
-    ("linkedin", "https://www.linkedin.com/in/michal-parusinski-b7b18458/"),
+    ("linkedin", "https://www.linkedin.com/in/michalparusinski/"),
     ("github", "https://github.com/mparusinski"),
     ("rss", "/feeds/all.atom.xml"),
-    ("mastodon", "https://ieji.de/@mparus"),
+    ("mastodon", "https://mastodon.art/@mparus"),
+    ("instagram", "https://www.instagram.com/michalparusinski/"),
 )
 
 MAIN_MENU = True
