@@ -1,58 +1,36 @@
 Title: Publishing a pelican website using nix
 Date: 2025-01-19 12:00
+Modified: 2026-11-10 15:38
 Category: nix
-Tags: pelican, nix
+Tags: pelican, nix, linux, technology
 Slug: publish-website-using-nix
 Authors: Michal Parusinski
-Summary: How to publish a static website using Nix,
-         specifically a website generated with Pelican
-         and managed with Nix Flakes.
+Summary: How to publish a static website using Nix, specifically a website generated with Pelican and managed with Nix Flakes.
 Status: published
 
-This website is statically generated using [pelican](https://getpelican.com/) and development on the 
-website is done via [nix flakes](https://nixos.wiki/wiki/Flakes). 
-Here is how :
+This website is statically generated using [pelican](https://getpelican.com/) and development on the website is done via [nix flakes](https://nixos.wiki/wiki/Flakes). Here is how :
 
 # Overview
 
-I use pelican to publish this website. Pelican is a 
-python based command line tool to generate a static 
-website. Pelican requires writing the articles in
-reStructuredText or Markdown and placing these files
-in a folder which I call `content`. To generate
-the website I simply run a command
+I use pelican to publish this website. Pelican is a python based command line tool to generate a static website. Pelican requires writing the articles in reStructuredText or Markdown and placing these files in a folder which I call `content`. To generate the website I simply run a command
 
-```bash
+```
 pelican -r content -o output -s pelicanconf.py
 ```
 
-I will not cover the details on how to install Pelican. In the 
-above command I specify the source folder `content`,
-the `output` destination folder and finally a 
-configuration file called `pelicanconf.py` that 
-contain various website information like the
-name of website, the locale or the theming.
+I will not cover the details on how to install Pelican. In the above command I specify the source folder `content`, the `output` destination folder and finally a configuration file called `pelicanconf.py` that contain various website information like the name of website, the locale or the theming.
 
-While pelican is simple, it still requires a 
-lot of small steps every time you want to
-publish an article. Which is why I use nix
-to automate as much as possible to leave
-as little friction.
+While pelican is simple, it still requires a lot of small steps every time you want to publish an article. Which is why I use nix to automate as much as possible to leave as little friction.
 
-I will explain how I use Nix flakes to manage
-dependencies, build the website and run it locally.
-I will leave publishing for possible future article.
+I will explain how I use Nix flakes to manage dependencies, build the website and run it locally. I will leave publishing for possible future article.
 
 # Creating a development environment (nix-shell)
 
-The purpose of a nix shell is to have a shell 
-environment where all the tooling is installed
-and one can develop various helper scripts (e.g. 
-script to run the website locally).
+The purpose of a nix shell is to have a shell environment where all the tooling is installed and one can develop various helper scripts (e.g. script to run the website locally).
 
 First I create the `flake.nix` file:
 
-```nix
+```
 {
     description = "Simple blog project";
     inputs = {
@@ -72,24 +50,18 @@ First I create the `flake.nix` file:
 }
 ```
 
-Basically this tells how to make a shell environment
-with pelican installed and markdown support. It can
-be invoked like this:
+Basically this tells how to make a shell environment with pelican installed and markdown support. It can be invoked like this:
 
-```shell
+```
 nix develop
 pelican -r ./content -o ./dev-output -s pelicanconf.py
 ```
 
-However, this may not work for everyone
-because I use an external theme.
+However, this may not work for everyone because I use an external theme.
 
-When it is not a flake project (i.e the project root does not
-have a `flake.nix`) we turn the external dependency into a
-derivation *from scratch*. This can be done
-using `fetchFromGitHub`:
+When it is not a flake project (i.e the project root does not have a `flake.nix`) we turn the external dependency into a derivation *from scratch*. This can be done using `fetchFromGitHub`:
 
-```nix
+```
 {
     description = "Simple blog project";
     inputs = {
@@ -119,21 +91,14 @@ using `fetchFromGitHub`:
 }
 ```
 
-Now after running `nix develop` I can access the 
-path to the theme via the environment
-variable **PELICAN_THEME** (which happens to be
-what I use in `pelicanconf.py`).
+Now after running `nix develop` I can access the path to the theme via the environment variable **PELICAN\_THEME** (which happens to be what I use in `pelicanconf.py`).
 
 # Building the website
 
-Next step is to implement the build step. This
-is done by specifying the `packages.${system}.default`
-output derivation. Now  
-by building the website, I mean generating
-the static files, not running a local instance. 
-Running the website locally will be explained later.
+Next step is to implement the build step. This is done by specifying the `packages.${system}.default` output derivation. Now
+by building the website, I mean generating the static files, not running a local instance. Running the website locally will be explained later.
 
-```nix
+```
 {
     description = "Simple blog project";
     inputs = {
@@ -176,18 +141,11 @@ Running the website locally will be explained later.
 }
 ```
 
-Just like a Makefile we specify how to *build* 
-the project using the `buildPhase` and
-how to install using the `installPhase`; all
-of this within `stdenv.mkDerivation`. 
+Just like a Makefile we specify how to *build* the project using the `buildPhase` and how to install using the `installPhase`; all of this within `stdenv.mkDerivation`.
 
-There is however one problem with this derivation.
-It fetches all the files instead of only the 
-files it needs. To fix this I use
-[gitignore.nix](https://github.com/hercules-ci/gitignore.nix)
-which filters the source folder using the .gitignore file.
+There is however one problem with this derivation. It fetches all the files instead of only the files it needs. To fix this I use [gitignore.nix](https://github.com/hercules-ci/gitignore.nix) which filters the source folder using the .gitignore file.
 
-```nix
+```
 {
     description = "Simple blog project";
     inputs = {
@@ -225,27 +183,19 @@ which filters the source folder using the .gitignore file.
 
 Now you can build the website by running the command
 
-```shell
+```
 nix build
 ```
 
-You can access the website in the `result` folder (which
-is a link to the created derivation in the nix store).
+You can access the website in the `result` folder (which is a link to the created derivation in the nix store).
 
 # Launching the website locally
 
-To run the locally we define an application in 
-the Nix flake file. To run the website locally will be done in three
-steps :
-1. Create a shell script to run the website (using
-nix of course)
-2. Define an application in `flake.nix`
-3. Make the shell script and the package a
-dependency of the application
+To run the locally we define an application in the Nix flake file. To run the website locally will be done in three steps : 1. Create a shell script to run the website (using nix of course) 2. Define an application in `flake.nix` 3. Make the shell script and the package a dependency of the application
 
 Here is how it is done:
 
-```nix
+```
 {
     # ... inputs ...
     outputs = { self, nixpkgs, gitignore }: let
@@ -287,39 +237,22 @@ Here is how it is done:
 }
 ```
 
-In the above code we refactor the code by moving the package
-definition into the `static-website` variable in the 
-`let ... in ...` clause. We also create a sub-component as
-a shell application derivation called `serv` which 
-simply run the pelican local server.
+In the above code we refactor the code by moving the package definition into the `static-website` variable in the `let ... in ...` clause. We also create a sub-component as a shell application derivation called `serv` which simply run the pelican local server.
 
 To run the website locally simply do
-```bash
+
+```
 nix run
 ```
 
-![resulting_image](images/pelican-flake-static-website.png)
+![](images/pelican-flake-static-website.png)
 
 ## Updating the website
 
-Now if you make changes to your website (e.g. add a new
-article markdown file) you may not see the changes
-after running `nix run` or `nix build`, the most
-likely reason for this is that flakes track the
-latest state of the git repository; meaning
-you may need to `git add` files for changes to 
-be reflected.
+Now if you make changes to your website (e.g. add a new article markdown file) you may not see the changes after running `nix run` or `nix build`, the most likely reason for this is that flakes track the latest state of the git repository; meaning you may need to `git add` files for changes to be reflected.
 
 # Summary
 
-In this article I show how to use Nix flakes
-to manage the development life-cycle of a 
-statically generated website using pelican.
+In this article I show how to use Nix flakes to manage the development life-cycle of a statically generated website using pelican.
 
-Nix flakes are used to manage the development 
-environment (like virtual environments in Python),
-build the website (like in `make build`) and run the
-website locally (like a `docker run`).
-
-For more articles about Nix and NixOS the following 
-RSS feed is available over [here](/feeds/nix.rss.xml).
+Nix flakes are used to manage the development environment (like virtual environments in Python), build the website (like in `make build`) and run the website locally (like a `docker run`).

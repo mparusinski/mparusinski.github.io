@@ -1,39 +1,24 @@
 Title: Managing databases users using nix
 Date: 2025-02-11 12:00
+Modified: 2026-10-14 13:18
 Category: nix
-Tags: pelican, nix
+Tags: pelican, nix, linux, technology
 Slug: manage-db-users-with-nix
 Authors: Michal Parusinski
-Summary: How to manage data users, specifically for MySQL/MariaDB
-         using Nix. The process involved declaring user configurations,
-         creating scripts to apply configurations and automating the
-         process with systemd.
+Summary: How to manage data users, specifically for MySQL/MariaDB using Nix. The process involved declaring user configurations, creating scripts to apply configurations and automating the process with systemd.
 Status: published
 
-Recently I had the following challenge: manage database
-(robotic) users using nix. More specifically I wanted
-to declare a list of MariaDB/MySQL users, alongside
-passwords, and permissions using nix. And while
-nix has some options for this (e.g. `services.mysql.ensureUsers.*.name`).
-Some aspects can't be declared with nix options
-like the credentials or its permissions for given databases.
+Recently I had the following challenge: manage database (robotic) users using nix. More specifically I wanted to declare a list of MariaDB/MySQL users, alongside passwords, and permissions using nix. And while nix has some options for this (e.g. `services.mysql.ensureUsers.*.name`). Some aspects can’t be declared with nix options like the credentials or its permissions for given databases.
 
-There is a way to solve this using nix using three steps:
-  1. Declaring the user configuration in an object
-  2. Creating nix packaged scripts that will apply a configuration to the database
-  3. Creating a systemd unit that runs the previous scripts when appropriate
+There is a way to solve this using nix using three steps: 1. Declaring the user configuration in an object 2. Creating nix packaged scripts that will apply a configuration to the database 3. Creating a systemd unit that runs the previous scripts when appropriate
 
-In this article I will go into details on how this is done.
-Note: although I focus on MySQL/MariaDB, the underlying principles
-can be applied for PostgreSQL, Redis, ...
+In this article I will go into details on how this is done. Note: although I focus on MySQL/MariaDB, the underlying principles can be applied for PostgreSQL, Redis, …
 
 # Declaring the user configuration
 
-The first step is to encapsulate the information required
-for configuring a user in a nix object (key-value dictionary).
-In my case it looks like this
+The first step is to encapsulate the information required for configuring a user in a nix object (key-value dictionary). In my case it looks like this
 
-```nix
+```
 dbUsecaseConfig = {
   database = "usecase_db";
   passwordFile = config.age.secrets.usecasePass.path;
@@ -42,32 +27,24 @@ dbUsecaseConfig = {
 };
 ```
 
-Should be self explanatory. Note `passwordFile` is a path to
-a file, here I use `agenix` to manage secrets, which decrypts the
-password file with adequate permissions to prevent leaks
-(see article about [agenix]({filename}/managing-secrets-in-nix.md)).
+Should be self explanatory. Note `passwordFile` is a path to a file, here I use `agenix` to manage secrets, which decrypts the password file with adequate permissions to prevent leaks (see article about [agenix]({filename}/managing-secrets-in-nix.md)).
 
 # Set up script to apply configuration
 
-The second step is to create a script that applies the
-configuration. This is done using `pkgs.writeShellScript`
-which generates a shell script and stores it as nix
-component (under `/nix/store/`).
+The second step is to create a script that applies the configuration. This is done using `pkgs.writeShellScript` which generates a shell script and stores it as nix component (under `/nix/store/`).
 
 The syntax of the function
 
-```nix
+```
 writeShellScript "file-name"
   ''
   Content of the file
   '';
 ```
 
-The file name here is not very important. The content of the script, however, is.
-To make this modular, I use a function that takes a configuration as input
-and produces a corresponding shell script:
+The file name here is not very important. The content of the script, however, is. To make this modular, I use a function that takes a configuration as input and produces a corresponding shell script:
 
-```nix
+```
 applyMySQLConf =
   {
     database,
@@ -82,12 +59,11 @@ applyMySQLConf =
     '';
 ```
 
-The details will depends on the use case. For instance for a PostgreSQL database
-the actual commands used in the script will change.
+The details will depends on the use case. For instance for a PostgreSQL database the actual commands used in the script will change.
 
 To generate a script for a given configuration will look this:
 
-```nix
+```
 dbUsecaseConfig = {
   database = "usecase_db";
   passwordFile = config.age.secrets.usecasePass.path;
@@ -99,17 +75,15 @@ usecaseConfScript = applyMySQLConf dbUsecaseConfig;
 
 # Automatically apply the configuration using systemd
 
-Now, we have a script which applies a configuration, but
-nothing actually runs the script. This is
-solved by using systemd services :
+Now, we have a script which applies a configuration, but nothing actually runs the script. This is solved by using systemd services :
 
-```nix
+```
 systemd.services.apply-mysql-conf = {
   description = "Apply MySQL configurations";
   wants = [ "mysql.service" ];
   wantedBy = [ "multi-user.target" ];
   serviceConfig = {
-    PermissionsStartOnly = true;
+    PremissionsStartOnly = true;
     RemainAfterExit = true;
     ExecStart = ''
       ${usecaseConfScript}
@@ -119,17 +93,15 @@ systemd.services.apply-mysql-conf = {
 };
 ```
 
-I personally use one systemd service to apply all configurations
-for the database. You may prefer using multiple systemd unit files.
+I personally use one systemd service to apply all configurations for the database. You may prefer using multiple systemd unit files.
 
 # Creating a Nix module
 
-It is good practice to create NixOS modules as it allows
-the code to be reusable and better organised.
+It is good practice to create NixOS modules as it allows the code to be reusable and better organised.
 
 A NixOS module is created by adding `path/to/module.nix` file.
 
-```nix
+```
 {
   lib,
   config,
@@ -141,11 +113,9 @@ A NixOS module is created by adding `path/to/module.nix` file.
 }
 ```
 
-More specifically the module will define a NixOS option called
-`mysqlInitialConfiguration`
-so it can be used in the `configuration.nix`:
+More specifically the module will define a NixOS option called `mysqlInitialConfiguration` so it can be used in the `configuration.nix`:
 
-```nix
+```
 {
   lib,
   config,
@@ -174,12 +144,9 @@ so it can be used in the `configuration.nix`:
 }
 ```
 
-Now this defines the NixOS option but not what happens
-when it is enabled and configured. To do so we need to
-add the `config` part of the `option` which applies a
-configuration based on `option`.
+Now this defines the NixOS option but not what happens when it is enabled and configured. To do so we need to add the `config` part of the `option` which applies a configuration based on `option`.
 
-```nix
+```
 {
   lib,
   config,
@@ -212,10 +179,9 @@ configuration based on `option`.
 }
 ```
 
-Now we add the actual configuration (systemd files, scripts, ...)
-and for practical reasons use the `let ... in ...` nix clause.
+Now we add the actual configuration (systemd files, scripts, …) and for practical reasons use the `let ... in ...` nix clause.
 
-```nix
+```
 {
   lib,
   config,
@@ -263,13 +229,11 @@ in
 }
 ```
 
-Note that `config.mysqlInitialConfiguration` is replaced with
-`cfg` in the `config` part.
+Note that `config.mysqlInitialConfiguration` is replaced with `cfg` in the `config` part.
 
-Now the new option can be used in the `configuration.nix` file
-as so:
+Now the new option can be used in the `configuration.nix` file as so:
 
-```nix
+```
 {
   # ...
 }:
@@ -295,9 +259,4 @@ as so:
 
 # Summary
 
-In this article I show to apply
-MySQL user configuration automatically using Nix and
-put all of this in a module.
-
-For more articles about Nix and NixOS the following
-RSS feed is available over [here](/feeds/nix.rss.xml).
+In this article I show to apply MySQL user configuration automatically using Nix and put all of this in a module.
