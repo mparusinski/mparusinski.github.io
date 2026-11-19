@@ -46,13 +46,24 @@ CATEGORY_FEED_ATOM = "feeds/{slug}.atom.xml"
 
 EXTRA_PATH_METADATA = {
     "extra/robots.txt": {"path": "robots.txt"},
-    # the contact page was removed; keep its old URL as a redirect stub.
-    # The .txt suffix keeps Pelican from reading the stub as a content page;
-    # it is copied verbatim to pages/contact.html.
+    # removed/renamed pages keep their old URLs as redirect stubs.
+    # The .txt suffix keeps Pelican from reading a stub as a content page;
+    # each stub is copied verbatim to its target path.
     "extra/contact-redirect.html.txt": {"path": "pages/contact.html"},
+    "extra/about-me-redirect.html.txt": {"path": "pages/about-me.html"},
 }
-STATIC_PATH = ["extra/robots.txt", "extra/contact-redirect.html.txt"]
-STATIC_PATHS = ["images", "pdfs", "extra/robots.txt", "extra/contact-redirect.html.txt"]
+STATIC_PATH = [
+    "extra/robots.txt",
+    "extra/contact-redirect.html.txt",
+    "extra/about-me-redirect.html.txt",
+]
+STATIC_PATHS = [
+    "images",
+    "pdfs",
+    "extra/robots.txt",
+    "extra/contact-redirect.html.txt",
+    "extra/about-me-redirect.html.txt",
+]
 
 # Blogroll
 # LINKS = (('Pelican', 'http://getpelican.com/'),

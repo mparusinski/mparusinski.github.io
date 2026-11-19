@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=/pages/about.html">
+  <title>About Me &mdash; redirecting</title>
+  <script>window.location.replace("/pages/about.html");</script>
+</head>
+<body>
+  <p>This page has moved. You are being redirected to
+     <a href="/pages/about.html">About Me</a>.</p>
+</body>
+</html>

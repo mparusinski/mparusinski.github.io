@@ -45,9 +45,10 @@ POSTS = {
     19: ("snap-packages-more-popular-than-flatpak-or-appimages.rst", "rst"),
 }
 # WP page id -> (target path relative to content/, format, keep_repo_title)
+# note: WP page 118 (contact) is intentionally NOT imported; its old URL
+# serves a redirect stub (see content/extra/ in pelicanconf.py)
 PAGES = {
-    105: ("pages/about-me.rst", "rst", True),
-    118: ("pages/contact.rst", "rst", True),
+    105: ("pages/about.rst", "rst", True),
     3: ("pages/privacy-policy.rst", "rst", False),
 }
 
@@ -977,7 +978,7 @@ def gen_page(pid, path, fmt, keep_repo_title, dry_run):
     if fmt == "rst":
         old = read_rst_meta(full) if os.path.exists(full) else {}
         date = old.get("date") or wp_dt(wp["date"])
-        slug = old.get("slug") or slug  # preserve the existing URL
+        # use the WordPress slug for URL consistency with the WP site
         fields = [
             f":date: {date}",
             f":modified: {wp_dt(wp['modified'])}",

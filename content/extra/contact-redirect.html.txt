@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=/pages/about-me.html">
+  <meta http-equiv="refresh" content="0; url=/pages/about.html">
   <title>Contact &mdash; redirecting to About Me</title>
-  <script>window.location.replace("/pages/about-me.html");</script>
+  <script>window.location.replace("/pages/about.html");</script>
 </head>
 <body>
   <p>This page has moved. You are being redirected to
-     <a href="/pages/about-me.html">About Me</a>.</p>
+     <a href="/pages/about.html">About Me</a>.</p>
 </body>
 </html>

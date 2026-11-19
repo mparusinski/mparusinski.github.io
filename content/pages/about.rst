@@ -3,7 +3,7 @@ About Me
 :date: 2018-01-07 10:09
 :modified: 2026-11-13 14:20
 :author: Michal Parusinski
-:slug: about-me
+:slug: about
 :status: published
 
 *Last updated: November 13th 2026*
