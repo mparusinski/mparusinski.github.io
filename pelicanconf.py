@@ -44,37 +44,31 @@ CATEGORY_FEED_RSS = "feeds/{slug}.rss.xml"
 FEED_ALL_ATOM = "feeds/all.atom.xml"
 CATEGORY_FEED_ATOM = "feeds/{slug}.atom.xml"
 
-EXTRA_PATH_METADATA = {
-    "extra/robots.txt": {"path": "robots.txt"},
-    # removed/renamed pages keep their old URLs as redirect stubs.
-    # The .txt suffix keeps Pelican from reading a stub as a content page;
-    # each stub is copied verbatim to its target path.
-    "extra/contact-redirect.html.txt": {"path": "pages/contact.html"},
-    "extra/about-me-redirect.html.txt": {"path": "pages/about-me.html"},
-    "extra/cv-redirect.html.txt": {"path": "pages/cv.html"},
-    # short URLs for the about page: /about and /about/ (GitHub Pages
-    # resolves /about to about.html and /about/ to about/index.html)
-    "extra/about-redirect.html.txt": {"path": "about.html"},
-    "extra/about-index-redirect.html.txt": {"path": "about/index.html"},
+EXTRA_PATH_METADATA = {"extra/robots.txt": {"path": "robots.txt"}}
+STATIC_PATH = ["extra/robots.txt"]
+STATIC_PATHS = ["images", "pdfs"]
+
+# Redirect stubs (old WordPress permalinks and legacy page URLs) are
+# generated at build time by the vendored plugin in plugins/redirects.py.
+PLUGIN_PATHS = ["plugins"]
+PLUGINS = ["redirects"]
+# source path (no leading/trailing slash) -> target path
+REDIRECTS = {
+    # WordPress page permalinks (/about/, /contact/, /privacy-policy/)
+    "about": "pages/about.html",
+    "contact": "pages/about.html",
+    "privacy-policy": "pages/privacy-policy.html",
+    # legacy Pelican page URLs
+    "pages/about-me": "pages/about.html",
+    "pages/contact": "pages/about.html",
+    "pages/cv": "pages/about.html",
+    # WP permalink for this post uses 2025-10-25, while the repo article
+    # keeps its original Date of 2024-10-25 (auto-derivation would use the
+    # latter), so the WP URL is declared explicitly here
+    "2025/10/25/managing-secrets-in-nix-using-agenix": "managing-secrets-in-nix-using-agenix.html",
 }
-STATIC_PATH = [
-    "extra/robots.txt",
-    "extra/contact-redirect.html.txt",
-    "extra/about-me-redirect.html.txt",
-    "extra/cv-redirect.html.txt",
-    "extra/about-redirect.html.txt",
-    "extra/about-index-redirect.html.txt",
-]
-STATIC_PATHS = [
-    "images",
-    "pdfs",
-    "extra/robots.txt",
-    "extra/contact-redirect.html.txt",
-    "extra/about-me-redirect.html.txt",
-    "extra/cv-redirect.html.txt",
-    "extra/about-redirect.html.txt",
-    "extra/about-index-redirect.html.txt",
-]
+# Post redirects (/YYYY/MM/DD/<slug>/) are derived automatically from
+# article metadata by the plugin.
 
 # Blogroll
 # LINKS = (('Pelican', 'http://getpelican.com/'),
