@@ -52,12 +52,18 @@ EXTRA_PATH_METADATA = {
     "extra/contact-redirect.html.txt": {"path": "pages/contact.html"},
     "extra/about-me-redirect.html.txt": {"path": "pages/about-me.html"},
     "extra/cv-redirect.html.txt": {"path": "pages/cv.html"},
+    # short URLs for the about page: /about and /about/ (GitHub Pages
+    # resolves /about to about.html and /about/ to about/index.html)
+    "extra/about-redirect.html.txt": {"path": "about.html"},
+    "extra/about-index-redirect.html.txt": {"path": "about/index.html"},
 }
 STATIC_PATH = [
     "extra/robots.txt",
     "extra/contact-redirect.html.txt",
     "extra/about-me-redirect.html.txt",
     "extra/cv-redirect.html.txt",
+    "extra/about-redirect.html.txt",
+    "extra/about-index-redirect.html.txt",
 ]
 STATIC_PATHS = [
     "images",
@@ -66,6 +72,8 @@ STATIC_PATHS = [
     "extra/contact-redirect.html.txt",
     "extra/about-me-redirect.html.txt",
     "extra/cv-redirect.html.txt",
+    "extra/about-redirect.html.txt",
+    "extra/about-index-redirect.html.txt",
 ]
 
 # Blogroll
