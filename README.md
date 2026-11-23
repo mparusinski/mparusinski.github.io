@@ -37,15 +37,16 @@ Build the static site into `./result` (uses `publishconf.py`):
 nix build
 ```
 
-Publish to GitHub Pages by syncing the build into the `prd-output`
-submodule (the `mparusinski.github.io` repository) and pushing it:
+Publish to GitHub Pages by pushing the build to the `gh-pages` branch
+of this repository with `ghp-import` (included in the Nix shell):
 
 ```bash
-cp -r result/* prd-output/
-git -C prd-output add -A
-git -C prd-output commit -m "publish: update site"
-git -C prd-output push
+ghp-import result -p -f -c michal.parusinski.me -m "publish: update site"
 ```
+
+This commits `./result` to the `gh-pages` branch and force-pushes it to
+`origin/gh-pages` (`-p -f`); `-c` writes the `CNAME` file so the custom
+domain keeps working.
 
 # AI Policy
 
