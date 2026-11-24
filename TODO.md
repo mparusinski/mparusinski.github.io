@@ -11,12 +11,6 @@ those source-level hooks cannot reach.
 
 ### Pending
 
-- [ ] **Sidebar logo has empty alt on every page** — `profile.jpg` renders as
-  `<img … alt="" title="">` on all ~50 pages because the Flex theme template
-  (`templates/partial/sidebar.html`) uses `alt="{{ SITETITLE }}"`, but
-  `pelicanconf.py` only defines `SITENAME`, never `SITETITLE`. The logo sits in
-  a link to the home page, so it should have alt text.
-  Fix: add `SITETITLE = SITENAME` to `pelicanconf.py`.
 - [ ] **5 videos without poster or captions** —
   `content/a-kennel-in-blender.md:20,24,42,46,50` (`<video controls src=…>`).
   The adjacent prose describes each clip, which is a valid text alternative
@@ -43,6 +37,11 @@ those source-level hooks cannot reach.
 
 ### Done
 
+- [x] Sidebar logo alt text: added `SITETITLE = SITENAME` to `pelicanconf.py`
+  (the Flex theme uses `{{ SITETITLE }}` for the logo's `alt`/`title`, and it
+  was undefined, rendering `alt=""` on every page). Verified in a fresh build:
+  `profile.jpg` now renders `alt="Michal Parusinski"` and no empty-alt `<img>`
+  remains site-wide.
 - [x] Pre-commit hooks for image alt text in content (commit `270e6ec`):
   `markdownlint` with only MD045 enabled on `content/*.md`, plus the custom
   `check-alt-text` hook (`tools/check_alt_text.py`) for raw `<img>` tags and

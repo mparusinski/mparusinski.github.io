@@ -8,6 +8,9 @@ reload(sys)
 
 AUTHOR = "Michal Parusinski"
 SITENAME = "Michal Parusinski"
+# The Flex theme's sidebar logo uses SITETITLE for the <img> alt/title;
+# without this it renders alt="" on every page.
+SITETITLE = SITENAME
 SITESUBTITLE = """
 Software engineer 💻️ by daylight ☀️
 Graphical artist 🎨 by moonlight 🌙
