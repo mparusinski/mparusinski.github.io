@@ -6,7 +6,7 @@ Publications
 :status: published
 
 * 2013 Proceedings of the Workshop on Embedded Systems Security
-  Université Catholique de Louvain Protecting embedded device against
+  Université Catholique de Louvain Protecting embedded devices against
   power consumption based side channel attacks: `Strong PUFs and their
   (physical) unpredictability: a case study with power
   PUFs <https://dl.acm.org/doi/abs/10.1145/2527317.2527322>`__

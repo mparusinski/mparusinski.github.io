@@ -8,7 +8,7 @@ Summary: Checking if I have all my GitHub projects have clones somewhere.
 Status: draft
 
 What if GitHub were to go away tomorrow? Technically
-we won't lose much as git clone contain all the history;
+we won't lose much as a git clone contains all the history;
 only GitHub specific stuff will be lost (issues).
 However it assumes every project you have on GitHub
 is cloned somewhere. I will explain how to check this
@@ -19,7 +19,7 @@ using [fd](https://github.com/sharkdp/fd)
 
 # Finding git repos locally
 
-`fd` s a program to find entries in your filesystem.
+`fd` is a program to find entries in your filesystem.
 It is a simple, fast and user-friendly alternative to find.
 
 All (non bare) git clones have a sub-directory inside them
@@ -61,7 +61,7 @@ By issuing the command `onefetch --output json`
 # Parsing JSON commands
 
 You can parse JSON in the command line using `jq`.
-Simply pipe the of any command to it. For instance
+Simply pipe the output of any command to it. For instance
 `onefetch --output json | jq`.
 
 By default `jq` will do highlighting but it can be used

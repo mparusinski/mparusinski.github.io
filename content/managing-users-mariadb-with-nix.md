@@ -8,15 +8,15 @@ Authors: Michal Parusinski
 Summary: How to manage data users, specifically for MySQL/MariaDB using Nix. The process involved declaring user configurations, creating scripts to apply configurations and automating the process with systemd.
 Status: published
 
-Recently I had the following challenge: manage database (robotic) users using nix. More specifically I wanted to declare a list of MariaDB/MySQL users, alongside passwords, and permissions using nix. And while nix has some options for this (e.g. `services.mysql.ensureUsers.*.name`). Some aspects can’t be declared with nix options like the credentials or its permissions for given databases.
+Recently I had the following challenge: manage database (robotic) users using Nix. More specifically I wanted to declare a list of MariaDB/MySQL users, alongside passwords, and permissions using Nix. And while Nix has some options for this (e.g. `services.mysql.ensureUsers.*.name`). Some aspects can’t be declared with Nix options like the credentials or their permissions for given databases.
 
-There is a way to solve this using nix using three steps: 1. Declaring the user configuration in an object 2. Creating nix packaged scripts that will apply a configuration to the database 3. Creating a systemd unit that runs the previous scripts when appropriate
+There is a way to solve this using Nix using three steps: 1. Declaring the user configuration in an object 2. Creating Nix-packaged scripts that will apply a configuration to the database 3. Creating a systemd unit that runs the previous scripts when appropriate
 
 In this article I will go into details on how this is done. Note: although I focus on MySQL/MariaDB, the underlying principles can be applied for PostgreSQL, Redis, …
 
 # Declaring the user configuration
 
-The first step is to encapsulate the information required for configuring a user in a nix object (key-value dictionary). In my case it looks like this
+The first step is to encapsulate the information required for configuring a user in a Nix object (key-value dictionary). In my case it looks like this
 
 ```
 dbUsecaseConfig = {
@@ -31,7 +31,7 @@ Should be self explanatory. Note `passwordFile` is a path to a file, here I use 
 
 # Set up script to apply configuration
 
-The second step is to create a script that applies the configuration. This is done using `pkgs.writeShellScript` which generates a shell script and stores it as nix component (under `/nix/store/`).
+The second step is to create a script that applies the configuration. This is done using `pkgs.writeShellScript` which generates a shell script and stores it as a Nix component (under `/nix/store/`).
 
 The syntax of the function
 
@@ -59,9 +59,9 @@ applyMySQLConf =
     '';
 ```
 
-The details will depends on the use case. For instance for a PostgreSQL database the actual commands used in the script will change.
+The details will depend on the use case. For instance for a PostgreSQL database the actual commands used in the script will change.
 
-To generate a script for a given configuration will look this:
+To generate a script for a given configuration will look like this:
 
 ```
 dbUsecaseConfig = {
@@ -83,7 +83,7 @@ systemd.services.apply-mysql-conf = {
   wants = [ "mysql.service" ];
   wantedBy = [ "multi-user.target" ];
   serviceConfig = {
-    PremissionsStartOnly = true;
+    PermissionsStartOnly = true;
     RemainAfterExit = true;
     ExecStart = ''
       ${usecaseConfScript}
@@ -99,7 +99,7 @@ I personally use one systemd service to apply all configurations for the databas
 
 It is good practice to create NixOS modules as it allows the code to be reusable and better organised.
 
-A NixOS module is created by adding `path/to/module.nix` file.
+A NixOS module is created by adding a `path/to/module.nix` file.
 
 ```
 {
@@ -179,7 +179,7 @@ Now this defines the NixOS option but not what happens when it is enabled and co
 }
 ```
 
-Now we add the actual configuration (systemd files, scripts, …) and for practical reasons use the `let ... in ...` nix clause.
+Now we add the actual configuration (systemd files, scripts, …) and for practical reasons use the `let ... in ...` Nix clause.
 
 ```
 {
@@ -231,7 +231,7 @@ in
 
 Note that `config.mysqlInitialConfiguration` is replaced with `cfg` in the `config` part.
 
-Now the new option can be used in the `configuration.nix` file as so:
+Now the new option can be used in the `configuration.nix` file as follows:
 
 ```
 {
@@ -259,4 +259,4 @@ Now the new option can be used in the `configuration.nix` file as so:
 
 # Summary
 
-In this article I show to apply MySQL user configuration automatically using Nix and put all of this in a module.
+In this article I show how to apply MySQL user configuration automatically using Nix and put all of this in a module.

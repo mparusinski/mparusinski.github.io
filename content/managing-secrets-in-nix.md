@@ -8,15 +8,15 @@ Authors: Michal Parusinski
 Summary: How to manage secrets in a Nix configuration using Agenix, a tool built on top of the `age` encryption tool.
 Status: published
 
-If tomorrow my laptop were to go in flames, I would lose two things. First I would lose my data, and this is what backups are for. The second thing I would lose is my configuration (software installed, network setup, …). Nix offers a way to preserve this (assuming the configuration is replicated externally like GitHub).
+If tomorrow my laptop were to go up in flames, I would lose two things. First I would lose my data, and this is what backups are for. The second thing I would lose is my configuration (software installed, network setup, …). Nix offers a way to preserve this (assuming the configuration is replicated externally like GitHub).
 
-But storing one’s configuration is Nix comes with challenges. One of those challenges is how to handle secrets. Some parts of the configuration is tied to secrets : passwords, keys, API tokens, … . The question is how to manage this. Usually it requires some form of cryptography.
+But storing one’s configuration in Nix comes with challenges. One of those challenges is how to handle secrets. Some parts of the configuration are tied to secrets : passwords, keys, API tokens, … . The question is how to manage this. Usually it requires some form of cryptography.
 
-# How I store my nix configuration
+# How I store my Nix configuration
 
-Before I explain Agenix, I think it is worth to explain how I manage my Nix configuration on the various machines I have installed Nix. This is because Agenix integrates to my nix configuration, and Agenix makes more sense in context.
+Before I explain Agenix, I think it is worth explaining how I manage my Nix configuration on the various machines I have installed Nix. This is because Agenix integrates with my Nix configuration, and Agenix makes more sense in context.
 
-There is the file layout of my Nix configuration over at (GitHub)\[https://github.com/mparusinski/nix-config/\]
+Here is the file layout of my Nix configuration over at (GitHub)\[https://github.com/mparusinski/nix-config/\]
 
 ```
 .
@@ -42,27 +42,27 @@ There is the file layout of my Nix configuration over at (GitHub)\[https://githu
         └── home.nix
 ```
 
-There are two parts each divided into two sub-parts : \* The build system build on top of Nix and Flakes \* `flake.nix` and `flake.lock` describe how to build a nix configuration on a given system. \* `build.sh` which launches the appropriate Nix build command for the underlying system. \* Nix modules which defines the system configuration \* `modules` defines reusable configuration code across various systems \* `hosts` defines configuration for given systems.
+There are two parts each divided into two sub-parts : \* The build system built on top of Nix and Flakes \* `flake.nix` and `flake.lock` describe how to build a Nix configuration on a given system. \* `build.sh` which launches the appropriate Nix build command for the underlying system. \* Nix modules which define the system configuration \* `modules` defines reusable configuration code across various systems \* `hosts` defines configuration for given systems.
 
 Naively secrets (passwords, keys, API tokens, …) would be stored in plain text somewhere in the files mentioned here.
 
 # Agenix explained
 
-To include secrets safely in a Git repository storing configuration there are multiple options. A common choice to externalize secrets. Essentially storing them not in Git. That could be simple files one has to place manually, key vaults, etc. But in that case you can’t simply replicate configuration unless you maintain those secrets. Another choice is to encrypt the secrets before hand, and, it has to be said, making sure the encryption key does not end up in Git.
+To include secrets safely in a Git repository storing configuration there are multiple options. A common choice is to externalise secrets. Essentially storing them not in Git. That could be simple files one has to place manually, key vaults, etc. But in that case you can’t simply replicate configuration unless you maintain those secrets. Another choice is to encrypt the secrets beforehand, and, it has to be said, making sure the encryption key does not end up in Git.
 
 Agenix offers a way to include those secrets encrypted in Git. Furthermore Agenix is aware of actors involved. By actors I mean the repository maintainer, i.e. you, the systems that will have to decrypt the secrets, …
 
-Agenix is build on top of [age](https://github.com/FiloSottile/age) which is an encryption tool. Its particularity is Age encrypted secrets can have multiple recipients and can use SSH asymmetric encryption (a key for encryption, a key for decryption). Agenix uses `age` to make the secret decryptable by authorized actors : you and the systems (which have their own SSH keys) that need to access the secrets and no one else.
+Agenix is built on top of [age](https://github.com/FiloSottile/age) which is an encryption tool. Its particularity is that age-encrypted secrets can have multiple recipients and can use SSH asymmetric encryption (a key for encryption, a key for decryption). Agenix uses `age` to make the secret decryptable by authorised actors : you and the systems (which have their own SSH keys) that need to access the secrets and no one else.
 
-To be used Agenix needs to be installed to encrypt secrets but you also need to specify the nix configuration to setup agenix (so it can manage secrets) which amount of having it installed, the secrets specified and when to use them.
+To be used Agenix needs to be installed to encrypt secrets but you also need to specify the Nix configuration to set up Agenix (so it can manage secrets) which amounts to having it installed, the secrets specified and when to use them.
 
 # Managing secrets
 
 The first step is to install Nix. In my case I am using flakes so I followed the steps from [install guide for flakes](https://github.com/ryantm/agenix?tab=readme-ov-file#install-module-via-flakes).
 
-So more details about using flakes for your NixOS configuration see this [link](https://nixos-and-flakes.thiscute.world/nixos-with-flakes/nixos-with-flakes-enabled) If you want to pass agenix to your configuration module file (usually named `configuration.nix`) you need to specify the `specialArgs = { inherit inputs; }` option when calling `nixpkgs.lib.nixosSystem`. To check if agenix is correctly installed run `agenix -h`.
+For more details about using flakes for your NixOS configuration see this [link](https://nixos-and-flakes.thiscute.world/nixos-with-flakes/nixos-with-flakes-enabled) If you want to pass Agenix to your configuration module file (usually named `configuration.nix`) you need to specify the `specialArgs = { inherit inputs; }` option when calling `nixpkgs.lib.nixosSystem`. To check if Agenix is correctly installed run `agenix -h`.
 
-Now that agenix is installed the next step is to setup secrets. Inside your nix configuration folder do the following
+Now that Agenix is installed the next step is to set up secrets. Inside your Nix configuration folder do the following
 
 ```
 mkdir secrets
@@ -90,7 +90,7 @@ in
 
 Once this is done you can create the secret files. In the above example that would `agenix -e apikey.age`. This file contains the encrypted secret to be used.
 
-Once you have done you will need to specify the secrets twice in the configuration nix files: once to declare the secret with the location of the age encrypted file, the second time to link the secret to some configuration item.
+Once you have done you will need to specify the secrets twice in the configuration Nix files: once to declare the secret with the location of the age encrypted file, the second time to link the secret to some configuration item.
 
 ```
 {
@@ -105,4 +105,4 @@ Once you have done you will need to specify the secrets twice in the configurati
 
 # Limitations
 
-From my experience sometimes Agenix does not always work smoothly with Nix. For instance in one case the nix build system would invalidate a prometheus configuration because the Agenix path would not exist **yet**. This had to with the prometheus Nix module validating the generate configuration yaml (see [here](https://mynixos.com/nixpkgs/option/services.prometheus.checkConfig)).
+From my experience sometimes Agenix does not always work smoothly with Nix. For instance in one case the Nix build system would invalidate a Prometheus configuration because the Agenix path would not exist **yet**. This had to do with the Prometheus Nix module validating the generated configuration yaml (see [here](https://mynixos.com/nixpkgs/option/services.prometheus.checkConfig)).

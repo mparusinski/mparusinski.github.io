@@ -10,15 +10,15 @@ Status: published
 
 # Context
 
-I enjoying using a tiling window manager on Linux. However it is hard to get them to work with my multiple monitor requirements.
+I enjoy using a tiling window manager on Linux. However it is hard to get it to work with my multiple monitor requirements.
 
-My situation can be described as follows: 1. I have multiple monitors, not all of them have the same DPI. 2. Not all of them are connected at the same time as I use a laptop. Sometimes I no monitors, sometimes three. And I like to plug them while the session is open. 3. Whenever possible I would like to have the highest DPI setting possible.
+My situation can be described as follows: 1. I have multiple monitors, not all of them have the same DPI. 2. Not all of them are connected at the same time as I use a laptop. Sometimes I have no monitors, sometimes three. And I like to plug them while the session is open. 3. Whenever possible I would like to have the highest DPI setting possible.
 
 DPI means dots per inch and loosely speaking refers to resolution. High DPI monitors have such a high resolution they require bigger fonts and upscaling.
 
-In general on Linux, Wayland based window managers and desktop environments, like Gnome or Hyprland handle the best high DPI settings. They support fractional scaling (for when monitors are halfway between low and high DPI). They work nicely with mixed setups like described above.
+In general on Linux, Wayland based window managers and desktop environments, like GNOME or Hyprland handle high DPI settings the best. They support fractional scaling (for when monitors are halfway between low and high DPI). They work nicely with mixed setups as described above.
 
-However I am not yet satisfied with either Gnome (which isn’t a dynamic tiling window manager), or Hyprland (which seems to have a static approach to multiple monitors). And I haven’t tried Sway yet. In the future I planned to revisit Sway and Hyprland but in the meantime I wanted to get XMonad to work well because I like how XMonad handle multiple monitors.
+However I am not yet satisfied with either GNOME (which isn’t a dynamic tiling window manager), or Hyprland (which seems to have a static approach to multiple monitors). And I haven’t tried Sway yet. In the future I plan to revisit Sway and Hyprland but in the meantime I wanted to get XMonad to work well because I like how XMonad handles multiple monitors.
 
 # Finding out current DPI
 
@@ -29,24 +29,24 @@ I wrote a simple script using `xdpyinfo` to fetch information about the current 
 xdpyinfo | grep dots | tr -s ' ' | cut -d ' ' -f 3 | cut -d 'x' -f 1
 ```
 
-This will return a number giving the current DPI setting. The purpose of this script to allow XMonad to tell the DPI setting and adapt accordingly. In my case I use it to tell which XMobar config to load (either a low DPI setting or a high DPI setting).
+This will return a number giving the current DPI setting. The purpose of this script is to allow XMonad to tell the DPI setting and adapt accordingly. In my case I use it to tell which XMobar config to load (either a low DPI setting or a high DPI setting).
 
 # Creating configs for each DPI setting
 
-The main trick I use for multiple DPI setting is having multiple config files for each DPI config. The files I differentiate are: \* `.xsession` files for loading Xft settings \* `xmobarrc` files for the XMobar status bar (with different dpi settings)
+The main trick I use for multiple DPI settings is having multiple config files for each DPI config. The files I differentiate are: \* `.xsession` files for loading Xft settings \* `xmobarrc` files for the XMobar status bar (with different DPI settings)
 
-So for instance here is the two x session files
+So for instance here are the two x session files
 
 | File | Low DPI | High DPI |
 | --- | --- | --- |
 | X Session file | `Xft.dpi: 96 Xft.autohint: 0 Xft.lcdfilter: lcddefault Xft.hintstyle: hintfull Xft.hinting: 1 Xft.antialias: 1 Xft.rgba: rgb` | `Xft.dpi: 192 Xft.autohint: 0 Xft.lcdfilter: lcddefault Xft.hintstyle: hintfull Xft.hinting: 1 Xft.antialias: 1 Xft.rgba: rgb` |
 | XMobar config | `Config { overrideRedirect = False , font = "Fira Code 12" , additionalFonts = [ "Font Awesome 6 Free Solid 12" , "Font Awesome 6 Brands 12" ] , bgColor = "#2E383C" , fgColor = "#D3C6AA" , dpi = 96 , position = TopH 30 , commands = [ Run Cpu [ "-L", "5" , "-H", "50" , "--high", "red" , "--low", "green" ] 10 , Run Battery [ "--template", ": % - " , "--" , "-O", "AC" , "-o", "Bat" , "--high", "green" , "--low", "red" ] 10 , Run Memory ["--template", "Mem: %"] 10 , Run Date "%a %Y-%m-%d %H:%M" "date" 10 , Run XMonadLog ] , sepChar = "%" , alignSep = "}{" , template = "%XMonadLog% }{ %battery% \| %cpu% \| %memory% \| %date% " }` | `Config { overrideRedirect = False , font = "Fira Code 12" , additionalFonts = [ "Font Awesome 6 Free Solid 12" , "Font Awesome 6 Brands 12" ] , bgColor = "#2E383C" , fgColor = "#D3C6AA" , dpi = 192 , position = TopH 60 , commands = [ Run Cpu [ "-L", "5" , "-H", "50" , "--high", "red" , "--low", "green" ] 10 , Run Battery [ "--template", ": % - " , "--" , "-O", "AC" , "-o", "Bat" , "--high", "green" , "--low", "red" ] 10 , Run Memory ["--template", "Mem: %"] 10 , Run Date "%a %Y-%m-%d %H:%M" "date" 10 , Run XMonadLog ] , sepChar = "%" , alignSep = "}{" , template = "%XMonadLog% }{ %battery% \| %cpu% \| %memory% \| %date% " }` |
 
-The main notable thing is that the font dpi changes in both case. The rest is not important in this context.
+The main notable thing is that the font DPI changes in both cases. The rest is not important in this context.
 
 # Toggling between DPI settings
 
-To switch between the two DPI a second script is created :
+To switch between the two DPI settings, a second script is created :
 
 ```
 #!/usr/bin/env bash
@@ -63,17 +63,17 @@ else
 fi
 ```
 
-This script picks up the current DPI setting and applies the new setting matching the opposite DPI setting. It does three things : 1. Change the Xft settings for fonts 2. Change the screen resolution
+This script picks up the current DPI setting and applies the new setting matching the opposite DPI setting. It does two things : 1. Change the Xft settings for fonts 2. Change the screen resolution
 
 # Incorporating in XMonad
 
-Now we incorporate the logic in XMonad. First I define a data type (to follow good programming practices)
+Now we incorporate the logic into XMonad. First I define a data type (to follow good programming practices)
 
 ```
 data DPI = HiDPI | LowDPI
 ```
 
-I create a status bar hook that takes a DPI as an input (and monitor number) and creates the appropriate instances of xmobar:
+I create a status bar hook that takes a DPI as an input (and monitor number) and creates the appropriate instances of XMobar:
 
 ```
 import XMonad.Hooks.StatusBar
@@ -141,4 +141,4 @@ myKeys     =
   ]
 ```
 
-Here I add a keyboard shortcut Control-’ to request a DPI switch, kill xmobar and restart xmonad.
+Here I add a keyboard shortcut Control-’ to request a DPI switch, kill XMobar and restart XMonad.

@@ -12,21 +12,21 @@ Analytica
 can teach a few good practices to protect your privacy. Now of course
 nothing will be as safe as not having a Facebook account but there are
 sensible steps. Also I won't mention typical security and privacy
-settings recommendation because there are already many websites treating
+settings recommendations because there are already many websites treating
 this (for instance
 https://www.techradar.com/how-to/internet/facebook-privacy-and-security-tips-1307505).
 
 #. **Avoid using apps or** **answering quizzes:** These may look benign
    but some of them are aimed at harvesting data. In the scandal it
    appears some apps could access your friend's data as well. At least
-   Facebook claims the accessing the friend's data part is fixed.
+   Facebook claims that accessing the friend's data part is fixed.
 
 #. **Keep your number of friends low**: Facebook clearly wants the
-   opposite by constantly suggesting friends but friends on Facebook is
-   precisely what Cambridge Analytical used to access so many accounts.
+   opposite by constantly suggesting friends but friends on Facebook are
+   precisely what Cambridge Analytica used to access so many accounts.
    They only surveyed 250000 accounts but through their friends they got
    access to 50 million accounts. In principle Facebook doesn't let
-   third parties access friends data anymore but having people you don't
+   third parties access friends' data anymore but having people you don't
    know (well) or trust in your Facebook friend list is a risk. So ask
    yourself do you really need to have 1000 friends?
 
@@ -42,7 +42,7 @@ https://www.techradar.com/how-to/internet/facebook-privacy-and-security-tips-130
    world aren't perfect, they operate a complex website and mistakes
    happen. Malicious access to Facebook data has happened and will
    probably happen again. Secondly Facebook has a popularity curse.
-   Their website and data is one of the primary target on the whole
+   Their website and data are one of the primary targets on the whole
    internet for hacking. The treasure is just too valuable to many
    malicious hackers and not just random individuals but also big
    companies and governments. Finally there is the problem of mass
@@ -56,5 +56,5 @@ https://www.techradar.com/how-to/internet/facebook-privacy-and-security-tips-130
    if Facebook is secure it is hard to guarantee all your Facebook
    friends access Facebook securely (many people have malware on their
    computer). To summarise it is far harder to restrict access to your
-   content on your Facebook than you might think, so it might be wise to
+   content on Facebook than you might think, so it might be wise to
    treat it as public discourse.

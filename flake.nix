@@ -35,6 +35,14 @@
           ghp-import
         ]);
 
+      # Alt-text checker for images in content files (stdlib-only Python,
+      # see tools/check_alt_text.py).
+      checkAltText =
+        pkgs:
+        pkgs.writeShellScriptBin "check-alt-text" ''
+          exec ${pkgs.python3}/bin/python3 ${./tools/check_alt_text.py} "$@"
+        '';
+
       # Git hooks (installed automatically by `nix develop`).
       preCommit = pkgs:
         git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
@@ -75,6 +83,29 @@
             typos = {
               enable = true;
               files = "^content/";
+            };
+
+            # Images in Markdown articles must have alt text.
+            # Enable only markdownlint rule MD045 (accessibility):
+            # "default = false" keeps the human-written prose untouched.
+            markdownlint = {
+              enable = true;
+              files = "^content/.*\\.md$";
+              settings.configuration = {
+                default = false;
+                MD045 = true;
+              };
+            };
+
+            # Images in Markdown/RST content must have alt text: raw HTML
+            # <img> tags and RST .. image:: / .. figure:: directives.
+            "check-alt-text" = {
+              enable = true;
+              name = "check-alt-text";
+              description = "Check that images in content files have alt text";
+              package = checkAltText pkgs;
+              entry = "${checkAltText pkgs}/bin/check-alt-text";
+              files = "^content/.*\\.(md|rst)$";
             };
           };
         };

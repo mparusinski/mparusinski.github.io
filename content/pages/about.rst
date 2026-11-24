@@ -11,12 +11,12 @@ About Me
 .. figure:: {filename}/images/profile-edited.jpg
    :alt: Profile picture of Michal Parusinski standing in front of trees in a park, in a park on a sunny day.
 
-Imperial College London graduate, Michal Parusinski is a senior software engineer consultant for Eekem. In his spare time, he is also a martial artist, long distance runner and aspiring illustrator / 3D modeler.
+Imperial College London graduate, Michal Parusinski is a senior software engineer consultant for Eekem. In his spare time, he is also a martial artist, long distance runner and aspiring illustrator / 3D modeller.
 
 Professional experiences
 ========================
 
-eekem group
+Eekem group
 -----------
 
 *2022-present– Nice, France – Remote*
@@ -28,7 +28,7 @@ Sertit, Université de Strasbourg
 
 *2018-2022 – Strasbourg, France*
 
-AI engineer, Software engineer and remote sensing specialist working on maintaining GIS infrastructure, and processing satellite and aerial images for disaster map production (e.g. forest fires or flood)
+AI engineer, software engineer and remote sensing specialist working on maintaining GIS infrastructure, and processing satellite and aerial images for disaster map production (e.g. forest fires or flood)
 
 Amadeus
 -------

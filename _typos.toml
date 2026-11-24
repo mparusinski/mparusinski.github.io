@@ -5,6 +5,11 @@ locale = "en-gb"
 
 [default.extend-words]
 nixos = "nixos"
+# Code identifiers and quoted paper titles in articles that must not be
+# "corrected" to British spellings (xmobar config, publication titles)
+color = "color"
+sanitize = "sanitize"
+generalizing = "generalizing"
 
 [files]
 extend-exclude = ["output/", "cache/"]

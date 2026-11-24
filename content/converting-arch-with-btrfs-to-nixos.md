@@ -8,13 +8,13 @@ Authors: Michal Parusinski
 Summary: How to convert an Arch Linux system using a BTRFS filesystem into a NixOS system without reformatting or using a USB live distro.
 Status: published
 
-Recently I have converted my laptop from Archlinux into NixOS without reformatting or plugging a USB live distro and kept my home partition as is. This was done from the existing Archlinux install.
+Recently I have converted my laptop from Arch Linux into NixOS without reformatting or plugging a USB live distro and kept my home partition as is. This was done from the existing Arch Linux install.
 
-The former system was installed on top a BTRFS root sub-volume. I use that to my advantage. These steps are for NixOS specifically but in principle could be done with other distributions.
+The former system was installed on top of a BTRFS root sub-volume. I use that to my advantage. These steps are for NixOS specifically but in principle could be done with other distributions.
 
 ## Former setup
 
-The former setup is Arch installed on top of BTRFS with full disk encryption with systemd-boot (on EFI). Two sub-volumes were used : `root` and `home` used respectively for `/` and `/home/`. The layout can be summarized by
+The former setup is Arch installed on top of BTRFS with full disk encryption with systemd-boot (on EFI). Two sub-volumes were used : `root` and `home` used respectively for `/` and `/home/`. The layout can be summarised by
 
 ```
 $ lsblk
@@ -35,7 +35,7 @@ The goal will be to create a new `root` sub-volume for NixOS called `nixos_root`
 
 ## Installing NixOS tools
 
-First we need to get nix tools, this is done by installing nix the normal way.
+First we need to get nix tools; this is done by installing nix the normal way.
 
 ```
 sh <(curl -L https://nixos.org/nix/install) --daemon
@@ -64,16 +64,16 @@ mkdir /mnt/boot && mount /dev/nvme0n1p1 /mnt/boot
 
 First prepare the NixOS configuration files: \* `/mnt/etc/nixos/hardware-configuration.nix` \* `/mnt/etc/nixos/configuration.nix`
 
-This is almost identical to a regular install of NixOS from an live NixOS environment. It just requires some path modification.
+This is almost identical to a regular install of NixOS from a live NixOS environment. It just requires some path modification.
 
 ```
 PATH="$PATH" NIX_PATH="$NIX_PATH" `which nixos-install` --root /mnt
 ```
 
-You can now reboot to the new system. I had to run from the NixOS a command to make nix commands work. Basically update the channel files:
+You can now reboot to the new system. I had to run a command from NixOS to make nix commands work. Basically update the channel files:
 
 ```
 nix-channel --update
 ```
 
-In principle at boot time you should be able to choose between the old system (Archlinux) and the new system (NixOS). If you do keep both systems keep in mind NixOS might modify the location of files like `~/.bashrc`.
+In principle at boot time you should be able to choose between the old system (Arch Linux) and the new system (NixOS). If you do keep both systems keep in mind NixOS might modify the location of files like `~/.bashrc`.

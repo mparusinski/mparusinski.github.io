@@ -8,25 +8,25 @@ Authors: Michal Parusinski
 Summary: How to publish a static website using Nix, specifically a website generated with Pelican and managed with Nix Flakes.
 Status: published
 
-This website is statically generated using [pelican](https://getpelican.com/) and development on the website is done via [nix flakes](https://nixos.wiki/wiki/Flakes). Here is how :
+This website is statically generated using [Pelican](https://getpelican.com/) and development on the website is done via [Nix flakes](https://nixos.wiki/wiki/Flakes). Here is how :
 
 # Overview
 
-I use pelican to publish this website. Pelican is a python based command line tool to generate a static website. Pelican requires writing the articles in reStructuredText or Markdown and placing these files in a folder which I call `content`. To generate the website I simply run a command
+I use Pelican to publish this website. Pelican is a Python based command line tool to generate a static website. Pelican requires writing the articles in reStructuredText or Markdown and placing these files in a folder which I call `content`. To generate the website I simply run a command
 
 ```
 pelican -r content -o output -s pelicanconf.py
 ```
 
-I will not cover the details on how to install Pelican. In the above command I specify the source folder `content`, the `output` destination folder and finally a configuration file called `pelicanconf.py` that contain various website information like the name of website, the locale or the theming.
+I will not cover the details on how to install Pelican. In the above command I specify the source folder `content`, the `output` destination folder and finally a configuration file called `pelicanconf.py` that contains various website information like the name of the website, the locale or the theming.
 
-While pelican is simple, it still requires a lot of small steps every time you want to publish an article. Which is why I use nix to automate as much as possible to leave as little friction.
+While Pelican is simple, it still requires a lot of small steps every time you want to publish an article. Which is why I use Nix to automate as much as possible to leave as little friction.
 
-I will explain how I use Nix flakes to manage dependencies, build the website and run it locally. I will leave publishing for possible future article.
+I will explain how I use Nix flakes to manage dependencies, build the website and run it locally. I will leave publishing for a possible future article.
 
 # Creating a development environment (nix-shell)
 
-The purpose of a nix shell is to have a shell environment where all the tooling is installed and one can develop various helper scripts (e.g. script to run the website locally).
+The purpose of a Nix shell is to have a shell environment where all the tooling is installed and one can develop various helper scripts (e.g. script to run the website locally).
 
 First I create the `flake.nix` file:
 
@@ -50,7 +50,7 @@ First I create the `flake.nix` file:
 }
 ```
 
-Basically this tells how to make a shell environment with pelican installed and markdown support. It can be invoked like this:
+Basically this tells how to make a shell environment with Pelican installed and Markdown support. It can be invoked like this:
 
 ```
 nix develop
@@ -191,7 +191,7 @@ You can access the website in the `result` folder (which is a link to the create
 
 # Launching the website locally
 
-To run the locally we define an application in the Nix flake file. To run the website locally will be done in three steps : 1. Create a shell script to run the website (using nix of course) 2. Define an application in `flake.nix` 3. Make the shell script and the package a dependency of the application
+To run it locally we define an application in the Nix flake file. To run the website locally will be done in three steps : 1. Create a shell script to run the website (using Nix of course) 2. Define an application in `flake.nix` 3. Make the shell script and the package a dependency of the application
 
 Here is how it is done:
 
@@ -237,7 +237,7 @@ Here is how it is done:
 }
 ```
 
-In the above code we refactor the code by moving the package definition into the `static-website` variable in the `let ... in ...` clause. We also create a sub-component as a shell application derivation called `serv` which simply run the pelican local server.
+In the above code we refactor the code by moving the package definition into the `static-website` variable in the `let ... in ...` clause. We also create a sub-component as a shell application derivation called `serv` which simply runs the Pelican local server.
 
 To run the website locally simply do
 
@@ -245,14 +245,14 @@ To run the website locally simply do
 nix run
 ```
 
-![](images/pelican-flake-static-website.png)
+![Screenshot of the blog's home page served locally by the Pelican dev server](images/pelican-flake-static-website.png)
 
 ## Updating the website
 
-Now if you make changes to your website (e.g. add a new article markdown file) you may not see the changes after running `nix run` or `nix build`, the most likely reason for this is that flakes track the latest state of the git repository; meaning you may need to `git add` files for changes to be reflected.
+Now if you make changes to your website (e.g. add a new article Markdown file) you may not see the changes after running `nix run` or `nix build`, the most likely reason for this is that flakes track the latest state of the git repository; meaning you may need to `git add` files for changes to be reflected.
 
 # Summary
 
-In this article I show how to use Nix flakes to manage the development life-cycle of a statically generated website using pelican.
+In this article I show how to use Nix flakes to manage the development life-cycle of a statically generated website using Pelican.
 
 Nix flakes are used to manage the development environment (like virtual environments in Python), build the website (like in `make build`) and run the website locally (like a `docker run`).
