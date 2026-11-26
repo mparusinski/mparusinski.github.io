@@ -11,16 +11,6 @@ those source-level hooks cannot reach.
 
 ### Pending
 
-- [ ] **5 videos without poster or captions** —
-  `content/a-kennel-in-blender.md:20,24,42,46,50` (`<video controls src=…>`).
-  The adjacent prose describes each clip, which is a valid text alternative
-  while the clips are silent. Add a `poster` frame and an `aria-label`/`title`
-  per `<video>`; add `<track kind="captions">` if any clip has audio
-  (WCAG 1.2.2).
-- [ ] **3D model alt is a filename** — `content/a-kennel-in-blender.md:58`
-  (`<model-viewer src="/images/kennel2-web.glb" alt="Kennel2_web" …>`).
-  Replace with a real description, e.g. "Interactive 3D model of the dog
-  kennel".
 - [ ] **Theme-latent: `featured_image` img has no alt** — Flex
   `templates/index.html:39` renders `<img src="{{ article.featured_image }}">`
   with no `alt` attribute at all. Inactive today (no article sets
@@ -37,6 +27,14 @@ those source-level hooks cannot reach.
 
 ### Done
 
+- [x] 5 videos in `content/a-kennel-in-blender.md` now wrapped in `<figure>`
+  with a real `aria-label` and `<figcaption>` each (placeholders filled in),
+  plus a download fallback inside `<video>`. Verified in a fresh build. The
+  clips are video-only (VP9, no audio stream), so no captions track is
+  required (WCAG 1.2.1 is covered by the figcaption); `poster` frames remain
+  optional.
+- [x] 3D model alt: `<model-viewer … alt="Web 3D viewer for Blender kennel
+  model">` in `content/a-kennel-in-blender.md` (was `alt="Kennel2_web"`).
 - [x] Sidebar logo alt text: added `SITETITLE = SITENAME` to `pelicanconf.py`
   (the Flex theme uses `{{ SITETITLE }}` for the logo's `alt`/`title`, and it
   was undefined, rendering `alt=""` on every page). Verified in a fresh build:
