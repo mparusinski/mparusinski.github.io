@@ -19,7 +19,7 @@ I find that the best way to learn a tool is to try a simple project. For me, in 
 The first step was to turn the starting cube into a house-shaped object using basic editing tools including the loop cut tool.
 
 <figure>
-  <video controls aria-label="Blender object showing a bulky house-like construct" src="/images/kennel-1-object.webm">
+  <video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct" src="/images/kennel-1-object.webm">
     Your browser does not support the video tag — <a href="/images/kennel-1-object.webm">download the clip</a>.
   </video>
   <figcaption>Blender object showing a bulky house-like construct</figcaption>
@@ -28,7 +28,7 @@ The first step was to turn the starting cube into a house-shaped object using ba
 So far it is just a big bulky block; the desired kennel needs an opening. To create an opening, I created additional objects (one cylinder and one elongated cube) which I then used to extrude the original object using a boolean modifier. Basically I cut a hole. Finally I added a second object to be the roof, which I placed on the first object using snapping.
 
 <figure>
-  <video controls aria-label="Blender object showing a bulky house-like construct with an extruded hole" src="/images/kennel-4-roof.webm">
+  <video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct with an extruded hole" src="/images/kennel-4-roof.webm">
     Your browser does not support the video tag — <a href="/images/kennel-4-roof.webm">download the clip</a>.
   </video>
   <figcaption>Blender object showing a bulky house-like construct with an extruded hole</figcaption>
@@ -51,7 +51,7 @@ Texture mapping doesn’t always work on the first try. The roof, for instance, 
 The roof looks just wrong. That is because when mapping the texture to the roof, the right side has a large chunk of the image but the left gets a small chunk which ends up being stretched.
 
 <figure>
-  <video controls aria-label="Blender object showing a bulky house-like construct with an extruded hole, and stretched texture applied" src="/images/kennel-5-texture-problem.webm">
+  <video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct with an extruded hole, and stretched texture applied" src="/images/kennel-5-texture-problem.webm">
     Your browser does not support the video tag — <a href="/images/kennel-5-texture-problem.webm">download the clip</a>.
   </video>
   <figcaption>Blender object showing a bulky house-like construct with an extruded hole, and stretched texture applied</figcaption>
@@ -60,7 +60,7 @@ The roof looks just wrong. That is because when mapping the texture to the roof,
 The reason for that is how texture is mapped onto the object. This process is called UV unwrapping. To fix the unwrapping, I identified the face that was squashed and stretched it out.
 
 <figure>
-  <video controls aria-label="Highlighting the UV unwrapping process for texture" src="/images/kennel-6-fixing-uv-unwrapping.webm">
+  <video controls style="width: 100%; height: auto;" aria-label="Highlighting the UV unwrapping process for texture" src="/images/kennel-6-fixing-uv-unwrapping.webm">
     Your browser does not support the video tag — <a href="/images/kennel-6-fixing-uv-unwrapping.webm">download the clip</a>.
   </video>
   <figcaption>Highlighting the UV unwrapping process for texture</figcaption>
@@ -69,7 +69,7 @@ The reason for that is how texture is mapped onto the object. This process is ca
 Finally, this fixes the unwrapping and how the texture looks.
 
 <figure>
-  <video controls aria-label="Blender object showing a bulky house-like construct with an extruded hole, and texture applied well" src="/images/kennel-7-uv-unwrapped.webm">
+  <video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct with an extruded hole, and texture applied well" src="/images/kennel-7-uv-unwrapped.webm">
     Your browser does not support the video tag — <a href="/images/kennel-7-uv-unwrapped.webm">download the clip</a>.
   </video>
   <figcaption>Blender object showing a bulky house-like construct with an extruded hole, and texture applied well</figcaption>
