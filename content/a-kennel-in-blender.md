@@ -5,6 +5,7 @@ Category: 3D
 Tags: 3D, art, blender, technology
 Slug: a-kennel-in-blender
 Authors: Michal Parusinski
+Summary: A detailed record of my work learning Blender and building a virtual textured Kennel
 Status: published
 
 About a year ago I started experimenting with all kinds of graphical stuff. From simply learning how to draw with pencils of varying hardness, to figuring out how to use digital tools like Krita or Inkscape. Recently I decided to give Blender a three-dimensional try.
