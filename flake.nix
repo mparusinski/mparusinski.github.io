@@ -166,6 +166,10 @@
             packages = [
               (pythonEnv pkgs)
               pkgs.git
+              # aspell + English dictionary (the `en` dict also serves the
+              # en-gb variant) for ./spell_check.sh — run it inside
+              # `nix develop` so aspell is on PATH.
+              (pkgs.aspellWithDicts (d: [ d.en ]))
             ] ++ hooks.enabledPackages;
 
             shellHook = ''
