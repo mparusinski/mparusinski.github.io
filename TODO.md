@@ -11,6 +11,17 @@ those source-level hooks cannot reach.
 
 ### Pending
 
+- [ ] **Rewrite the privacy policy for a static site** —
+  `content/pages/privacy-policy.rst` is currently the stock WordPress policy
+  (comments, login cookies, password resets — none apply to this SSG blog) and
+  was moved to `:status: draft` on 2026-11-26, so it is hidden but kept.
+  Rewrite it to cover what actually applies: no accounts/comments/cookies on the
+  site itself, embedded third-party content (e.g. the `<model-viewer>` CDN
+  script), and the planned external analytics (probably Umami — disclose what
+  it collects, cookie-less tracking, and the Umami privacy policy link), then
+  set `:status: published` again. Note: the `"privacy-policy"` redirect in
+  `pelicanconf.py` still points at `pages/privacy-policy.html`, which is now
+  hidden — decide whether to keep or drop that redirect when reviving the page.
 - [ ] **Theme-latent: `featured_image` img has no alt** — Flex
   `templates/index.html:39` renders `<img src="{{ article.featured_image }}">`
   with no `alt` attribute at all. Inactive today (no article sets

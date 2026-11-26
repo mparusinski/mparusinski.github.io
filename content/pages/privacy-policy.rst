@@ -1,10 +1,10 @@
 Privacy Policy
 ##############
 :date: 2026-08-26 16:39
-:modified: 2026-08-27 15:21
+:modified: 2026-11-26 16:51
 :author: Michal Parusinski
 :slug: privacy-policy
-:status: published
+:status: draft
 
 Who we are
 ==========
