@@ -82,6 +82,7 @@ REDIRECTS = {
 
 # Social widget
 SOCIAL = (
+    ("envelope", "mailto:michal@parusinski.me"),
     ("linkedin", "https://www.linkedin.com/in/michalparusinski/"),
     ("github", "https://github.com/mparusinski"),
     ("rss", "/feeds/all.atom.xml"),

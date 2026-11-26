@@ -85,11 +85,3 @@ Contact
 =======
 
 To contact Michal Parusinski, email at **michal at parusinski** dot **me** (bonus points if you use my PGP key `88C10C6C <https://keys.openpgp.org/vks/v1/by-fingerprint/830C3DD4CB0A51C87EA8A683DC506C2888C10C6C>`_) or contact on one of these social media platforms:
-
-* `LinkedIn <https://www.linkedin.com/in/michalparusinski/>`_
-* `Bluesky <https://bsky.app/profile/mparus.bsky.social>`_
-* `GitHub <https://github.com/mparusinski>`_
-* `Instagram <https://www.instagram.com/michalparusinski/>`_
-* `Mastodon <https://mastodon.art/@mparus>`_
-
-https://www.instagram.com/michalparusinski/
