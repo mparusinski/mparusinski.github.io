@@ -43,6 +43,14 @@
           exec ${pkgs.python3}/bin/python3 ${./tools/check_alt_text.py} "$@"
         '';
 
+      # Modified-date checker for content files (stdlib-only Python,
+      # see tools/check_modified.py).
+      checkModified =
+        pkgs:
+        pkgs.writeShellScriptBin "check-modified" ''
+          exec ${pkgs.python3}/bin/python3 ${./tools/check_modified.py} "$@"
+        '';
+
       # Git hooks (installed automatically by `nix develop`).
       preCommit = pkgs:
         git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
@@ -105,6 +113,16 @@
               description = "Check that images in content files have alt text";
               package = checkAltText pkgs;
               entry = "${checkAltText pkgs}/bin/check-alt-text";
+              files = "^content/.*\\.(md|rst)$";
+            };
+            # Modified articles/pages must bump their Modified/:modified:
+            # date in the same commit.
+            "check-modified" = {
+              enable = true;
+              name = "check-modified";
+              description = "Check that modified content files bump the Modified date";
+              package = checkModified pkgs;
+              entry = "${checkModified pkgs}/bin/check-modified";
               files = "^content/.*\\.(md|rst)$";
             };
           };
