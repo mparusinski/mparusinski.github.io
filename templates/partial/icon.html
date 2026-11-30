@@ -1,0 +1,7 @@
+{% if FAVICON_SVG %}
+  <link rel="icon" href="{{ FAVICON_SVG }}" type="image/svg+xml">
+{% endif %}
+{% if FAVICON %}
+  <link rel="shortcut icon" href="{{ FAVICON }}" type="image/x-icon">
+  <link rel="icon" href="{{ FAVICON }}" type="image/x-icon">
+{% endif %}

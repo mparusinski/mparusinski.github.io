@@ -12,4 +12,6 @@ sanitize = "sanitize"
 generalizing = "generalizing"
 
 [files]
-extend-exclude = ["output/", "cache/"]
+# SVG assets carry Inkscape/SVG attribute names (miter, maximized, center)
+# that are not prose and must keep their spec spellings.
+extend-exclude = ["output/", "cache/", "*.svg"]
