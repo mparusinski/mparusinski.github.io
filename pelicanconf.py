@@ -23,6 +23,7 @@ SITEURL = (
 )
 SITELOGO = SITEURL + "/images/profile.jpg"
 FAVICON = SITEURL + "/images/favicon.ico"
+FAVICON_SVG = SITEURL + "/images/favicon.svg"
 TYPOGRIFY = True
 
 # Visual style
@@ -105,6 +106,9 @@ DELETE_OUTPUT_DIRECTORY = False
 # RELATIVE_URLS = True
 
 THEME = os.environ.get("PELICAN_THEME", "themes/Flex")
+# Local templates searched before the theme's (e.g. partial/icon.html
+# adds the SVG favicon alongside the ICO fallback).
+THEME_TEMPLATES_OVERRIDES = ["templates"]
 MARKDOWN = {
     "extension_configs": {
         "markdown.extensions.extra": {},
