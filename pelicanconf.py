@@ -61,14 +61,17 @@ PLUGIN_PATHS = ["plugins"]
 PLUGINS = ["redirects"]
 # source path (no leading/trailing slash) -> target path
 REDIRECTS = {
-    # WordPress page permalinks (/about/, /contact/, /privacy-policy/)
+    # WordPress page permalinks (/about/, /contact/, /privacy-policy/,
+    # /publications/ -- publications content now lives on the about page)
     "about": "pages/about.html",
     "contact": "pages/about.html",
     "privacy-policy": "pages/privacy-policy.html",
+    "publications": "pages/about.html",
     # legacy Pelican page URLs
     "pages/about-me": "pages/about.html",
     "pages/contact": "pages/about.html",
     "pages/cv": "pages/about.html",
+    "pages/publications": "pages/about.html",
     # WP permalink for this post uses 2025-10-25, while the repo article
     # keeps its original Date of 2024-10-25 (auto-derivation would use the
     # latter), so the WP URL is declared explicitly here
