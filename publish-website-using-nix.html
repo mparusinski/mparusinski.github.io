@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/stylesheet/style.min.css">
+
+
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+          href="https://michal.parusinski.me/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/solid.css">
+
+
+  <link rel="icon" href="http://127.0.1:8000/images/favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="http://127.0.1:8000/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="http://127.0.1:8000/images/favicon.ico" type="image/x-icon">
+
+  <!-- Chrome, Firefox OS and Opera -->
+  <meta name="theme-color" content="#333333">
+  <!-- Windows Phone -->
+  <meta name="msapplication-navbutton-color" content="#333333">
+  <!-- iOS Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Microsoft EDGE -->
+  <meta name="msapplication-TileColor" content="#333333">
+
+  <link href="https://michal.parusinski.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Michal Parusinski Atom">
+
+  <link href="https://michal.parusinski.me/feeds/all.rss.xml" type="application/rss+xml" rel="alternate" title="Michal Parusinski RSS">
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Michal Parusinski" />
+<meta name="description" content="How to publish a static website using Nix, specifically a website generated with Pelican and managed with Nix Flakes." />
+<meta name="keywords" content="pelican, nix, linux, technology">
+
+
+  <meta property="og:site_name" content="Michal Parusinski"/>
+  <meta property="og:title" content="Publishing a pelican website using nix"/>
+  <meta property="og:description" content="How to publish a static website using Nix, specifically a website generated with Pelican and managed with Nix Flakes."/>
+  <meta property="og:locale" content="en_IE"/>
+  <meta property="og:url" content="https://michal.parusinski.me/publish-website-using-nix.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2025-01-19 12:00:00+01:00"/>
+  <meta property="article:modified_time" content="2026-11-10 15:38:00+01:00"/>
+  <meta property="article:author" content="https://michal.parusinski.me/author/michal-parusinski.html">
+  <meta property="article:section" content="nix"/>
+  <meta property="article:tag" content="pelican"/>
+  <meta property="article:tag" content="nix"/>
+  <meta property="article:tag" content="linux"/>
+  <meta property="article:tag" content="technology"/>
+  <meta property="og:image" content="http://127.0.1:8000/images/profile.jpg">
+
+  <title>Michal Parusinski &ndash; Publishing a pelican website using nix</title>
+
+
+</head>
+<body class="light-theme">
+
+<aside>
+  <div>
+    <a href="https://michal.parusinski.me/">
+      <img src="http://127.0.1:8000/images/profile.jpg" alt="Michal Parusinski" title="Michal Parusinski">
+    </a>
+
+    <h1>
+      <a href="https://michal.parusinski.me/">Michal Parusinski</a>
+    </h1>
+
+    <p>
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+</p>
+
+
+    <nav>
+      <ul class="list">
+
+
+            <li>
+              <a target="_self"
+                 href="https://michal.parusinski.me/pages/about.html#about">
+                About&nbsp;Me
+              </a>
+            </li>
+
+      </ul>
+    </nav>
+
+    <ul class="social">
+      <li>
+        <a class="sc-envelope"
+rel="me"           href="mailto:michal@parusinski.me"
+           target="_blank">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="https://www.linkedin.com/in/michalparusinski/"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-github"
+           href="https://github.com/mparusinski"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-rss"
+           href="/feeds/all.atom.xml"
+           target="_blank">
+          <i class="fa-solid fa-rss"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-mastodon"
+rel="me"           href="https://mastodon.art/@mparus"
+           target="_blank">
+          <i class="fa-brands fa-mastodon"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-instagram"
+           href="https://www.instagram.com/michalparusinski/"
+           target="_blank">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+<nav>
+  <a href="https://michal.parusinski.me/">Home</a>
+
+  <a href="/archives.html">Archives</a>
+  <a href="/categories.html">Categories</a>
+  <a href="/tags.html">Tags</a>
+
+  <a href="https://michal.parusinski.me/feeds/all.atom.xml">Atom</a>
+
+  <a href="https://michal.parusinski.me/feeds/all.rss.xml">RSS</a>
+</nav>
+
+<article class="single">
+  <header>
+      
+    <h1 id="publish-website-using-nix">Publishing a pelican website using&nbsp;nix</h1>
+    <p>
+      Posted on Sun 19 January 2025 in <a href="https://michal.parusinski.me/category/nix.html">nix</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>This website is statically generated using <a href="https://getpelican.com/">Pelican</a> and development on the website is done via <a href="https://nixos.wiki/wiki/Flakes">Nix flakes</a>. Here is how&nbsp;:</p>
+<h1 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h1>
+<p>I use Pelican to publish this website. Pelican is a Python based command line tool to generate a static website. Pelican requires writing the articles in reStructuredText or Markdown and placing these files in a folder which I&nbsp;call <code>content</code>. To generate the website I simply run a&nbsp;command</p>
+<div class="highlight"><pre><span></span><code>pelican -r content -o output -s pelicanconf.py
+</code></pre></div>
+
+<p>I will not cover the details on how to install Pelican. In the above command I specify the source&nbsp;folder <code>content</code>,&nbsp;the <code>output</code> destination folder and finally a configuration file&nbsp;called <code>pelicanconf.py</code> that contains various website information like the name of the website, the locale or the&nbsp;theming.</p>
+<p>While Pelican is simple, it still requires a lot of small steps every time you want to publish an article. Which is why I use Nix to automate as much as possible to leave as little&nbsp;friction.</p>
+<p>I will explain how I use Nix flakes to manage dependencies, build the website and run it locally. I will leave publishing for a possible future&nbsp;article.</p>
+<h1 id="creating-a-development-environment-nix-shell">Creating a development environment (nix-shell)<a class="headerlink" href="#creating-a-development-environment-nix-shell" title="Permanent link">&para;</a></h1>
+<p>The purpose of a Nix shell is to have a shell environment where all the tooling is installed and one can develop various helper scripts (e.g. script to run the website&nbsp;locally).</p>
+<p>First I create&nbsp;the <code>flake.nix</code> file:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="s2">"Simple blog project"</span><span class="p">;</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">nixpkgs</span><span class="o">.</span><span class="n">url</span> <span class="o">=</span> <span class="s2">"github:NixOS/nixpkgs/nixos-24.11"</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="p">{</span> <span class="bp">self</span><span class="p">,</span> <span class="n">nixpkgs</span> <span class="p">}:</span> <span class="n">let</span>
+        <span class="n">system</span> <span class="o">=</span> <span class="s2">"x86_64-linux"</span><span class="p">;</span>
+        <span class="n">pkgs</span> <span class="o">=</span> <span class="kn">import</span><span class="w"> </span><span class="nn">nixpkgs</span> <span class="p">{</span> <span class="n">inherit</span> <span class="n">system</span><span class="p">;</span> <span class="p">}</span>
+        <span class="n">deps</span> <span class="o">=</span> <span class="k">with</span> <span class="n">pkgs</span><span class="p">;</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">python3</span><span class="o">.</span><span class="n">withPackages</span> <span class="p">(</span><span class="n">ps</span><span class="p">:</span> <span class="p">[</span> <span class="n">ps</span><span class="o">.</span><span class="n">pelican</span> <span class="n">ps</span><span class="o">.</span><span class="n">markdown</span> <span class="p">]))</span>
+        <span class="p">];</span>
+    <span class="ow">in</span> <span class="p">{</span>
+        <span class="n">devShells</span><span class="o">.</span><span class="err">$</span><span class="p">{</span><span class="n">system</span><span class="p">}</span> <span class="o">=</span> <span class="n">pkgs</span><span class="o">.</span><span class="n">mkShell</span> <span class="p">{</span>
+            <span class="n">buildInputs</span> <span class="o">=</span> <span class="n">deps</span><span class="p">;</span>
+        <span class="p">};</span>
+    <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Basically this tells how to make a shell environment with Pelican installed and Markdown support. It can be invoked like&nbsp;this:</p>
+<div class="highlight"><pre><span></span><code>nix develop
+pelican -r ./content -o ./dev-output -s pelicanconf.py
+</code></pre></div>
+
+<p>However, this may not work for everyone because I use an external&nbsp;theme.</p>
+<p>When it is not a flake project (i.e the project root does not have&nbsp;a <code>flake.nix</code>) we turn the external dependency into a derivation <em>from scratch</em>. This can be done&nbsp;using <code>fetchFromGitHub</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="s2">"Simple blog project"</span><span class="p">;</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">nixpkgs</span><span class="o">.</span><span class="n">url</span> <span class="o">=</span> <span class="s2">"github:NixOS/nixpkgs/nixos-24.11"</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="p">{</span> <span class="bp">self</span><span class="p">,</span> <span class="n">nixpkgs</span> <span class="p">}:</span> <span class="n">let</span>
+        <span class="n">system</span> <span class="o">=</span> <span class="s2">"x86_64-linux"</span><span class="p">;</span>
+        <span class="n">pkgs</span> <span class="o">=</span> <span class="kn">import</span><span class="w"> </span><span class="nn">nixpkgs</span> <span class="p">{</span> <span class="n">inherit</span> <span class="n">system</span><span class="p">;</span> <span class="p">}</span>
+        <span class="n">pelican</span><span class="o">-</span><span class="n">flex</span><span class="o">-</span><span class="n">theme</span> <span class="o">=</span> <span class="n">pkgs</span><span class="o">.</span><span class="n">fetchFromGitHub</span> <span class="p">{</span>
+            <span class="n">owner</span> <span class="o">=</span> <span class="s2">"alexandrevicenzi"</span><span class="p">;</span>
+            <span class="n">repo</span> <span class="o">=</span> <span class="s2">"Flex"</span><span class="p">;</span>
+            <span class="n">rev</span> <span class="o">=</span> <span class="s2">"master"</span><span class="p">;</span>
+            <span class="n">sha256</span> <span class="o">=</span> <span class="s2">"sha256-I/WEqFMZbnJvX4NMeqB+o9LzD4im1BwOwgaqqDqbL2s="</span><span class="p">;</span>
+        <span class="p">};</span>
+        <span class="n">deps</span> <span class="o">=</span> <span class="k">with</span> <span class="n">pkgs</span><span class="p">;</span> <span class="p">[</span>
+            <span class="n">pelican</span><span class="o">-</span><span class="n">flex</span><span class="o">-</span><span class="n">theme</span>
+            <span class="p">(</span><span class="n">python3</span><span class="o">.</span><span class="n">withPackages</span> <span class="p">(</span><span class="n">ps</span><span class="p">:</span> <span class="p">[</span> <span class="n">ps</span><span class="o">.</span><span class="n">pelican</span> <span class="n">ps</span><span class="o">.</span><span class="n">markdown</span> <span class="p">]))</span>
+        <span class="p">];</span>
+    <span class="ow">in</span> <span class="p">{</span>
+        <span class="n">devShells</span><span class="o">.</span><span class="err">$</span><span class="p">{</span><span class="n">system</span><span class="p">}</span> <span class="o">=</span> <span class="n">pkgs</span><span class="o">.</span><span class="n">mkShell</span> <span class="p">{</span>
+            <span class="n">buildInputs</span> <span class="o">=</span> <span class="n">deps</span><span class="p">;</span>
+            <span class="n">shellHook</span> <span class="o">=</span> <span class="s1">''</span>
+              <span class="n">export</span> <span class="n">PELICAN_THEME</span><span class="o">=</span><span class="err">$</span><span class="p">{</span><span class="n">pelican</span><span class="o">-</span><span class="n">flex</span><span class="o">-</span><span class="n">theme</span><span class="p">}</span>
+            <span class="s1">''</span><span class="p">;</span>
+        <span class="p">};</span>
+    <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Now after&nbsp;running <code>nix develop</code> I can access the path to the theme via the environment variable <strong>PELICAN_THEME</strong> (which happens to be what I use&nbsp;in <code>pelicanconf.py</code>).</p>
+<h1 id="building-the-website">Building the website<a class="headerlink" href="#building-the-website" title="Permanent link">&para;</a></h1>
+<p>Next step is to implement the build step. This is done by specifying&nbsp;the <code>packages.${system}.default</code> output derivation. Now
+by building the website, I mean generating the static files, not running a local instance. Running the website locally will be explained&nbsp;later.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="n">description</span> <span class="o">=</span> <span class="s2">"Simple blog project"</span><span class="p">;</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">nixpkgs</span><span class="o">.</span><span class="n">url</span> <span class="o">=</span> <span class="s2">"github:NixOS/nixpkgs/nixos-24.11"</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="p">{</span> <span class="bp">self</span><span class="p">,</span> <span class="n">nixpkgs</span> <span class="p">}:</span> <span class="n">let</span>
+        <span class="n">system</span> <span class="o">=</span> <span class="s2">"x86_64-linux"</span><span class="p">;</span>
+        <span class="n">pkgs</span> <span class="o">=</span> <span class="kn">import</span><span class="w"> </span><span class="nn">nixpkgs</span> <span class="p">{</span> <span class="n">inherit</span> <span class="n">system</span><span class="p">;</span> <span class="p">}</span>
+        <span class="n">pelican</span><span class="o">-</span><span class="n">flex</span><span class="o">-</span><span class="n">theme</span> <span class="o">=</span> <span class="n">pkgs</span><span class="o">.</span><span class="n">fetchFromGitHub</span> <span class="p">{</span>
+            <span class="n">owner</span> <span class="o">=</span> <span class="s2">"alexandrevicenzi"</span><span class="p">;</span>
+            <span class="n">repo</span> <span class="o">=</span> <span class="s2">"Flex"</span><span class="p">;</span>
+            <span class="n">rev</span> <span class="o">=</span> <span class="s2">"master"</span><span class="p">;</span>
+            <span class="n">sha256</span> <span class="o">=</span> <span class="s2">"sha256-I/WEqFMZbnJvX4NMeqB+o9LzD4im1BwOwgaqqDqbL2s="</span><span class="p">;</span>
+        <span class="p">};</span>
+        <span class="n">deps</span> <span class="o">=</span> <span class="k">with</span> <span class="n">pkgs</span><span class="p">;</span> <span class="p">[</span>
+            <span class="n">pelican</span><span class="o">-</span><span class="n">flex</span><span class="o">-</span><span class="n">theme</span>
+            <span class="p">(</span><span class="n">python3</span><span class="o">.</span><span class="n">withPackages</span> <span class="p">(</span><span class="n">ps</span><span class="p">:</span> <span class="p">[</span> <span class="n">ps</span><span class="o">.</span><span class="n">pelican</span> <span class="n">ps</span><span class="o">.</span><span class="n">markdown</span> <span class="p">]))</span>
+        <span class="p">];</span>
+    <span class="ow">in</span> <span class="p">{</span>
+        <span class="n">devShells</span><span class="o">.</span><span class="err">$</span><span class="p">{</span><span class="n">system</span><span class="p">}</span> <span class="o">=</span> <span class="n">pkgs</span><span class="o">.</span><span class="n">mkShell</span> <span class="p">{</span>
+            <span class="n">buildInputs</span> <span class="o">=</span> <span class="n">deps</span><span class="p">;</span>
+            <span class="n">shellHook</span> <span class="o">=</span> <span class="s1">''</span>
+              <span class="n">export</span> <span class="n">PELICAN_THEME</span><span class="o">=</span><span class="err">$</span><span class="p">{</span><span class="n">pelican</span><span class="o">-</span><span class="n">flex</span><span class="o">-</span><span class="n">theme</span><span class="p">}</span>
+            <span class="s1">''</span><span class="p">;</span>
+        <span class="p">};</span>
+        <span class="n">packages</span><span class="o">.</span><span class="err">$</span><span class="p">{</span><span class="n">system</span><span class="p">}</span><span class="o">.</span><span class="n">default</span> <span class="o">=</span> <span class="n">pkgs</span><span class="o">.</span><span class="n">stdenv</span><span class="o">.</span><span class="n">mkDerivation</span> <span class="p">{</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="s2">"my-website"</span><span class="p">;</span>
+            <span class="n">src</span> <span class="o">=</span> <span class="o">./.</span><span class="p">;</span>
+            <span class="n">nativeBuildInputs</span> <span class="o">=</span> <span class="n">deps</span><span class="p">;</span>
+            <span class="n">buildPhase</span> <span class="o">=</span> <span class="s1">''</span>
+                <span class="n">export</span> <span class="n">PELICAN_THEME</span><span class="o">=</span><span class="err">$</span><span class="p">{</span><span class="n">pelican</span><span class="o">-</span><span class="n">flex</span><span class="o">-</span><span class="n">theme</span><span class="p">}</span>
+                <span class="n">pelican</span> <span class="n">content</span> <span class="o">-</span><span class="n">o</span> <span class="n">output</span> <span class="o">-</span><span class="n">s</span> <span class="n">pelicanconf</span><span class="o">.</span><span class="n">py</span>
+            <span class="s1">''</span><span class="p">;</span>
+            <span class="n">installPhase</span> <span class="o">=</span> <span class="s1">''</span>
+                <span class="n">mkdir</span> <span class="o">-</span><span class="n">p</span> <span class="err">$</span><span class="n">out</span>
+                <span class="n">cp</span> <span class="o">-</span><span class="n">r</span> <span class="n">output</span><span class="o">/*</span> <span class="err">$</span><span class="n">out</span>
+            <span class="s1">''</span><span class="p">;</span>
+        <span class="p">};</span>
+    <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Just like a Makefile we specify how to <em>build</em> the project using&nbsp;the <code>buildPhase</code> and how to install using&nbsp;the <code>installPhase</code>; all of this&nbsp;within <code>stdenv.mkDerivation</code>.</p>
+<p>There is however one problem with this derivation. It fetches all the files instead of only the files it needs. To fix this I use <a href="https://github.com/hercules-ci/gitignore.nix">gitignore.nix</a> which filters the source folder using the .gitignore&nbsp;file.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="ss">description</span> <span class="o">=</span> <span class="s2">"Simple blog project"</span><span class="p">;</span>
+    <span class="ss">inputs</span> <span class="o">=</span> <span class="p">{</span>
+        nixpkgs<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:NixOS/nixpkgs/nixos-24.11"</span><span class="p">;</span>
+        <span class="ss">gitignore</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:hercules-ci/gitignore.nix"</span><span class="p">;</span>
+            inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"nixpkgs"</span><span class="p">;</span>
+        <span class="p">};</span>
+    <span class="p">}</span>
+    <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> nixpkgs<span class="p">,</span> gitignore <span class="p">}:</span> <span class="k">let</span>
+        <span class="c1"># ... previous code omitted ...</span>
+        <span class="ss">deps</span> <span class="o">=</span> <span class="k">with</span> pkgs<span class="p">;</span> <span class="p">[</span>
+            pelican-flex-theme
+            <span class="p">(</span>python3<span class="o">.</span>withPackages <span class="p">(</span>ps<span class="p">:</span> <span class="p">[</span> ps<span class="o">.</span>pelican ps<span class="o">.</span>markdown <span class="p">]))</span>
+        <span class="p">];</span>
+        <span class="k">inherit</span> <span class="p">(</span>gitignore<span class="o">.</span>lib<span class="p">)</span> gitignoreSource<span class="p">;</span>
+    <span class="k">in</span> <span class="p">{</span>
+        <span class="c1"># ... previous code omitted ...</span>
+        packages<span class="o">.</span><span class="si">${</span>system<span class="si">}</span><span class="o">.</span><span class="ss">default</span> <span class="o">=</span> pkgs<span class="o">.</span>stdenv<span class="o">.</span>mkDerivation <span class="p">{</span>
+            <span class="ss">name</span> <span class="o">=</span> <span class="s2">"my-website"</span><span class="p">;</span>
+            <span class="ss">src</span> <span class="o">=</span> gitignoreSource <span class="l">./.</span><span class="p">;</span>
+            <span class="ss">nativeBuildInputs</span> <span class="o">=</span> deps<span class="p">;</span>
+            <span class="ss">buildPhase</span> <span class="o">=</span> <span class="s s-Multiline">''</span>
+<span class="s s-Multiline">                export PELICAN_THEME=</span><span class="si">${</span>pelican-flex-theme<span class="si">}</span>
+<span class="s s-Multiline">                pelican content -o output -s pelicanconf.py</span>
+<span class="s s-Multiline">            ''</span><span class="p">;</span>
+            <span class="ss">installPhase</span> <span class="o">=</span> <span class="s s-Multiline">''</span>
+<span class="s s-Multiline">                mkdir -p $out</span>
+<span class="s s-Multiline">                cp -r output/* $out</span>
+<span class="s s-Multiline">            ''</span><span class="p">;</span>
+        <span class="p">};</span>
+    <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Now you can build the website by running the&nbsp;command</p>
+<div class="highlight"><pre><span></span><code>nix build
+</code></pre></div>
+
+<p>You can access the website in&nbsp;the <code>result</code> folder (which is a link to the created derivation in the nix&nbsp;store).</p>
+<h1 id="launching-the-website-locally">Launching the website locally<a class="headerlink" href="#launching-the-website-locally" title="Permanent link">&para;</a></h1>
+<p>To run it locally we define an application in the Nix flake file. To run the website locally will be done in three steps : 1. Create a shell script to run the website (using Nix of course) 2. Define an application&nbsp;in <code>flake.nix</code> 3. Make the shell script and the package a dependency of the&nbsp;application</p>
+<p>Here is how it is&nbsp;done:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="c1"># ... inputs ...</span>
+    <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> nixpkgs<span class="p">,</span> gitignore <span class="p">}:</span> <span class="k">let</span>
+        <span class="c1"># ... previous code omitted ...</span>
+        <span class="ss">deps</span> <span class="o">=</span> <span class="k">with</span> pkgs<span class="p">;</span> <span class="p">[</span>
+            pelican-flex-theme
+            <span class="p">(</span>python3<span class="o">.</span>withPackages <span class="p">(</span>ps<span class="p">:</span> <span class="p">[</span> ps<span class="o">.</span>pelican ps<span class="o">.</span>markdown <span class="p">]))</span>
+        <span class="p">];</span>
+        <span class="k">inherit</span> <span class="p">(</span>gitignore<span class="o">.</span>lib<span class="p">)</span> gitignoreSource<span class="p">;</span>
+        <span class="ss">static-website</span> <span class="o">=</span> pkgs<span class="o">.</span>stdenv<span class="o">.</span>mkDerivation <span class="p">{</span>
+            <span class="ss">name</span> <span class="o">=</span> <span class="s2">"my-website"</span><span class="p">;</span>
+            <span class="ss">src</span> <span class="o">=</span> gitignoreSource <span class="l">./.</span><span class="p">;</span>
+            <span class="ss">nativeBuildInputs</span> <span class="o">=</span> deps<span class="p">;</span>
+            <span class="ss">buildPhase</span> <span class="o">=</span> <span class="s s-Multiline">''</span>
+<span class="s s-Multiline">                export PELICAN_THEME=</span><span class="si">${</span>pelican-flex-theme<span class="si">}</span>
+<span class="s s-Multiline">                pelican content -o output -s pelicanconf.py</span>
+<span class="s s-Multiline">            ''</span><span class="p">;</span>
+            <span class="ss">installPhase</span> <span class="o">=</span> <span class="s s-Multiline">''</span>
+<span class="s s-Multiline">                mkdir -p $out</span>
+<span class="s s-Multiline">                cp -r output/* $out</span>
+<span class="s s-Multiline">            ''</span><span class="p">;</span>
+        <span class="p">};</span>
+    <span class="k">in</span> <span class="p">{</span>
+        <span class="c1"># ... previous code omitted ...</span>
+        packages<span class="o">.</span><span class="si">${</span>system<span class="si">}</span><span class="o">.</span><span class="ss">default</span> <span class="o">=</span> static-website<span class="p">;</span>
+        apps<span class="o">.</span><span class="si">${</span>system<span class="si">}</span><span class="o">.</span><span class="ss">default</span> <span class="o">=</span> <span class="k">let</span>
+            <span class="ss">serv</span> <span class="o">=</span> pkgs<span class="o">.</span>writeShellApplication <span class="p">{</span>
+                <span class="ss">name</span> <span class="o">=</span> <span class="s2">"serve"</span><span class="p">;</span>
+                <span class="ss">runtimeInputs</span> <span class="o">=</span> <span class="p">[</span> static-website <span class="p">]</span> <span class="o">++</span> deps<span class="p">;</span>
+                <span class="ss">text</span> <span class="o">=</span> <span class="s s-Multiline">''</span>
+<span class="s s-Multiline">                    pelican --relative-urls -p 8080 -l </span><span class="si">${</span>static-website<span class="si">}</span>
+<span class="s s-Multiline">                ''</span><span class="p">;</span>
+            <span class="p">};</span>
+        <span class="k">in</span> <span class="p">{</span>
+            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"app"</span><span class="p">;</span>
+            <span class="ss">program</span> <span class="o">=</span><span class="s2">" </span><span class="si">${</span>serv<span class="si">}</span><span class="s2">/bin/serve"</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>In the above code we refactor the code by moving the package definition into&nbsp;the <code>static-website</code> variable in&nbsp;the <code>let ... in ...</code> clause. We also create a sub-component as a shell application derivation&nbsp;called <code>serv</code> which simply runs the Pelican local&nbsp;server.</p>
+<p>To run the website locally simply&nbsp;do</p>
+<div class="highlight"><pre><span></span><code>nix run
+</code></pre></div>
+
+<p><img alt="Screenshot of the blog's home page served locally by the Pelican dev server" src="images/pelican-flake-static-website.png" /></p>
+<h2 id="updating-the-website">Updating the website<a class="headerlink" href="#updating-the-website" title="Permanent link">&para;</a></h2>
+<p>Now if you make changes to your website (e.g. add a new article Markdown file) you may not see the changes after&nbsp;running <code>nix run</code> or <code>nix build</code>, the most likely reason for this is that flakes track the latest state of the git repository; meaning you may need&nbsp;to <code>git add</code> files for changes to be&nbsp;reflected.</p>
+<h1 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h1>
+<p>In this article I show how to use Nix flakes to manage the development life-cycle of a statically generated website using&nbsp;Pelican.</p>
+<p>Nix flakes are used to manage the development environment (like virtual environments in Python), build the website (like&nbsp;in <code>make build</code>) and run the website locally (like&nbsp;a <code>docker run</code>).</p>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="https://michal.parusinski.me/tag/pelican.html">pelican</a>
+      <a href="https://michal.parusinski.me/tag/nix.html">nix</a>
+      <a href="https://michal.parusinski.me/tag/linux.html">linux</a>
+      <a href="https://michal.parusinski.me/tag/technology.html">technology</a>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>
+  &copy; 2026  - This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/deed.en_US" target="_blank">Creative Commons Attribution-ShareAlike</a>
+</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a> using <a href="http://bit.ly/flex-pelican" target="_blank">Flex</a> theme
+</p><p>
+  <a rel="license"
+     href="http://creativecommons.org/licenses/by-sa/4.0/"
+     target="_blank">
+    <img alt="Creative Commons License"
+         title="Creative Commons License"
+         style="border-width:0"
+           src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png"
+         width="80"
+         height="15"/>
+  </a>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Michal Parusinski ",
+  "url" : "https://michal.parusinski.me",
+  "image": "http://127.0.1:8000/images/profile.jpg",
+  "description": "Personal Blog"
+}
+</script>
+</body>
+</html>

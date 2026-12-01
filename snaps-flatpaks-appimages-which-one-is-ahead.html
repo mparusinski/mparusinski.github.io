@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/stylesheet/style.min.css">
+
+
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+          href="https://michal.parusinski.me/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/solid.css">
+
+
+  <link rel="icon" href="http://127.0.1:8000/images/favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="http://127.0.1:8000/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="http://127.0.1:8000/images/favicon.ico" type="image/x-icon">
+
+  <!-- Chrome, Firefox OS and Opera -->
+  <meta name="theme-color" content="#333333">
+  <!-- Windows Phone -->
+  <meta name="msapplication-navbutton-color" content="#333333">
+  <!-- iOS Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Microsoft EDGE -->
+  <meta name="msapplication-TileColor" content="#333333">
+
+  <link href="https://michal.parusinski.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Michal Parusinski Atom">
+
+  <link href="https://michal.parusinski.me/feeds/all.rss.xml" type="application/rss+xml" rel="alternate" title="Michal Parusinski RSS">
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Michal Parusinski" />
+<meta name="description" content="Counting the number of applications distributed as Snaps, Flatpaks or AppImages as a measure of the popularity of Linux universal packaging formats, let’s see how much existing Linux software has moved to Snap, Flatpak or AppImage. It should give us an idea of how successful these new packaging formats …" />
+<meta name="keywords" content="">
+
+
+  <meta property="og:site_name" content="Michal Parusinski"/>
+  <meta property="og:title" content="Popularity of Linux universal packaging formats"/>
+  <meta property="og:description" content="Counting the number of applications distributed as Snaps, Flatpaks or AppImages as a measure of the popularity of Linux universal packaging formats, let’s see how much existing Linux software has moved to Snap, Flatpak or AppImage. It should give us an idea of how successful these new packaging formats …"/>
+  <meta property="og:locale" content="en_IE"/>
+  <meta property="og:url" content="https://michal.parusinski.me/snaps-flatpaks-appimages-which-one-is-ahead.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2019-01-13 13:28:00+01:00"/>
+  <meta property="article:modified_time" content="2026-11-07 19:14:00+01:00"/>
+  <meta property="article:author" content="https://michal.parusinski.me/author/michal-parusinski.html">
+  <meta property="article:section" content="Linux"/>
+  <meta property="og:image" content="http://127.0.1:8000/images/profile.jpg">
+
+  <title>Michal Parusinski &ndash; Popularity of Linux universal packaging formats</title>
+
+
+</head>
+<body class="light-theme">
+
+<aside>
+  <div>
+    <a href="https://michal.parusinski.me/">
+      <img src="http://127.0.1:8000/images/profile.jpg" alt="Michal Parusinski" title="Michal Parusinski">
+    </a>
+
+    <h1>
+      <a href="https://michal.parusinski.me/">Michal Parusinski</a>
+    </h1>
+
+    <p>
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+</p>
+
+
+    <nav>
+      <ul class="list">
+
+
+            <li>
+              <a target="_self"
+                 href="https://michal.parusinski.me/pages/about.html#about">
+                About&nbsp;Me
+              </a>
+            </li>
+
+      </ul>
+    </nav>
+
+    <ul class="social">
+      <li>
+        <a class="sc-envelope"
+rel="me"           href="mailto:michal@parusinski.me"
+           target="_blank">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="https://www.linkedin.com/in/michalparusinski/"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-github"
+           href="https://github.com/mparusinski"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-rss"
+           href="/feeds/all.atom.xml"
+           target="_blank">
+          <i class="fa-solid fa-rss"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-mastodon"
+rel="me"           href="https://mastodon.art/@mparus"
+           target="_blank">
+          <i class="fa-brands fa-mastodon"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-instagram"
+           href="https://www.instagram.com/michalparusinski/"
+           target="_blank">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+<nav>
+  <a href="https://michal.parusinski.me/">Home</a>
+
+  <a href="/archives.html">Archives</a>
+  <a href="/categories.html">Categories</a>
+  <a href="/tags.html">Tags</a>
+
+  <a href="https://michal.parusinski.me/feeds/all.atom.xml">Atom</a>
+
+  <a href="https://michal.parusinski.me/feeds/all.rss.xml">RSS</a>
+</nav>
+
+<article class="single">
+  <header>
+      
+    <h1 id="snaps-flatpaks-appimages-which-one-is-ahead">Popularity of Linux universal packaging&nbsp;formats</h1>
+    <p>
+      Posted on Sun 13 January 2019 in <a href="https://michal.parusinski.me/category/linux.html">Linux</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>Counting the number of applications distributed as Snaps, Flatpaks or AppImages as a measure of the popularity of Linux universal packaging formats, let’s see how much existing Linux software has moved to Snap, Flatpak or AppImage. It should give us an idea of how successful these new packaging formats are with old open source&nbsp;projects.</p>
+<div class="figure">
+<img alt="Snap logo" src="https://michal.parusinski.me/images/snaps-format-logo-snap.png" />
+<p class="caption"><a class="reference external" href="https://snapcraft.io/">Snap</a></p>
+</div>
+<div class="figure">
+<img alt="Flatpak logo" src="https://michal.parusinski.me/images/snaps-format-logo-flatpak.png" />
+<p class="caption"><a class="reference external" href="https://blog.jimmac.eu/posts/flatpak-refresh/">Flatpak</a></p>
+</div>
+<div class="figure">
+<img alt="AppImage logo" src="https://michal.parusinski.me/images/snaps-format-logo-appimage.png" />
+<p class="caption"><a class="reference external" href="https://appimage.org/">AppImage</a></p>
+</div>
+<p><strong>Disclaimer</strong>: Now I must be honest: answering this question is difficult and easily subjective. I tried being impartial and accurate but you should take everything I state with a grain of salt. Try researching on your&nbsp;own.</p>
+<div class="section" id="counting-package-format-adoption">
+<h2>Counting package format&nbsp;adoption</h2>
+<p>Because counting on my own whether each piece of software on Linux is available as a Snap, as a Flatpak or as an AppImage is time-consuming, I decided to take a subset of popular Linux applications. To avoid putting personal bias in the list, I chose the set of software listed on <a class="reference external" href="https://www.fossmint.com/most-used-linux-applications/">FossMint</a>. Because <em>Google Drive and Evernote</em> are not officially packaged for Linux, I have excluded them. This should give us a rough idea of the percentage of applications adopting universal packaging, and thus help evaluate the popularity of Linux universal packaging&nbsp;formats.</p>
+<p>Using this list, I searched for the&nbsp;following:</p>
+<ul class="simple">
+<li>Are the projects officially adopting AppImage, Flatpak or Snaps as a means of distribution? In each case, I checked the project’s official&nbsp;website.</li>
+<li>Are AppImages, Flatpaks or Snaps available for the software in question, regardless of whether the project officially supports any of the&nbsp;formats.</li>
+<li>Are AppImages, Flatpak or Snaps shipping the latest&nbsp;version?</li>
+</ul>
+<div class="section" id="what-do-the-numbers-say">
+<h3>What do the numbers&nbsp;say</h3>
+<p>About <strong>14% of projects officially distribute their software as AppImage, Flatpak or Snaps. Meaning that adoption is slow (the youngest of the three formats is 4 years old). Of the 14% (~10</strong> applications) which moved to universal packaging, <strong>40% (~4) have adopted Flatpak, 40% (~4)</strong> have adopted AppImage and <strong>20% (~2</strong>) have adopted Snaps. However, because the sample of applications officially distributed as AppImages, Flatpaks and Snaps is so small, one should not conclude yet that Flatpak or AppImage is being more&nbsp;successful.</p>
+<p>Concerning whether software is being made available as Snaps, Flatpaks or AppImages, AppImage appears to be last with about <strong>37%. Snaps and Flatpak are ahead with respectively about 46%</strong> and <strong>47%</strong> adoption rates respectively. AppImage project’s insistence on <a class="reference external" href="https://docs.appimage.org/packaging-guide/upstream.html">upstream packaging</a> explains this discrepancy. Overall, this means Snaps and Flatpaks are being more successful, but only because volunteers (not officially associated with open source software projects) package popular Linux software as Snaps and&nbsp;Flatpaks.</p>
+<p>Concerning whether we have the latest version packaged in each format, we see a big lead for Snaps. About <strong>60% of the Snaps provided ship the latest version, 53%</strong> of the Flatpaks provided ship the latest version and only <strong>37.5%</strong> of AppImages ship the latest version. Because <em>probonopd</em>, one of the main developers behind AppImage, created most AppImage bundles and has not been updating them for more than a year, the number of up-to-date AppImage bundles is fairly low. The numbers are healthier for Snaps and Flatpaks but it is still far from 100 percent. Many volunteers who originally packaged software as Snaps, Flatpaks or AppImages have stopped updating them, meaning a lot of the software is out of&nbsp;date.</p>
+</div>
+<div class="section" id="so-which-one-is-ahead">
+<h3>So which one is ahead&nbsp;?</h3>
+<p>Based on this list I don’t think one can claim Snaps is way ahead; if anything, it appears to be strongly in competition with Flatpak. One should not conclude AppImage is losing steam either, AppImage is doing well, with <strong>634</strong> applications distributed as AppImage according to AppImageHub and many developers choosing AppImage as the official format for Linux. A lot of software is distributed today as Snaps, as Flatpaks and as AppImages by enthusiasts, because projects are not officially adopting either format. This means we will still need to rely on maintainers to distribute and maintain software as Snaps, Flatpak or&nbsp;AppImages.</p>
+</div>
+</div>
+<div class="section" id="whats-holding-back-any-of-snaps-flatpak-or-appimage">
+<h2>What’s holding back any of Snaps, Flatpak or&nbsp;AppImage?</h2>
+<p>What stops developers from using Snaps, Flatpaks or AppImages? I searched various forums and GitHub for answers. Here are some of the main&nbsp;reasons:</p>
+<ul class="simple">
+<li><strong>Lack of time, resources or motivation:</strong> This is one of the main reasons preventing adoption of a package format. See for instance the following links: <a class="reference external" href="https://github.com/albertlauncher/albert/issues/407">1</a> , <a class="reference external" href="https://sourceforge.net/p/freecol/improvement-requests/218/">2</a> , <a class="reference external" href="https://github.com/freeorion/freeorion/issues/1236">3</a> , <a class="reference external" href="https://github.com/f4exb/sdrangel/issues/113">4</a> . Hobbyists, who have limited time to work on their projects, are reluctant to learn or build for a new packaging&nbsp;format.</li>
+<li><strong>Not even packaged:</strong> Many software projects are not even doing the packaging on Linux themselves. They assume maintainers will package for&nbsp;them.</li>
+<li><strong>Software no longer developed</strong> : Lots of software are no longer maintained. For instance, <em>Frozen Bubble</em> was last updated in 2010 whilst <em>Banshee</em> was last updated in 2014. It is hard to expect projects with no developers to magically create a Snap, Flatpak or&nbsp;AppImage.</li>
+<li><strong>Lack of agreement over which format to use</strong> : This is not frequent but fairly telling. How come there are <strong>3</strong> competing universal packaging formats? <em>RStudio</em> <a class="reference external" href="https://github.com/rstudio/rstudio/issues/3079">could not agree</a> over which format to&nbsp;use.</li>
+</ul>
+<p>Lots of people in the Linux community criticise Snaps, Flatpak and AppImage on technical grounds and disagree with the philosophy of universal packaging, but ironically this didn’t show up much as a reason not to support Snaps, Flatpak or AppImage. I think the people complaining about universal packaging are usually not software developers; the criticism comes more from system administrators, Linux distribution developers/maintainers and users who choose Linux for its&nbsp;security.</p>
+</div>
+<div class="section" id="conclusion">
+<h2>Conclusion</h2>
+<p>Overall, traditional Linux software appears reluctant to adopt Snap/Flatpak/AppImage. So, in terms of the popularity of Linux universal packaging formats, I’d say it is still fair&nbsp;game.</p>
+</div>
+
+  </div>
+  <div class="tag-cloud">
+    <p>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>
+  &copy; 2026  - This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/deed.en_US" target="_blank">Creative Commons Attribution-ShareAlike</a>
+</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a> using <a href="http://bit.ly/flex-pelican" target="_blank">Flex</a> theme
+</p><p>
+  <a rel="license"
+     href="http://creativecommons.org/licenses/by-sa/4.0/"
+     target="_blank">
+    <img alt="Creative Commons License"
+         title="Creative Commons License"
+         style="border-width:0"
+           src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png"
+         width="80"
+         height="15"/>
+  </a>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Michal Parusinski ",
+  "url" : "https://michal.parusinski.me",
+  "image": "http://127.0.1:8000/images/profile.jpg",
+  "description": "Personal Blog"
+}
+</script>
+</body>
+</html>

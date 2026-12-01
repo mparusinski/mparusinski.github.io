@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/stylesheet/style.min.css">
+
+
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+          href="https://michal.parusinski.me/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/solid.css">
+
+
+  <link rel="icon" href="http://127.0.1:8000/images/favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="http://127.0.1:8000/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="http://127.0.1:8000/images/favicon.ico" type="image/x-icon">
+
+  <!-- Chrome, Firefox OS and Opera -->
+  <meta name="theme-color" content="#333333">
+  <!-- Windows Phone -->
+  <meta name="msapplication-navbutton-color" content="#333333">
+  <!-- iOS Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Microsoft EDGE -->
+  <meta name="msapplication-TileColor" content="#333333">
+
+  <link href="https://michal.parusinski.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Michal Parusinski Atom">
+
+  <link href="https://michal.parusinski.me/feeds/all.rss.xml" type="application/rss+xml" rel="alternate" title="Michal Parusinski RSS">
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Michal Parusinski" />
+<meta name="description" content="This article is part of a series about upscaling icon themes with AI. While this page is part 6, part 5 is available here. Pixel Pal is a project I have started to bring new life to old icon themes. Many old icon themes are in raster format and are …" />
+<meta name="keywords" content="">
+
+
+  <meta property="og:site_name" content="Michal Parusinski"/>
+  <meta property="og:title" content="Pixel Pal (PART 6) : Early progress reports"/>
+  <meta property="og:description" content="This article is part of a series about upscaling icon themes with AI. While this page is part 6, part 5 is available here. Pixel Pal is a project I have started to bring new life to old icon themes. Many old icon themes are in raster format and are …"/>
+  <meta property="og:locale" content="en_IE"/>
+  <meta property="og:url" content="https://michal.parusinski.me/pixel-pal-progress.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2021-05-07 23:59:00+02:00"/>
+  <meta property="article:modified_time" content="2026-11-08 16:19:00+01:00"/>
+  <meta property="article:author" content="https://michal.parusinski.me/author/michal-parusinski.html">
+  <meta property="article:section" content="Linux, HiDPI, PixelPal"/>
+  <meta property="og:image" content="http://127.0.1:8000/images/profile.jpg">
+
+  <title>Michal Parusinski &ndash; Pixel Pal (PART 6) : Early progress reports</title>
+
+
+</head>
+<body class="light-theme">
+
+<aside>
+  <div>
+    <a href="https://michal.parusinski.me/">
+      <img src="http://127.0.1:8000/images/profile.jpg" alt="Michal Parusinski" title="Michal Parusinski">
+    </a>
+
+    <h1>
+      <a href="https://michal.parusinski.me/">Michal Parusinski</a>
+    </h1>
+
+    <p>
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+</p>
+
+
+    <nav>
+      <ul class="list">
+
+
+            <li>
+              <a target="_self"
+                 href="https://michal.parusinski.me/pages/about.html#about">
+                About&nbsp;Me
+              </a>
+            </li>
+
+      </ul>
+    </nav>
+
+    <ul class="social">
+      <li>
+        <a class="sc-envelope"
+rel="me"           href="mailto:michal@parusinski.me"
+           target="_blank">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="https://www.linkedin.com/in/michalparusinski/"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-github"
+           href="https://github.com/mparusinski"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-rss"
+           href="/feeds/all.atom.xml"
+           target="_blank">
+          <i class="fa-solid fa-rss"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-mastodon"
+rel="me"           href="https://mastodon.art/@mparus"
+           target="_blank">
+          <i class="fa-brands fa-mastodon"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-instagram"
+           href="https://www.instagram.com/michalparusinski/"
+           target="_blank">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+<nav>
+  <a href="https://michal.parusinski.me/">Home</a>
+
+  <a href="/archives.html">Archives</a>
+  <a href="/categories.html">Categories</a>
+  <a href="/tags.html">Tags</a>
+
+  <a href="https://michal.parusinski.me/feeds/all.atom.xml">Atom</a>
+
+  <a href="https://michal.parusinski.me/feeds/all.rss.xml">RSS</a>
+</nav>
+
+<article class="single">
+  <header>
+      
+    <h1 id="pixel-pal-progress">Pixel Pal (<span class="caps">PART</span> 6) : Early progress&nbsp;reports</h1>
+    <p>
+      Posted on Fri 07 May 2021 in <a href="https://michal.parusinski.me/category/linux-hidpi-pixelpal.html">Linux, HiDPI, PixelPal</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>This article is part of a series about upscaling icon themes with <span class="caps">AI</span>. While this page is part 6, <a class="reference external" href="https://michal.parusinski.me/pixel-pal-data-augmentation.html">part 5 is available here</a>.</p>
+<p>Pixel Pal is a project I have started to bring new life to old icon themes. Many old icon themes are in raster format and are not suited to HiDPI screens. Currently, the only way to handle old icon themes is to turn one pixel into four or nine, but the result looks pixelated. The goal of this project is to use deep learning to upsample small icons into icons for HiDPI&nbsp;screens.</p>
+<p>There is some progress as this example&nbsp;shows.</p>
+<table><tbody><tr><td><strong>Source 32 by 32 pixel version</strong></td><td><strong>Target 64 by 64 pixel (ideal) version</strong></td><td><strong>Neural network augmented output</strong></td></tr><tr><td><img src="/images/pixelpal-example1-icon-32x32.png" alt="Original 32 by 32 pixel icon showing a non empty folder which served as input to the neural network." width="150" height="113"/></td><td><img src="/images/pixelpal-example1-icon-64x64.png" alt="Original 64 by 64 pixel icon showing a non empty folder which served as target to the neural network." width="150" height="113"/></td><td><img src="/images/pixelpal-example1-icon-augmented.png" alt="Upscaled 64 by 364 pixel icon showing a non empty folder which can produced by the neural network." width="150" height="113"/></td></tr></tbody></table><p>More examples can be found in the below <span class="caps">PDF</span>.</p>
+<p><a class="reference external" href="https://michal.parusinski.me/pdfs/report_progress_20200507.pdf">report_progress_20200507</a></p>
+<p><a class="reference external" href="https://michal.parusinski.me/pdfs/report_progress_20200507.pdf">Download</a></p>
+
+  </div>
+  <div class="tag-cloud">
+    <p>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>
+  &copy; 2026  - This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/deed.en_US" target="_blank">Creative Commons Attribution-ShareAlike</a>
+</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a> using <a href="http://bit.ly/flex-pelican" target="_blank">Flex</a> theme
+</p><p>
+  <a rel="license"
+     href="http://creativecommons.org/licenses/by-sa/4.0/"
+     target="_blank">
+    <img alt="Creative Commons License"
+         title="Creative Commons License"
+         style="border-width:0"
+           src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png"
+         width="80"
+         height="15"/>
+  </a>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Michal Parusinski ",
+  "url" : "https://michal.parusinski.me",
+  "image": "http://127.0.1:8000/images/profile.jpg",
+  "description": "Personal Blog"
+}
+</script>
+</body>
+</html>

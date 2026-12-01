@@ -1,0 +1,983 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Michal Parusinski</title><link href="https://michal.parusinski.me/" rel="alternate"/><link href="https://michal.parusinski.me/feeds/all.atom.xml" rel="self"/><id>https://michal.parusinski.me/</id><updated>2026-11-10T15:38:00+01:00</updated><subtitle>
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+</subtitle><entry><title>A Kennel in Blender</title><link href="https://michal.parusinski.me/a-kennel-in-blender.html" rel="alternate"/><published>2026-10-02T17:05:00+02:00</published><updated>2026-11-10T15:01:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2026-10-02:/a-kennel-in-blender.html</id><summary type="html">&lt;p&gt;A detailed record of my work learning Blender and building a virtual textured&amp;nbsp;Kennel&lt;/p&gt;</summary><content type="html">&lt;p&gt;About a year ago I started experimenting with all kinds of graphical stuff. From simply learning how to draw with pencils of varying hardness, to figuring out how to use digital tools like Krita or Inkscape. Recently I decided to give Blender a three-dimensional&amp;nbsp;try.&lt;/p&gt;
+&lt;h2 id="project"&gt;Project&lt;a class="headerlink" href="#project" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;I find that the best way to learn a tool is to try a simple project. For me, in honour of my Shetland sheepdog, I chose to create a virtual kennel. In my opinion it is the perfect beginner’s task. It is more complex than a cube/cylinder variant but the geometry stays straightforward. Not every face is parallel; there are multiple objects and extrusions to be done,&amp;nbsp;…&lt;/p&gt;
+&lt;h2 id="creating-the-objects"&gt;Creating the objects&lt;a class="headerlink" href="#creating-the-objects" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The first step was to turn the starting cube into a house-shaped object using basic editing tools including the loop cut&amp;nbsp;tool.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct" src="/images/kennel-1-object.webm"&gt;
+    Your browser does not support the video tag — &lt;a href="/images/kennel-1-object.webm"&gt;download the clip&lt;/a&gt;.
+  &lt;/video&gt;
+  &lt;figcaption&gt;Blender object showing a bulky house-like construct&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;So far it is just a big bulky block; the desired kennel needs an opening. To create an opening, I created additional objects (one cylinder and one elongated cube) which I then used to extrude the original object using a boolean modifier. Basically I cut a hole. Finally I added a second object to be the roof, which I placed on the first object using&amp;nbsp;snapping.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct with an extruded hole" src="/images/kennel-4-roof.webm"&gt;
+    Your browser does not support the video tag — &lt;a href="/images/kennel-4-roof.webm"&gt;download the clip&lt;/a&gt;.
+  &lt;/video&gt;
+  &lt;figcaption&gt;Blender object showing a bulky house-like construct with an extruded hole&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h2 id="adding-textures"&gt;Adding textures&lt;a class="headerlink" href="#adding-textures" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The next step is to add textures to the two objects. I chose to make the base wooden and use red roof tiles for the roof. I downloaded the assets from &lt;a href="https://ambientcg.com/"&gt;https://ambientcg.com/&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Applying textures is quite straightforward. It is mostly dragging and dropping texture files into Blender and connecting the different boxes appropriately. It is almost as simple as putting the red wire into the red socket, blue wire into the blue socket, once you understand the purpose of various&amp;nbsp;files.&lt;/p&gt;
+&lt;p&gt;Applying a texture is not just mapping an image to a 3D structure. There are other files like normal mapping which will fake bumps and dents in the lighting without adding details to the&amp;nbsp;object.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="View of Blender's texture mapping" src="images/kennel-3-texture.webp" /&gt;&lt;/p&gt;
+&lt;p&gt;Texture mapping doesn’t always work on the first try. The roof, for instance, was&amp;nbsp;stretched.&lt;/p&gt;
+&lt;h3 id="fixing-textures-through-uv-unwrapping"&gt;Fixing textures through &lt;span class="caps"&gt;UV&lt;/span&gt; unwrapping&lt;a class="headerlink" href="#fixing-textures-through-uv-unwrapping" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;The roof looks just wrong. That is because when mapping the texture to the roof, the right side has a large chunk of the image but the left gets a small chunk which ends up being&amp;nbsp;stretched.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct with an extruded hole, and stretched texture applied" src="/images/kennel-5-texture-problem.webm"&gt;
+    Your browser does not support the video tag — &lt;a href="/images/kennel-5-texture-problem.webm"&gt;download the clip&lt;/a&gt;.
+  &lt;/video&gt;
+  &lt;figcaption&gt;Blender object showing a bulky house-like construct with an extruded hole, and stretched texture applied&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;The reason for that is how texture is mapped onto the object. This process is called &lt;span class="caps"&gt;UV&lt;/span&gt; unwrapping. To fix the unwrapping, I identified the face that was squashed and stretched it&amp;nbsp;out.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;video controls style="width: 100%; height: auto;" aria-label="Highlighting the UV unwrapping process for texture" src="/images/kennel-6-fixing-uv-unwrapping.webm"&gt;
+    Your browser does not support the video tag — &lt;a href="/images/kennel-6-fixing-uv-unwrapping.webm"&gt;download the clip&lt;/a&gt;.
+  &lt;/video&gt;
+  &lt;figcaption&gt;Highlighting the &lt;span class="caps"&gt;UV&lt;/span&gt; unwrapping process for texture&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Finally, this fixes the unwrapping and how the texture&amp;nbsp;looks.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct with an extruded hole, and texture applied well" src="/images/kennel-7-uv-unwrapped.webm"&gt;
+    Your browser does not support the video tag — &lt;a href="/images/kennel-7-uv-unwrapped.webm"&gt;download the clip&lt;/a&gt;.
+  &lt;/video&gt;
+  &lt;figcaption&gt;Blender object showing a bulky house-like construct with an extruded hole, and texture applied well&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h2 id="publishing-to-the-web"&gt;Publishing to the web&lt;a class="headerlink" href="#publishing-to-the-web" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;To export my asset, I decided to create a &lt;span class="caps"&gt;GLB&lt;/span&gt; file to then incorporate it into a web-friendly tool. The challenge here is to avoid huge web-unfriendly files. To achieve this, I used compression (in my case Draco compression) and updated my textures to 1K formats instead of 4K. On more complex models, there is more to do (see &lt;a href="https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"&gt;https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html&lt;/a&gt;). Here is the&amp;nbsp;result:&lt;/p&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"&gt;&lt;/script&gt;
+
+&lt;p&gt;&lt;model-viewer src="/images/kennel2-web.glb" alt="Web 3D viewer for Blender kennel model" camera-controls auto-rotate style="width: 100%; height: 350px;"&gt;&lt;/model-viewer&gt;&lt;/p&gt;</content><category term="3D"/><category term="3D"/><category term="art"/><category term="blender"/><category term="technology"/></entry><entry><title>Switching systemd-boot to GRUB on Archlinux</title><link href="https://michal.parusinski.me/swap-systemd-boot-with-grub.html" rel="alternate"/><published>2025-08-14T12:00:00+02:00</published><updated>2026-11-10T15:33:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2025-08-14:/swap-systemd-boot-with-grub.html</id><summary type="html">&lt;p&gt;Switching systemd-boot to &lt;span class="caps"&gt;GRUB&lt;/span&gt; on Archlinux so I can use tools snapper to create snapshots before updating&amp;nbsp;archlinux&lt;/p&gt;</summary><content type="html">&lt;p&gt;I intend to use &lt;span class="caps"&gt;BTRFS&lt;/span&gt; snapshots, snapper and pac-snap to be able to roll back Arch Linux if an update goes wrong. However, currently it uses systemd-boot and the tools I intend to use require &lt;span class="caps"&gt;GRUB&lt;/span&gt;.&lt;/p&gt;
+&lt;h1 id="requirements"&gt;Requirements&lt;a class="headerlink" href="#requirements" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;This tutorial is only meant for &lt;span class="caps"&gt;UEFI&lt;/span&gt; systems. It requires an &lt;span class="caps"&gt;EFI&lt;/span&gt; partition mounted&amp;nbsp;under &lt;code&gt;/boot&lt;/code&gt; with enough disk space (in my case 512 &lt;span class="caps"&gt;MB&lt;/span&gt; should be&amp;nbsp;enough).&lt;/p&gt;
+&lt;p&gt;Install &lt;code&gt;efibootmgr&lt;/code&gt; to validate&amp;nbsp;changes&lt;/p&gt;
+&lt;h1 id="swapping-to-grub-with-btrfs-support"&gt;Swapping to &lt;span class="caps"&gt;GRUB&lt;/span&gt; with &lt;span class="caps"&gt;BTRFS&lt;/span&gt; support&lt;a class="headerlink" href="#swapping-to-grub-with-btrfs-support" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;Install &lt;code&gt;grub&lt;/code&gt; and&amp;nbsp;run&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;grub&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;install&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;target&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;x86_64&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;efi&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;efi&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;directory&lt;/span&gt;&lt;span class="o"&gt;=/&lt;/span&gt;&lt;span class="n"&gt;boot&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;bootloader&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;GRUB&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Edit the&amp;nbsp;file &lt;code&gt;/etc/default/grub&lt;/code&gt; and copy over the relevant fields from the systemd boot loader usually found&amp;nbsp;under &lt;code&gt;/boot/loader/entries/arch.conf&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;For instance if your systemd-boot config looks like&amp;nbsp;this&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;title   Arch Linux
+linux   /vmlinuz-linux
+initrd  /intel-ucode.img
+initrd  /initramfs-linux.img
+options cryptdevice=UUID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:crypt root=/dev/mapper/crypt rootflags=subvol=arch_root splash rw
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;You need to copy&amp;nbsp;the &lt;code&gt;options&lt;/code&gt; field&amp;nbsp;to &lt;code&gt;GRUB_CMDLINE_LINUX&lt;/code&gt; but do not&amp;nbsp;copy &lt;code&gt;root&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Then generate the &lt;span class="caps"&gt;GRUB&lt;/span&gt;&amp;nbsp;configuration &lt;code&gt;grub-mkconfig -o /boot/grub/grub.cfg&lt;/code&gt; and check the content of the&amp;nbsp;file.&lt;/p&gt;</content><category term="Linux"/><category term="archlinux"/><category term="Linux"/><category term="technology"/></entry><entry><title>Switching between High DPI and Low DPI in XMonad</title><link href="https://michal.parusinski.me/switching-between-high-low-dpi.html" rel="alternate"/><published>2025-03-05T12:00:00+01:00</published><updated>2026-10-14T13:16:00+02:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2025-03-05:/switching-between-high-low-dpi.html</id><summary type="html">&lt;p&gt;I have created scripts to help automatically switch between low &lt;span class="caps"&gt;DPI&lt;/span&gt; and high &lt;span class="caps"&gt;DPI&lt;/span&gt; settings in XMonad which comes in handy on a high &lt;span class="caps"&gt;DPI&lt;/span&gt; laptop that may be connected to low &lt;span class="caps"&gt;DPI&lt;/span&gt;&amp;nbsp;monitors&lt;/p&gt;</summary><content type="html">&lt;h1 id="context"&gt;Context&lt;a class="headerlink" href="#context" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;I enjoy using a tiling window manager on Linux. However it is hard to get it to work with my multiple monitor&amp;nbsp;requirements.&lt;/p&gt;
+&lt;p&gt;My situation can be described as follows: 1. I have multiple monitors, not all of them have the same &lt;span class="caps"&gt;DPI&lt;/span&gt;. 2. Not all of them are connected at the same time as I use a laptop. Sometimes I have no monitors, sometimes three. And I like to plug them while the session is open. 3. Whenever possible I would like to have the highest &lt;span class="caps"&gt;DPI&lt;/span&gt; setting&amp;nbsp;possible.&lt;/p&gt;
+&lt;p&gt;&lt;span class="caps"&gt;DPI&lt;/span&gt; means dots per inch and loosely speaking refers to resolution. High &lt;span class="caps"&gt;DPI&lt;/span&gt; monitors have such a high resolution they require bigger fonts and&amp;nbsp;upscaling.&lt;/p&gt;
+&lt;p&gt;In general on Linux, Wayland based window managers and desktop environments, like &lt;span class="caps"&gt;GNOME&lt;/span&gt; or Hyprland handle high &lt;span class="caps"&gt;DPI&lt;/span&gt; settings the best. They support fractional scaling (for when monitors are halfway between low and high &lt;span class="caps"&gt;DPI&lt;/span&gt;). They work nicely with mixed setups as described&amp;nbsp;above.&lt;/p&gt;
+&lt;p&gt;However I am not yet satisfied with either &lt;span class="caps"&gt;GNOME&lt;/span&gt; (which isn’t a dynamic tiling window manager), or Hyprland (which seems to have a static approach to multiple monitors). And I haven’t tried Sway yet. In the future I plan to revisit Sway and Hyprland but in the meantime I wanted to get XMonad to work well because I like how XMonad handles multiple&amp;nbsp;monitors.&lt;/p&gt;
+&lt;h1 id="finding-out-current-dpi"&gt;Finding out current &lt;span class="caps"&gt;DPI&lt;/span&gt;&lt;a class="headerlink" href="#finding-out-current-dpi" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;I wrote a simple script&amp;nbsp;using &lt;code&gt;xdpyinfo&lt;/code&gt; to fetch information about the current &lt;span class="caps"&gt;DPI&lt;/span&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="ch"&gt;#!/usr/bin/env bash&lt;/span&gt;
+xdpyinfo&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;grep&lt;span class="w"&gt; &lt;/span&gt;dots&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;tr&lt;span class="w"&gt; &lt;/span&gt;-s&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;' '&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;cut&lt;span class="w"&gt; &lt;/span&gt;-d&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;' '&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;-f&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;cut&lt;span class="w"&gt; &lt;/span&gt;-d&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'x'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;-f&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;This will return a number giving the current &lt;span class="caps"&gt;DPI&lt;/span&gt; setting. The purpose of this script is to allow XMonad to tell the &lt;span class="caps"&gt;DPI&lt;/span&gt; setting and adapt accordingly. In my case I use it to tell which XMobar config to load (either a low &lt;span class="caps"&gt;DPI&lt;/span&gt; setting or a high &lt;span class="caps"&gt;DPI&lt;/span&gt;&amp;nbsp;setting).&lt;/p&gt;
+&lt;h1 id="creating-configs-for-each-dpi-setting"&gt;Creating configs for each &lt;span class="caps"&gt;DPI&lt;/span&gt; setting&lt;a class="headerlink" href="#creating-configs-for-each-dpi-setting" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;The main trick I use for multiple &lt;span class="caps"&gt;DPI&lt;/span&gt; settings is having multiple config files for each &lt;span class="caps"&gt;DPI&lt;/span&gt; config. The files I differentiate are:&amp;nbsp;* &lt;code&gt;.xsession&lt;/code&gt; files for loading Xft settings&amp;nbsp;* &lt;code&gt;xmobarrc&lt;/code&gt; files for the XMobar status bar (with different &lt;span class="caps"&gt;DPI&lt;/span&gt;&amp;nbsp;settings)&lt;/p&gt;
+&lt;p&gt;So for instance here are the two x session&amp;nbsp;files&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;File&lt;/th&gt;
+&lt;th&gt;Low &lt;span class="caps"&gt;DPI&lt;/span&gt;&lt;/th&gt;
+&lt;th&gt;High &lt;span class="caps"&gt;DPI&lt;/span&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;X Session file&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;Xft.dpi: 96 Xft.autohint: 0 Xft.lcdfilter: lcddefault Xft.hintstyle: hintfull Xft.hinting: 1 Xft.antialias: 1 Xft.rgba: rgb&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;Xft.dpi: 192 Xft.autohint: 0 Xft.lcdfilter: lcddefault Xft.hintstyle: hintfull Xft.hinting: 1 Xft.antialias: 1 Xft.rgba: rgb&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;XMobar config&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;Config { overrideRedirect = False , font = "Fira Code 12" , additionalFonts = [ "Font Awesome 6 Free Solid 12" , "Font Awesome 6 Brands 12" ] , bgColor = "#2E383C" , fgColor = "#D3C6AA" , dpi = 96 , position = TopH 30 , commands = [ Run Cpu [ "-L", "5" , "-H", "50" , "--high", "red" , "--low", "green" ] 10 , Run Battery [ "--template", ": % - " , "--" , "-O", "AC" , "-o", "Bat" , "--high", "green" , "--low", "red" ] 10 , Run Memory ["--template", "Mem: %"] 10 , Run Date "%a %Y-%m-%d %H:%M" "date" 10 , Run XMonadLog ] , sepChar = "%" , alignSep = "}{" , template = "%XMonadLog% }{ %battery% \| %cpu% \| %memory% \| %date% " }&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;Config { overrideRedirect = False , font = "Fira Code 12" , additionalFonts = [ "Font Awesome 6 Free Solid 12" , "Font Awesome 6 Brands 12" ] , bgColor = "#2E383C" , fgColor = "#D3C6AA" , dpi = 192 , position = TopH 60 , commands = [ Run Cpu [ "-L", "5" , "-H", "50" , "--high", "red" , "--low", "green" ] 10 , Run Battery [ "--template", ": % - " , "--" , "-O", "AC" , "-o", "Bat" , "--high", "green" , "--low", "red" ] 10 , Run Memory ["--template", "Mem: %"] 10 , Run Date "%a %Y-%m-%d %H:%M" "date" 10 , Run XMonadLog ] , sepChar = "%" , alignSep = "}{" , template = "%XMonadLog% }{ %battery% \| %cpu% \| %memory% \| %date% " }&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The main notable thing is that the font &lt;span class="caps"&gt;DPI&lt;/span&gt; changes in both cases. The rest is not important in this&amp;nbsp;context.&lt;/p&gt;
+&lt;h1 id="toggling-between-dpi-settings"&gt;Toggling between &lt;span class="caps"&gt;DPI&lt;/span&gt; settings&lt;a class="headerlink" href="#toggling-between-dpi-settings" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;To switch between the two &lt;span class="caps"&gt;DPI&lt;/span&gt; settings, a second script is created&amp;nbsp;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="ch"&gt;#!/usr/bin/env bash&lt;/span&gt;
+
+&lt;span class="nv"&gt;DPI&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;~/.local/bin/what-dpi.sh&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;span class="k"&gt;if&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;[&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"&lt;/span&gt;&lt;span class="nv"&gt;$DPI&lt;/span&gt;&lt;span class="s2"&gt;"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;-eq&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"192"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;]&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;then&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"Switching to low DPI (96)"&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;xrdb&lt;span class="w"&gt; &lt;/span&gt;-merge&lt;span class="w"&gt; &lt;/span&gt;~/.config/xsession/xsession.lowdpi
+&lt;span class="w"&gt;    &lt;/span&gt;xrandr&lt;span class="w"&gt; &lt;/span&gt;-s&lt;span class="w"&gt; &lt;/span&gt;1920x1080
+&lt;span class="k"&gt;else&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"Switching to high DPI (192)"&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;xrdb&lt;span class="w"&gt; &lt;/span&gt;-merge&lt;span class="w"&gt; &lt;/span&gt;~/.config/xsession/xsession.hidpi
+&lt;span class="w"&gt;    &lt;/span&gt;xrandr&lt;span class="w"&gt; &lt;/span&gt;-s&lt;span class="w"&gt; &lt;/span&gt;3840x2160
+&lt;span class="k"&gt;fi&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;This script picks up the current &lt;span class="caps"&gt;DPI&lt;/span&gt; setting and applies the new setting matching the opposite &lt;span class="caps"&gt;DPI&lt;/span&gt; setting. It does two things : 1. Change the Xft settings for fonts 2. Change the screen&amp;nbsp;resolution&lt;/p&gt;
+&lt;h1 id="incorporating-in-xmonad"&gt;Incorporating in XMonad&lt;a class="headerlink" href="#incorporating-in-xmonad" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;Now we incorporate the logic into XMonad. First I define a data type (to follow good programming&amp;nbsp;practices)&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;data DPI = HiDPI | LowDPI
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;I create a status bar hook that takes a &lt;span class="caps"&gt;DPI&lt;/span&gt; as an input (and monitor number) and creates the appropriate instances of&amp;nbsp;XMobar:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;XMonad.Hooks.StatusBar&lt;/span&gt;
+&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;XMonad.Hooks.StatusBar.PP&lt;/span&gt;
+
+&lt;span class="n"&gt;mySB&lt;/span&gt; &lt;span class="n"&gt;num&lt;/span&gt; &lt;span class="n"&gt;dpi&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;statusBarProp&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt; &lt;span class="s2"&gt;"xmobar -x "&lt;/span&gt; &lt;span class="o"&gt;++&lt;/span&gt; &lt;span class="n"&gt;show&lt;/span&gt; &lt;span class="n"&gt;num&lt;/span&gt; &lt;span class="o"&gt;++&lt;/span&gt; &lt;span class="n"&gt;dpiConf&lt;/span&gt; &lt;span class="n"&gt;dpi&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;pure&lt;/span&gt; &lt;span class="n"&gt;myXmobarPP&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+  &lt;span class="n"&gt;where&lt;/span&gt; &lt;span class="n"&gt;dpiConf&lt;/span&gt; &lt;span class="n"&gt;LowDPI&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;" ~/.config/xmobar/xmobarrc.lowdpi"&lt;/span&gt;
+        &lt;span class="n"&gt;dpiConf&lt;/span&gt; &lt;span class="n"&gt;HiDPI&lt;/span&gt;  &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;" ~/.config/xmobar/xmobarrc.hidpi"&lt;/span&gt;
+
+&lt;span class="n"&gt;myXmobarPP&lt;/span&gt; &lt;span class="p"&gt;::&lt;/span&gt; &lt;span class="n"&gt;PP&lt;/span&gt;
+&lt;span class="n"&gt;myXmobarPP&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;def&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;ppSep&lt;/span&gt;             &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;" | "&lt;/span&gt;
+  &lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;ppCurrent&lt;/span&gt;         &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;xmobarColor&lt;/span&gt; &lt;span class="s2"&gt;"#7FBBB3"&lt;/span&gt; &lt;span class="s2"&gt;""&lt;/span&gt; &lt;span class="o"&gt;.&lt;/span&gt; &lt;span class="n"&gt;wrap&lt;/span&gt; &lt;span class="s2"&gt;"["&lt;/span&gt; &lt;span class="s2"&gt;"]"&lt;/span&gt;
+  &lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;ppVisible&lt;/span&gt;         &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;xmobarColor&lt;/span&gt; &lt;span class="s2"&gt;"#A7C080"&lt;/span&gt; &lt;span class="s2"&gt;""&lt;/span&gt; &lt;span class="o"&gt;.&lt;/span&gt; &lt;span class="n"&gt;wrap&lt;/span&gt; &lt;span class="s2"&gt;"["&lt;/span&gt; &lt;span class="s2"&gt;"]"&lt;/span&gt;
+  &lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;ppHidden&lt;/span&gt;          &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;xmobarColor&lt;/span&gt; &lt;span class="s2"&gt;"#E67E80"&lt;/span&gt; &lt;span class="s2"&gt;""&lt;/span&gt; &lt;span class="o"&gt;.&lt;/span&gt; &lt;span class="n"&gt;wrap&lt;/span&gt; &lt;span class="s2"&gt;"("&lt;/span&gt; &lt;span class="s2"&gt;")"&lt;/span&gt;
+  &lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;ppHiddenNoWindows&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;xmobarColor&lt;/span&gt; &lt;span class="s2"&gt;"#D3C6AA"&lt;/span&gt; &lt;span class="s2"&gt;""&lt;/span&gt; &lt;span class="o"&gt;.&lt;/span&gt; &lt;span class="n"&gt;wrap&lt;/span&gt; &lt;span class="s2"&gt;" "&lt;/span&gt; &lt;span class="s2"&gt;" "&lt;/span&gt;
+  &lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;ppTitle&lt;/span&gt;           &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;xmobarColor&lt;/span&gt; &lt;span class="s2"&gt;"#D3C6AA"&lt;/span&gt; &lt;span class="s2"&gt;""&lt;/span&gt; &lt;span class="o"&gt;.&lt;/span&gt; &lt;span class="n"&gt;shorten&lt;/span&gt; &lt;span class="mi"&gt;60&lt;/span&gt;
+  &lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;ppTitleSanitize&lt;/span&gt;   &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;xmobarStrip&lt;/span&gt;
+  &lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;I then hook this into the main&amp;nbsp;script&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;fetchDPI&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;IO&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;DPI&lt;/span&gt;
+&lt;span class="n"&gt;fetchDPI&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;do&lt;/span&gt;
+&lt;span class="nf"&gt;  &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;_&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;maybeOutH&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;_&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;_&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;lt;-&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;createProcess&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;shellCmd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;std_out&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;CreatePipe&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nf"&gt;maybe &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="kr"&gt;return&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;LowDPI&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;processOut&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;maybeOutH&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="n"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;shellCmd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;shell&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"~/.local/bin/what-dpi.sh"&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="n"&gt;processOut&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;Handle&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;IO&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;DPI&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="n"&gt;processOut&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;h&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;do&lt;/span&gt;
+&lt;span class="w"&gt;          &lt;/span&gt;&lt;span class="n"&gt;output&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;lt;-&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;hGetLine&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;h&lt;/span&gt;
+&lt;span class="w"&gt;          &lt;/span&gt;&lt;span class="n"&gt;let&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;currDpi&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;readMaybe&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;output&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;Maybe&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;Int&lt;/span&gt;
+&lt;span class="w"&gt;          &lt;/span&gt;&lt;span class="kr"&gt;return&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;$&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;maybe&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;HiDPI&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;intToDPIEnum&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;currDpi&lt;/span&gt;
+&lt;span class="w"&gt;          &lt;/span&gt;&lt;span class="n"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;intToDPIEnum&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;if&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;==&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;192&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;then&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;HiDPI&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;else&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;LowDPI&lt;/span&gt;
+
+&lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;IO &lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;do&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="n"&gt;dpi&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;lt;-&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;fetchDPI&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="n"&gt;xmonadMain&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;dpi&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="n"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;xmonadMain&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;dpi&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;xmonad&lt;/span&gt;
+&lt;span class="w"&gt;                       &lt;/span&gt;&lt;span class="n"&gt;.&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;ewmhFullscreen&lt;/span&gt;
+&lt;span class="w"&gt;                       &lt;/span&gt;&lt;span class="n"&gt;.&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;ewmh&lt;/span&gt;
+&lt;span class="w"&gt;                       &lt;/span&gt;&lt;span class="n"&gt;.&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;withEasySB &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;mySB&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;dpi&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;toggleStrutsKey&lt;/span&gt;
+&lt;span class="w"&gt;                       &lt;/span&gt;&lt;span class="n"&gt;.&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;withEasySB &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;mySB&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;dpi&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;toggleStrutsKey&lt;/span&gt;
+&lt;span class="w"&gt;                       &lt;/span&gt;&lt;span class="o"&gt;$&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;myConfig&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;dpi&lt;/span&gt;
+&lt;span class="w"&gt;                       &lt;/span&gt;&lt;span class="n"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;toggleStrutsKey&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;XConfig&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;Layout&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;KeyMask&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;KeySym&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;                             &lt;/span&gt;&lt;span class="n"&gt;toggleStrutsKey&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;XConfig&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;modMask&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;myModMask&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;myModMask&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;xK_b&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;So let’s explain what happens : 1. When XMonad launches it fetches the current &lt;span class="caps"&gt;DPI&lt;/span&gt; from&amp;nbsp;the &lt;code&gt;what-dpi.sh&lt;/code&gt; script. This part is done&amp;nbsp;in &lt;code&gt;fetchDPI&lt;/code&gt; and it is basically a lot of boilerplate code to start a process and return the &lt;span class="caps"&gt;DPI&lt;/span&gt; setting with lots of error off ramps to default to a low &lt;span class="caps"&gt;DPI&lt;/span&gt; setting (in exotic cases it is safer to assume low &lt;span class="caps"&gt;DPI&lt;/span&gt;) 2. Launch the status bar using withEasySB multiple times as we may have multiple monitors with the appropriate &lt;span class="caps"&gt;DPI&lt;/span&gt;&amp;nbsp;setting.&lt;/p&gt;
+&lt;p&gt;Now this allows XMonad upon start to adapt but not when monitors are plugged in or plugged out. For this I create a keyboard shortcut as&amp;nbsp;follows&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;myKeys&lt;/span&gt;&lt;span class="w"&gt;     &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"M-v"&lt;/span&gt;,&lt;span class="w"&gt;                     &lt;/span&gt;&lt;span class="nv"&gt;toggleSmartSpacing&lt;/span&gt;&lt;span class="ss"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;,&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"&amp;lt;XF86MonBrightnessUp&amp;gt;"&lt;/span&gt;,&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="nv"&gt;spawn&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"brightnessctl s +10%"&lt;/span&gt;&lt;span class="ss"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;,&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"&amp;lt;XF86MonBrightnessDown&amp;gt;"&lt;/span&gt;,&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;spawn&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"brightnessctl s 10-%"&lt;/span&gt;&lt;span class="ss"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;,&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"&amp;lt;XF86AudioRaiseVolume&amp;gt;"&lt;/span&gt;,&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;raiseVolume&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;3&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;return&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;())&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;,&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"&amp;lt;XF86AudioLowerVolume&amp;gt;"&lt;/span&gt;,&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;lowerVolume&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;3&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;return&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;())&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;,&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"&amp;lt;XF86AudioMute&amp;gt;"&lt;/span&gt;,&lt;span class="w"&gt;         &lt;/span&gt;&lt;span class="nv"&gt;toggleMute&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;return&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;())&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;,&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"C-&amp;lt;Print&amp;gt;"&lt;/span&gt;,&lt;span class="w"&gt;               &lt;/span&gt;&lt;span class="nv"&gt;spawn&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"scrot -s"&lt;/span&gt;&lt;span class="ss"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;,&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"C-'"&lt;/span&gt;,&lt;span class="w"&gt;                     &lt;/span&gt;&lt;span class="nv"&gt;spawn&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"~/.local/bin/switch-dpi.sh; killall xmobar; xmonad --restart"&lt;/span&gt;&lt;span class="ss"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;]
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Here I add a keyboard shortcut Control-’ to request a &lt;span class="caps"&gt;DPI&lt;/span&gt; switch, kill XMobar and restart&amp;nbsp;XMonad.&lt;/p&gt;</content><category term="xmonad"/><category term="xmonad"/><category term="highdpi"/><category term="lowdpi"/><category term="linux"/><category term="technology"/></entry><entry><title>Managing databases users using nix</title><link href="https://michal.parusinski.me/manage-db-users-with-nix.html" rel="alternate"/><published>2025-02-11T12:00:00+01:00</published><updated>2026-10-14T13:18:00+02:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2025-02-11:/manage-db-users-with-nix.html</id><summary type="html">&lt;p&gt;How to manage data users, specifically for MySQL/MariaDB using Nix. The process involved declaring user configurations, creating scripts to apply configurations and automating the process with&amp;nbsp;systemd.&lt;/p&gt;</summary><content type="html">&lt;p&gt;Recently I had the following challenge: manage database (robotic) users using Nix. More specifically I wanted to declare a list of MariaDB/MySQL users, alongside passwords, and permissions using Nix. And while Nix has some options for this&amp;nbsp;(e.g. &lt;code&gt;services.mysql.ensureUsers.*.name&lt;/code&gt;). Some aspects can’t be declared with Nix options like the credentials or their permissions for given&amp;nbsp;databases.&lt;/p&gt;
+&lt;p&gt;There is a way to solve this using Nix using three steps: 1. Declaring the user configuration in an object 2. Creating Nix-packaged scripts that will apply a configuration to the database 3. Creating a systemd unit that runs the previous scripts when&amp;nbsp;appropriate&lt;/p&gt;
+&lt;p&gt;In this article I will go into details on how this is done. Note: although I focus on MySQL/MariaDB, the underlying principles can be applied for PostgreSQL, Redis,&amp;nbsp;…&lt;/p&gt;
+&lt;h1 id="declaring-the-user-configuration"&gt;Declaring the user configuration&lt;a class="headerlink" href="#declaring-the-user-configuration" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;The first step is to encapsulate the information required for configuring a user in a Nix object (key-value dictionary). In my case it looks like&amp;nbsp;this&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;dbUsecaseConfig = {
+  database = "usecase_db";
+  passwordFile = config.age.secrets.usecasePass.path;
+  username = "usecase_username";
+  hostname = "usecase_hostname";
+};
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Should be self explanatory.&amp;nbsp;Note &lt;code&gt;passwordFile&lt;/code&gt; is a path to a file, here I&amp;nbsp;use &lt;code&gt;agenix&lt;/code&gt; to manage secrets, which decrypts the password file with adequate permissions to prevent leaks (see article about &lt;a href="https://michal.parusinski.me/managing-secrets-in-nix-using-agenix.html"&gt;agenix&lt;/a&gt;).&lt;/p&gt;
+&lt;h1 id="set-up-script-to-apply-configuration"&gt;Set up script to apply configuration&lt;a class="headerlink" href="#set-up-script-to-apply-configuration" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;The second step is to create a script that applies the configuration. This is done&amp;nbsp;using &lt;code&gt;pkgs.writeShellScript&lt;/code&gt; which generates a shell script and stores it as a Nix component&amp;nbsp;(under &lt;code&gt;/nix/store/&lt;/code&gt;).&lt;/p&gt;
+&lt;p&gt;The syntax of the&amp;nbsp;function&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;writeShellScript "file-name"
+  ''
+  Content of the file
+  '';
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The file name here is not very important. The content of the script, however, is. To make this modular, I use a function that takes a configuration as input and produces a corresponding shell&amp;nbsp;script:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;applyMySQLConf&lt;span class="w"&gt; &lt;/span&gt;=
+&lt;span class="w"&gt;  &lt;/span&gt;{
+&lt;span class="w"&gt;    &lt;/span&gt;database,
+&lt;span class="w"&gt;    &lt;/span&gt;passwordFile,
+&lt;span class="w"&gt;    &lt;/span&gt;username,
+&lt;span class="w"&gt;    &lt;/span&gt;hostname
+&lt;span class="w"&gt;  &lt;/span&gt;}:
+&lt;span class="w"&gt;  &lt;/span&gt;pkgs.writeShellScript&lt;span class="w"&gt; &lt;/span&gt;"applyMySQLConf"
+&lt;span class="w"&gt;    &lt;/span&gt;''
+&lt;span class="w"&gt;      &lt;/span&gt;PASSWORD=$(cat&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;passwordFile&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;)
+&lt;span class="w"&gt;      &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mariadb&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;/bin/mysql&lt;span class="w"&gt; &lt;/span&gt;-u&lt;span class="w"&gt; &lt;/span&gt;root&lt;span class="w"&gt; &lt;/span&gt;-e&lt;span class="w"&gt; &lt;/span&gt;"GRANT&lt;span class="w"&gt; &lt;/span&gt;ALL&lt;span class="w"&gt; &lt;/span&gt;PRIVILEGES&lt;span class="w"&gt; &lt;/span&gt;ON&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;database&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;.*&lt;span class="w"&gt; &lt;/span&gt;TO&lt;span class="w"&gt; &lt;/span&gt;'&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;username&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;'@'&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;hostname&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;'&lt;span class="w"&gt; &lt;/span&gt;IDENTIFIED&lt;span class="w"&gt; &lt;/span&gt;BY&lt;span class="w"&gt; &lt;/span&gt;'&lt;span class="nv"&gt;$PASSWORD&lt;/span&gt;';"
+&lt;span class="w"&gt;    &lt;/span&gt;'';
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The details will depend on the use case. For instance for a PostgreSQL database the actual commands used in the script will&amp;nbsp;change.&lt;/p&gt;
+&lt;p&gt;To generate a script for a given configuration will look like&amp;nbsp;this:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;dbUsecaseConfig = {
+  database = "usecase_db";
+  passwordFile = config.age.secrets.usecasePass.path;
+  username = "usecase_username";
+  hostname = "usecase_hostname";
+};
+usecaseConfScript = applyMySQLConf dbUsecaseConfig;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h1 id="automatically-apply-the-configuration-using-systemd"&gt;Automatically apply the configuration using systemd&lt;a class="headerlink" href="#automatically-apply-the-configuration-using-systemd" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;Now, we have a script which applies a configuration, but nothing actually runs the script. This is solved by using systemd services&amp;nbsp;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;systemd.services.apply-mysql-conf&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;  &lt;/span&gt;description&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;"Apply&lt;span class="w"&gt; &lt;/span&gt;MySQL&lt;span class="w"&gt; &lt;/span&gt;configurations";
+&lt;span class="w"&gt;  &lt;/span&gt;wants&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;"mysql.service"&lt;span class="w"&gt; &lt;/span&gt;];
+&lt;span class="w"&gt;  &lt;/span&gt;wantedBy&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;"multi-user.target"&lt;span class="w"&gt; &lt;/span&gt;];
+&lt;span class="w"&gt;  &lt;/span&gt;serviceConfig&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;    &lt;/span&gt;PermissionsStartOnly&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;true;
+&lt;span class="w"&gt;    &lt;/span&gt;RemainAfterExit&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;true;
+&lt;span class="w"&gt;    &lt;/span&gt;ExecStart&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;''
+&lt;span class="w"&gt;      &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;usecaseConfScript&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;
+&lt;span class="w"&gt;      &lt;/span&gt;...
+&lt;span class="w"&gt;    &lt;/span&gt;'';
+&lt;span class="w"&gt;  &lt;/span&gt;};
+};
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;I personally use one systemd service to apply all configurations for the database. You may prefer using multiple systemd unit&amp;nbsp;files.&lt;/p&gt;
+&lt;h1 id="creating-a-nix-module"&gt;Creating a Nix module&lt;a class="headerlink" href="#creating-a-nix-module" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;It is good practice to create NixOS modules as it allows the code to be reusable and better&amp;nbsp;organised.&lt;/p&gt;
+&lt;p&gt;A NixOS module is created by adding&amp;nbsp;a &lt;code&gt;path/to/module.nix&lt;/code&gt; file.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
+  # Content of the module
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;More specifically the module will define a NixOS option&amp;nbsp;called &lt;code&gt;mysqlInitialConfiguration&lt;/code&gt; so it can be used in&amp;nbsp;the &lt;code&gt;configuration.nix&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
+  options.mysqlInitialConfiguration = {
+    enable = lib.mkEnableOption "Activate initial MySQL configuration";
+    configurations = lib.mkOption = {
+      default = [ ];
+      description = ''
+        List of initial MySQL configurations
+        For instance :
+        [
+          {
+            database = "usecase_db";
+            passwordFile = config.age.secrets.usecasePass.path;
+            username = "usecase_username";
+            hostname = "usecase_hostname";
+          }
+        ]
+      '';
+    };
+  };
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Now this defines the NixOS option but not what happens when it is enabled and configured. To do so we need to add&amp;nbsp;the &lt;code&gt;config&lt;/code&gt; part of&amp;nbsp;the &lt;code&gt;option&lt;/code&gt; which applies a configuration based&amp;nbsp;on &lt;code&gt;option&lt;/code&gt;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
+  options.mysqlInitialConfiguration = {
+    enable = lib.mkEnableOption "Activate initial MySQL configuration";
+    configurations = lib.mkOption = {
+      default = [ ];
+      description = ''
+        List of initial MySQL configurations
+        For instance :
+        [
+          {
+            database = "usecase_db";
+            passwordFile = config.age.secrets.usecasePass.path;
+            username = "usecase_username";
+            hostname = "usecase_hostname";
+          }
+        ]
+      '';
+    };
+  };
+
+  config = lib.mkIf config.mysqlInitialConfiguration {
+    # Actual configuration
+  };
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Now we add the actual configuration (systemd files, scripts, …) and for practical reasons use&amp;nbsp;the &lt;code&gt;let ... in ...&lt;/code&gt; Nix&amp;nbsp;clause.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+&lt;span class="w"&gt;  &lt;/span&gt;lib,
+&lt;span class="w"&gt;  &lt;/span&gt;config,
+&lt;span class="w"&gt;  &lt;/span&gt;pkgs,
+&lt;span class="w"&gt;  &lt;/span&gt;...
+}:
+let
+&lt;span class="w"&gt;  &lt;/span&gt;applyMySQLConf&lt;span class="w"&gt; &lt;/span&gt;=
+&lt;span class="w"&gt;    &lt;/span&gt;{
+&lt;span class="w"&gt;      &lt;/span&gt;database,
+&lt;span class="w"&gt;      &lt;/span&gt;passwordFile,
+&lt;span class="w"&gt;      &lt;/span&gt;username,
+&lt;span class="w"&gt;      &lt;/span&gt;hostname,
+&lt;span class="w"&gt;    &lt;/span&gt;}:
+&lt;span class="w"&gt;    &lt;/span&gt;pkgs.writeShellScript&lt;span class="w"&gt; &lt;/span&gt;"applyMySQLConf"&lt;span class="w"&gt; &lt;/span&gt;''
+&lt;span class="w"&gt;      &lt;/span&gt;PASSWORD=$(cat&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;passwordFile&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;)
+&lt;span class="w"&gt;      &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mariadb&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;/bin/mysql&lt;span class="w"&gt; &lt;/span&gt;-u&lt;span class="w"&gt; &lt;/span&gt;root&lt;span class="w"&gt; &lt;/span&gt;-e&lt;span class="w"&gt; &lt;/span&gt;"GRANT&lt;span class="w"&gt; &lt;/span&gt;ALL&lt;span class="w"&gt; &lt;/span&gt;PRIVILEGES&lt;span class="w"&gt; &lt;/span&gt;ON&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;database&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;.*&lt;span class="w"&gt; &lt;/span&gt;TO&lt;span class="w"&gt; &lt;/span&gt;'&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;username&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;'@'&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;hostname&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;'&lt;span class="w"&gt; &lt;/span&gt;IDENTIFIED&lt;span class="w"&gt; &lt;/span&gt;BY&lt;span class="w"&gt; &lt;/span&gt;'&lt;span class="nv"&gt;$PASSWORD&lt;/span&gt;';"
+&lt;span class="w"&gt;    &lt;/span&gt;'';
+
+&lt;span class="w"&gt;  &lt;/span&gt;#&lt;span class="w"&gt; &lt;/span&gt;Function&lt;span class="w"&gt; &lt;/span&gt;taking&lt;span class="w"&gt; &lt;/span&gt;a&lt;span class="w"&gt; &lt;/span&gt;list&lt;span class="w"&gt; &lt;/span&gt;as&lt;span class="w"&gt; &lt;/span&gt;input&lt;span class="w"&gt; &lt;/span&gt;and&lt;span class="w"&gt; &lt;/span&gt;returns&lt;span class="w"&gt; &lt;/span&gt;a&lt;span class="w"&gt; &lt;/span&gt;string
+&lt;span class="w"&gt;  &lt;/span&gt;genSystemdScript&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;list:&lt;span class="w"&gt; &lt;/span&gt;lib.strings.concatStrings&lt;span class="w"&gt; &lt;/span&gt;(map&lt;span class="w"&gt; &lt;/span&gt;(conf:&lt;span class="w"&gt; &lt;/span&gt;applyMySQLConf&lt;span class="w"&gt; &lt;/span&gt;conf&lt;span class="w"&gt; &lt;/span&gt;+&lt;span class="w"&gt; &lt;/span&gt;"\n")&lt;span class="w"&gt; &lt;/span&gt;list);
+&lt;span class="w"&gt;  &lt;/span&gt;systemdScript&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;pkgs.writeShellScript&lt;span class="w"&gt; &lt;/span&gt;"mysqlInitialConfiguration"&lt;span class="w"&gt; &lt;/span&gt;''
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;genSystemdScript&lt;/span&gt; &lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;configurations&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;'';
+
+&lt;span class="w"&gt;  &lt;/span&gt;cfg&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;config.mysqlInitialConfiguration;
+in
+{
+&lt;span class="w"&gt;  &lt;/span&gt;options.mysqlInitialConfiguration&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;    &lt;/span&gt;#&lt;span class="w"&gt; &lt;/span&gt;...
+&lt;span class="w"&gt;  &lt;/span&gt;};
+
+&lt;span class="w"&gt;  &lt;/span&gt;config&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;lib.mkIf&lt;span class="w"&gt; &lt;/span&gt;config.mysqlInitialConfiguration&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;    &lt;/span&gt;systemd.services.mysqlInitialConfiguration&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;      &lt;/span&gt;description&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;"Initial&lt;span class="w"&gt; &lt;/span&gt;MySQL&lt;span class="w"&gt; &lt;/span&gt;configuration";
+&lt;span class="w"&gt;      &lt;/span&gt;wants&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;"mysql.service"&lt;span class="w"&gt; &lt;/span&gt;];
+&lt;span class="w"&gt;      &lt;/span&gt;wantedBy&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;"multi-user.target"&lt;span class="w"&gt; &lt;/span&gt;];
+&lt;span class="w"&gt;      &lt;/span&gt;serviceConfig&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;        &lt;/span&gt;PermissionsStartOnly&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;true;
+&lt;span class="w"&gt;        &lt;/span&gt;RemainAfterExit&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;true;
+&lt;span class="w"&gt;        &lt;/span&gt;ExecStart&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;"&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;systemdScript&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;";
+&lt;span class="w"&gt;      &lt;/span&gt;};
+&lt;span class="w"&gt;    &lt;/span&gt;};
+&lt;span class="w"&gt;  &lt;/span&gt;};
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Note&amp;nbsp;that &lt;code&gt;config.mysqlInitialConfiguration&lt;/code&gt; is replaced&amp;nbsp;with &lt;code&gt;cfg&lt;/code&gt; in&amp;nbsp;the &lt;code&gt;config&lt;/code&gt; part.&lt;/p&gt;
+&lt;p&gt;Now the new option can be used in&amp;nbsp;the &lt;code&gt;configuration.nix&lt;/code&gt; file as&amp;nbsp;follows:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+  # ...
+}:
+{
+  # ...
+  imports = [
+    # ...
+    ./path/to/mysql/module.nix
+    # ...
+  ];
+  # ...
+  mysqlInitialConfiguration.enable = true;
+  mysqlInitialConfiguration.configurations = [
+    {
+      database = "usecase_db";
+      passwordFile = config.age.secrets.usecasePass.path;
+      username = "usecase_username";
+      hostname = "usecase_hostname";
+    }
+  ];
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h1 id="summary"&gt;Summary&lt;a class="headerlink" href="#summary" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;In this article I show how to apply MySQL user configuration automatically using Nix and put all of this in a&amp;nbsp;module.&lt;/p&gt;</content><category term="nix"/><category term="pelican"/><category term="nix"/><category term="linux"/><category term="technology"/></entry><entry><title>Publishing a pelican website using nix</title><link href="https://michal.parusinski.me/publish-website-using-nix.html" rel="alternate"/><published>2025-01-19T12:00:00+01:00</published><updated>2026-11-10T15:38:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2025-01-19:/publish-website-using-nix.html</id><summary type="html">&lt;p&gt;How to publish a static website using Nix, specifically a website generated with Pelican and managed with Nix&amp;nbsp;Flakes.&lt;/p&gt;</summary><content type="html">&lt;p&gt;This website is statically generated using &lt;a href="https://getpelican.com/"&gt;Pelican&lt;/a&gt; and development on the website is done via &lt;a href="https://nixos.wiki/wiki/Flakes"&gt;Nix flakes&lt;/a&gt;. Here is how&amp;nbsp;:&lt;/p&gt;
+&lt;h1 id="overview"&gt;Overview&lt;a class="headerlink" href="#overview" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;I use Pelican to publish this website. Pelican is a Python based command line tool to generate a static website. Pelican requires writing the articles in reStructuredText or Markdown and placing these files in a folder which I&amp;nbsp;call &lt;code&gt;content&lt;/code&gt;. To generate the website I simply run a&amp;nbsp;command&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pelican -r content -o output -s pelicanconf.py
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;I will not cover the details on how to install Pelican. In the above command I specify the source&amp;nbsp;folder &lt;code&gt;content&lt;/code&gt;,&amp;nbsp;the &lt;code&gt;output&lt;/code&gt; destination folder and finally a configuration file&amp;nbsp;called &lt;code&gt;pelicanconf.py&lt;/code&gt; that contains various website information like the name of the website, the locale or the&amp;nbsp;theming.&lt;/p&gt;
+&lt;p&gt;While Pelican is simple, it still requires a lot of small steps every time you want to publish an article. Which is why I use Nix to automate as much as possible to leave as little&amp;nbsp;friction.&lt;/p&gt;
+&lt;p&gt;I will explain how I use Nix flakes to manage dependencies, build the website and run it locally. I will leave publishing for a possible future&amp;nbsp;article.&lt;/p&gt;
+&lt;h1 id="creating-a-development-environment-nix-shell"&gt;Creating a development environment (nix-shell)&lt;a class="headerlink" href="#creating-a-development-environment-nix-shell" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;The purpose of a Nix shell is to have a shell environment where all the tooling is installed and one can develop various helper scripts (e.g. script to run the website&amp;nbsp;locally).&lt;/p&gt;
+&lt;p&gt;First I create&amp;nbsp;the &lt;code&gt;flake.nix&lt;/code&gt; file:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="n"&gt;description&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Simple blog project"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;inputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;nixpkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"github:NixOS/nixpkgs/nixos-24.11"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="n"&gt;outputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;}:&lt;/span&gt; &lt;span class="n"&gt;let&lt;/span&gt;
+        &lt;span class="n"&gt;system&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"x86_64-linux"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="n"&gt;pkgs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;inherit&lt;/span&gt; &lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+        &lt;span class="n"&gt;deps&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;with&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+            &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;python3&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;withPackages&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;markdown&lt;/span&gt; &lt;span class="p"&gt;]))&lt;/span&gt;
+        &lt;span class="p"&gt;];&lt;/span&gt;
+    &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;devShells&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mkShell&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;buildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;deps&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Basically this tells how to make a shell environment with Pelican installed and Markdown support. It can be invoked like&amp;nbsp;this:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;nix develop
+pelican -r ./content -o ./dev-output -s pelicanconf.py
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;However, this may not work for everyone because I use an external&amp;nbsp;theme.&lt;/p&gt;
+&lt;p&gt;When it is not a flake project (i.e the project root does not have&amp;nbsp;a &lt;code&gt;flake.nix&lt;/code&gt;) we turn the external dependency into a derivation &lt;em&gt;from scratch&lt;/em&gt;. This can be done&amp;nbsp;using &lt;code&gt;fetchFromGitHub&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="n"&gt;description&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Simple blog project"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;inputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;nixpkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"github:NixOS/nixpkgs/nixos-24.11"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="n"&gt;outputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;}:&lt;/span&gt; &lt;span class="n"&gt;let&lt;/span&gt;
+        &lt;span class="n"&gt;system&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"x86_64-linux"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="n"&gt;pkgs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;inherit&lt;/span&gt; &lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+        &lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;fetchFromGitHub&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;owner&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"alexandrevicenzi"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;repo&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Flex"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;rev&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"master"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;sha256&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"sha256-I/WEqFMZbnJvX4NMeqB+o9LzD4im1BwOwgaqqDqbL2s="&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+        &lt;span class="n"&gt;deps&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;with&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+            &lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt;
+            &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;python3&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;withPackages&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;markdown&lt;/span&gt; &lt;span class="p"&gt;]))&lt;/span&gt;
+        &lt;span class="p"&gt;];&lt;/span&gt;
+    &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;devShells&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mkShell&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;buildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;deps&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;shellHook&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;''&lt;/span&gt;
+              &lt;span class="n"&gt;export&lt;/span&gt; &lt;span class="n"&gt;PELICAN_THEME&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+            &lt;span class="s1"&gt;''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Now after&amp;nbsp;running &lt;code&gt;nix develop&lt;/code&gt; I can access the path to the theme via the environment variable &lt;strong&gt;PELICAN_THEME&lt;/strong&gt; (which happens to be what I use&amp;nbsp;in &lt;code&gt;pelicanconf.py&lt;/code&gt;).&lt;/p&gt;
+&lt;h1 id="building-the-website"&gt;Building the website&lt;a class="headerlink" href="#building-the-website" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;Next step is to implement the build step. This is done by specifying&amp;nbsp;the &lt;code&gt;packages.${system}.default&lt;/code&gt; output derivation. Now
+by building the website, I mean generating the static files, not running a local instance. Running the website locally will be explained&amp;nbsp;later.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="n"&gt;description&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Simple blog project"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;inputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;nixpkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"github:NixOS/nixpkgs/nixos-24.11"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="n"&gt;outputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;}:&lt;/span&gt; &lt;span class="n"&gt;let&lt;/span&gt;
+        &lt;span class="n"&gt;system&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"x86_64-linux"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="n"&gt;pkgs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;inherit&lt;/span&gt; &lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+        &lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;fetchFromGitHub&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;owner&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"alexandrevicenzi"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;repo&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Flex"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;rev&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"master"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;sha256&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"sha256-I/WEqFMZbnJvX4NMeqB+o9LzD4im1BwOwgaqqDqbL2s="&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+        &lt;span class="n"&gt;deps&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;with&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+            &lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt;
+            &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;python3&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;withPackages&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;markdown&lt;/span&gt; &lt;span class="p"&gt;]))&lt;/span&gt;
+        &lt;span class="p"&gt;];&lt;/span&gt;
+    &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;devShells&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mkShell&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;buildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;deps&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;shellHook&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;''&lt;/span&gt;
+              &lt;span class="n"&gt;export&lt;/span&gt; &lt;span class="n"&gt;PELICAN_THEME&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+            &lt;span class="s1"&gt;''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+        &lt;span class="n"&gt;packages&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;default&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;stdenv&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mkDerivation&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"my-website"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;src&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="o"&gt;./.&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;nativeBuildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;deps&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;buildPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;''&lt;/span&gt;
+                &lt;span class="n"&gt;export&lt;/span&gt; &lt;span class="n"&gt;PELICAN_THEME&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+                &lt;span class="n"&gt;pelican&lt;/span&gt; &lt;span class="n"&gt;content&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;o&lt;/span&gt; &lt;span class="n"&gt;output&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt; &lt;span class="n"&gt;pelicanconf&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt;
+            &lt;span class="s1"&gt;''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;installPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;''&lt;/span&gt;
+                &lt;span class="n"&gt;mkdir&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;p&lt;/span&gt; &lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="n"&gt;out&lt;/span&gt;
+                &lt;span class="n"&gt;cp&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;r&lt;/span&gt; &lt;span class="n"&gt;output&lt;/span&gt;&lt;span class="o"&gt;/*&lt;/span&gt; &lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="n"&gt;out&lt;/span&gt;
+            &lt;span class="s1"&gt;''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Just like a Makefile we specify how to &lt;em&gt;build&lt;/em&gt; the project using&amp;nbsp;the &lt;code&gt;buildPhase&lt;/code&gt; and how to install using&amp;nbsp;the &lt;code&gt;installPhase&lt;/code&gt;; all of this&amp;nbsp;within &lt;code&gt;stdenv.mkDerivation&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;There is however one problem with this derivation. It fetches all the files instead of only the files it needs. To fix this I use &lt;a href="https://github.com/hercules-ci/gitignore.nix"&gt;gitignore.nix&lt;/a&gt; which filters the source folder using the .gitignore&amp;nbsp;file.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="ss"&gt;description&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Simple blog project"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="ss"&gt;inputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        nixpkgs&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="ss"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"github:NixOS/nixpkgs/nixos-24.11"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="ss"&gt;gitignore&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="ss"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"github:hercules-ci/gitignore.nix"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            inputs&lt;span class="o"&gt;.&lt;/span&gt;nixpkgs&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="ss"&gt;follows&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"nixpkgs"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="ss"&gt;outputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; self&lt;span class="p"&gt;,&lt;/span&gt; nixpkgs&lt;span class="p"&gt;,&lt;/span&gt; gitignore &lt;span class="p"&gt;}:&lt;/span&gt; &lt;span class="k"&gt;let&lt;/span&gt;
+        &lt;span class="c1"&gt;# ... previous code omitted ...&lt;/span&gt;
+        &lt;span class="ss"&gt;deps&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;with&lt;/span&gt; pkgs&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+            pelican-flex-theme
+            &lt;span class="p"&gt;(&lt;/span&gt;python3&lt;span class="o"&gt;.&lt;/span&gt;withPackages &lt;span class="p"&gt;(&lt;/span&gt;ps&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; ps&lt;span class="o"&gt;.&lt;/span&gt;pelican ps&lt;span class="o"&gt;.&lt;/span&gt;markdown &lt;span class="p"&gt;]))&lt;/span&gt;
+        &lt;span class="p"&gt;];&lt;/span&gt;
+        &lt;span class="k"&gt;inherit&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;gitignore&lt;span class="o"&gt;.&lt;/span&gt;lib&lt;span class="p"&gt;)&lt;/span&gt; gitignoreSource&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="k"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="c1"&gt;# ... previous code omitted ...&lt;/span&gt;
+        packages&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;system&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="ss"&gt;default&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; pkgs&lt;span class="o"&gt;.&lt;/span&gt;stdenv&lt;span class="o"&gt;.&lt;/span&gt;mkDerivation &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="ss"&gt;name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"my-website"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;src&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; gitignoreSource &lt;span class="l"&gt;./.&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;nativeBuildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; deps&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;buildPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s s-Multiline"&gt;''&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                export PELICAN_THEME=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;pelican-flex-theme&lt;span class="si"&gt;}&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                pelican content -o output -s pelicanconf.py&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;            ''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;installPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s s-Multiline"&gt;''&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                mkdir -p $out&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                cp -r output/* $out&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;            ''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Now you can build the website by running the&amp;nbsp;command&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;nix build
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;You can access the website in&amp;nbsp;the &lt;code&gt;result&lt;/code&gt; folder (which is a link to the created derivation in the nix&amp;nbsp;store).&lt;/p&gt;
+&lt;h1 id="launching-the-website-locally"&gt;Launching the website locally&lt;a class="headerlink" href="#launching-the-website-locally" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;To run it locally we define an application in the Nix flake file. To run the website locally will be done in three steps : 1. Create a shell script to run the website (using Nix of course) 2. Define an application&amp;nbsp;in &lt;code&gt;flake.nix&lt;/code&gt; 3. Make the shell script and the package a dependency of the&amp;nbsp;application&lt;/p&gt;
+&lt;p&gt;Here is how it is&amp;nbsp;done:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="c1"&gt;# ... inputs ...&lt;/span&gt;
+    &lt;span class="ss"&gt;outputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; self&lt;span class="p"&gt;,&lt;/span&gt; nixpkgs&lt;span class="p"&gt;,&lt;/span&gt; gitignore &lt;span class="p"&gt;}:&lt;/span&gt; &lt;span class="k"&gt;let&lt;/span&gt;
+        &lt;span class="c1"&gt;# ... previous code omitted ...&lt;/span&gt;
+        &lt;span class="ss"&gt;deps&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;with&lt;/span&gt; pkgs&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+            pelican-flex-theme
+            &lt;span class="p"&gt;(&lt;/span&gt;python3&lt;span class="o"&gt;.&lt;/span&gt;withPackages &lt;span class="p"&gt;(&lt;/span&gt;ps&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; ps&lt;span class="o"&gt;.&lt;/span&gt;pelican ps&lt;span class="o"&gt;.&lt;/span&gt;markdown &lt;span class="p"&gt;]))&lt;/span&gt;
+        &lt;span class="p"&gt;];&lt;/span&gt;
+        &lt;span class="k"&gt;inherit&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;gitignore&lt;span class="o"&gt;.&lt;/span&gt;lib&lt;span class="p"&gt;)&lt;/span&gt; gitignoreSource&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="ss"&gt;static-website&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; pkgs&lt;span class="o"&gt;.&lt;/span&gt;stdenv&lt;span class="o"&gt;.&lt;/span&gt;mkDerivation &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="ss"&gt;name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"my-website"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;src&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; gitignoreSource &lt;span class="l"&gt;./.&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;nativeBuildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; deps&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;buildPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s s-Multiline"&gt;''&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                export PELICAN_THEME=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;pelican-flex-theme&lt;span class="si"&gt;}&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                pelican content -o output -s pelicanconf.py&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;            ''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;installPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s s-Multiline"&gt;''&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                mkdir -p $out&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                cp -r output/* $out&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;            ''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="k"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="c1"&gt;# ... previous code omitted ...&lt;/span&gt;
+        packages&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;system&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="ss"&gt;default&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; static-website&lt;span class="p"&gt;;&lt;/span&gt;
+        apps&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;system&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="ss"&gt;default&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;let&lt;/span&gt;
+            &lt;span class="ss"&gt;serv&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; pkgs&lt;span class="o"&gt;.&lt;/span&gt;writeShellApplication &lt;span class="p"&gt;{&lt;/span&gt;
+                &lt;span class="ss"&gt;name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"serve"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+                &lt;span class="ss"&gt;runtimeInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; static-website &lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;++&lt;/span&gt; deps&lt;span class="p"&gt;;&lt;/span&gt;
+                &lt;span class="ss"&gt;text&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s s-Multiline"&gt;''&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                    pelican --relative-urls -p 8080 -l &lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;static-website&lt;span class="si"&gt;}&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                ''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="p"&gt;};&lt;/span&gt;
+        &lt;span class="k"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="ss"&gt;type&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"app"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;program&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;" &lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;serv&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;/bin/serve"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;In the above code we refactor the code by moving the package definition into&amp;nbsp;the &lt;code&gt;static-website&lt;/code&gt; variable in&amp;nbsp;the &lt;code&gt;let ... in ...&lt;/code&gt; clause. We also create a sub-component as a shell application derivation&amp;nbsp;called &lt;code&gt;serv&lt;/code&gt; which simply runs the Pelican local&amp;nbsp;server.&lt;/p&gt;
+&lt;p&gt;To run the website locally simply&amp;nbsp;do&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;nix run
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;img alt="Screenshot of the blog's home page served locally by the Pelican dev server" src="images/pelican-flake-static-website.png" /&gt;&lt;/p&gt;
+&lt;h2 id="updating-the-website"&gt;Updating the website&lt;a class="headerlink" href="#updating-the-website" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Now if you make changes to your website (e.g. add a new article Markdown file) you may not see the changes after&amp;nbsp;running &lt;code&gt;nix run&lt;/code&gt; or &lt;code&gt;nix build&lt;/code&gt;, the most likely reason for this is that flakes track the latest state of the git repository; meaning you may need&amp;nbsp;to &lt;code&gt;git add&lt;/code&gt; files for changes to be&amp;nbsp;reflected.&lt;/p&gt;
+&lt;h1 id="summary"&gt;Summary&lt;a class="headerlink" href="#summary" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;In this article I show how to use Nix flakes to manage the development life-cycle of a statically generated website using&amp;nbsp;Pelican.&lt;/p&gt;
+&lt;p&gt;Nix flakes are used to manage the development environment (like virtual environments in Python), build the website (like&amp;nbsp;in &lt;code&gt;make build&lt;/code&gt;) and run the website locally (like&amp;nbsp;a &lt;code&gt;docker run&lt;/code&gt;).&lt;/p&gt;</content><category term="nix"/><category term="pelican"/><category term="nix"/><category term="linux"/><category term="technology"/></entry><entry><title>Managing secrets in Nix using Agenix</title><link href="https://michal.parusinski.me/managing-secrets-in-nix-using-agenix.html" rel="alternate"/><published>2024-10-25T21:26:00+02:00</published><updated>2026-11-10T15:10:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2024-10-25:/managing-secrets-in-nix-using-agenix.html</id><summary type="html">&lt;p&gt;How to manage secrets in a Nix configuration using Agenix, a tool built on top of&amp;nbsp;the &lt;code&gt;age&lt;/code&gt; encryption&amp;nbsp;tool.&lt;/p&gt;</summary><content type="html">&lt;p&gt;If tomorrow my laptop were to go up in flames, I would lose two things. First I would lose my data, and this is what backups are for. The second thing I would lose is my configuration (software installed, network setup, …). Nix offers a way to preserve this (assuming the configuration is replicated externally like&amp;nbsp;GitHub).&lt;/p&gt;
+&lt;p&gt;But storing one’s configuration in Nix comes with challenges. One of those challenges is how to handle secrets. Some parts of the configuration are tied to secrets : passwords, keys, &lt;span class="caps"&gt;API&lt;/span&gt; tokens, … . The question is how to manage this. Usually it requires some form of&amp;nbsp;cryptography.&lt;/p&gt;
+&lt;h1 id="how-i-store-my-nix-configuration"&gt;How I store my Nix configuration&lt;a class="headerlink" href="#how-i-store-my-nix-configuration" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;Before I explain Agenix, I think it is worth explaining how I manage my Nix configuration on the various machines I have installed Nix. This is because Agenix integrates with my Nix configuration, and Agenix makes more sense in&amp;nbsp;context.&lt;/p&gt;
+&lt;p&gt;Here is the file layout of my Nix configuration over at&amp;nbsp;(GitHub)[https://github.com/mparusinski/nix-config/]&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;.
+├── build.sh
+├── flake.lock
+├── flake.nix
+├── modules
+│   ├── nixos
+│   │   ├── users.nix
+│   │   ├── ...
+│   │   └── gc.nix
+│   └── home-manager
+│       ├── git.nix
+│       ├── ...
+│       └── zsh.nix
+└── hosts
+    ├── dell-precision-7530
+    │   ├── configuration.nix
+    │   ├── hardware-configuration.nix
+    │   └── home.nix
+    └── wsl1
+        ├── configuration.nix
+        └── home.nix
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;There are two parts each divided into two sub-parts : * The build system built on top of Nix and Flakes&amp;nbsp;* &lt;code&gt;flake.nix&lt;/code&gt; and &lt;code&gt;flake.lock&lt;/code&gt; describe how to build a Nix configuration on a given system.&amp;nbsp;* &lt;code&gt;build.sh&lt;/code&gt; which launches the appropriate Nix build command for the underlying system. * Nix modules which define the system configuration&amp;nbsp;* &lt;code&gt;modules&lt;/code&gt; defines reusable configuration code across various systems&amp;nbsp;* &lt;code&gt;hosts&lt;/code&gt; defines configuration for given&amp;nbsp;systems.&lt;/p&gt;
+&lt;p&gt;Naively secrets (passwords, keys, &lt;span class="caps"&gt;API&lt;/span&gt; tokens, …) would be stored in plain text somewhere in the files mentioned&amp;nbsp;here.&lt;/p&gt;
+&lt;h1 id="agenix-explained"&gt;Agenix explained&lt;a class="headerlink" href="#agenix-explained" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;To include secrets safely in a Git repository storing configuration there are multiple options. A common choice is to externalise secrets. Essentially storing them not in Git. That could be simple files one has to place manually, key vaults, etc. But in that case you can’t simply replicate configuration unless you maintain those secrets. Another choice is to encrypt the secrets beforehand, and, it has to be said, making sure the encryption key does not end up in&amp;nbsp;Git.&lt;/p&gt;
+&lt;p&gt;Agenix offers a way to include those secrets encrypted in Git. Furthermore Agenix is aware of actors involved. By actors I mean the repository maintainer, i.e. you, the systems that will have to decrypt the secrets,&amp;nbsp;…&lt;/p&gt;
+&lt;p&gt;Agenix is built on top of &lt;a href="https://github.com/FiloSottile/age"&gt;age&lt;/a&gt; which is an encryption tool. Its particularity is that age-encrypted secrets can have multiple recipients and can use &lt;span class="caps"&gt;SSH&lt;/span&gt; asymmetric encryption (a key for encryption, a key for decryption). Agenix&amp;nbsp;uses &lt;code&gt;age&lt;/code&gt; to make the secret decryptable by authorised actors : you and the systems (which have their own &lt;span class="caps"&gt;SSH&lt;/span&gt; keys) that need to access the secrets and no one&amp;nbsp;else.&lt;/p&gt;
+&lt;p&gt;To be used Agenix needs to be installed to encrypt secrets but you also need to specify the Nix configuration to set up Agenix (so it can manage secrets) which amounts to having it installed, the secrets specified and when to use&amp;nbsp;them.&lt;/p&gt;
+&lt;h1 id="managing-secrets"&gt;Managing secrets&lt;a class="headerlink" href="#managing-secrets" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;The first step is to install Nix. In my case I am using flakes so I followed the steps from &lt;a href="https://github.com/ryantm/agenix?tab=readme-ov-file#install-module-via-flakes"&gt;install guide for flakes&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;For more details about using flakes for your NixOS configuration see this &lt;a href="https://nixos-and-flakes.thiscute.world/nixos-with-flakes/nixos-with-flakes-enabled"&gt;link&lt;/a&gt; If you want to pass Agenix to your configuration module file (usually&amp;nbsp;named &lt;code&gt;configuration.nix&lt;/code&gt;) you need to specify&amp;nbsp;the &lt;code&gt;specialArgs = { inherit inputs; }&lt;/code&gt; option when&amp;nbsp;calling &lt;code&gt;nixpkgs.lib.nixosSystem&lt;/code&gt;. To check if Agenix is correctly installed&amp;nbsp;run &lt;code&gt;agenix -h&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Now that Agenix is installed the next step is to set up secrets. Inside your Nix configuration folder do the&amp;nbsp;following&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;mkdir secrets
+cd secrets
+touch secrets.nix
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;This means that&amp;nbsp;the &lt;code&gt;secrets.nix&lt;/code&gt; file will be version controlled. And start editing&amp;nbsp;the &lt;code&gt;secrets.nix&lt;/code&gt; file.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;let&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;#&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;SSH&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;public&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;keys&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;of&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;the&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;users&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;who&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;will&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;be&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;adding&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;secrets&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;through&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;agenix&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;john&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJCizmOo5KevfHd6pqwxVjgvVYWv4Az5TbAclvuhF2AC"&lt;/span&gt;&lt;span class="c1"&gt;;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;users&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;john&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;]&lt;span class="c1"&gt;;&lt;/span&gt;
+
+&lt;span class="w"&gt;  &lt;/span&gt;#&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;SSH&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;public&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;keys&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;of&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;the&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;systems&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;who&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;will&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;need&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;to&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;access&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;the&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;secrets&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;webserver&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDA1+TbC/tXsVAKUjSzipoC0ibOgSWuNvzVdb8Xxwi0T"&lt;/span&gt;&lt;span class="c1"&gt;;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;systems&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;webserver&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;]&lt;span class="c1"&gt;;&lt;/span&gt;
+&lt;span class="nv"&gt;in&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;{
+&lt;span class="w"&gt;    &lt;/span&gt;#&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;Specify&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;for&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;each&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;secret&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;who&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;has&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;access&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;to&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;it&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="s2"&gt;"apikey.age"&lt;/span&gt;.&lt;span class="nv"&gt;publicKeys&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;users&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;++&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;systems&lt;/span&gt;&lt;span class="c1"&gt;;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Once this is done you can create the secret files. In the above example that&amp;nbsp;would &lt;code&gt;agenix -e apikey.age&lt;/code&gt;. This file contains the encrypted secret to be&amp;nbsp;used.&lt;/p&gt;
+&lt;p&gt;Once you have done you will need to specify the secrets twice in the configuration Nix files: once to declare the secret with the location of the age encrypted file, the second time to link the secret to some configuration&amp;nbsp;item.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+  # configuration.nix
+  # ...
+  age.secrets.apikey.file = relativepathto/secrets/apikey.age;
+  # ...
+  # some service requiring the above secret
+  services.special.config.adminFile = config.age.secrets.apikey.path;
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h1 id="limitations"&gt;Limitations&lt;a class="headerlink" href="#limitations" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;From my experience sometimes Agenix does not always work smoothly with Nix. For instance in one case the Nix build system would invalidate a Prometheus configuration because the Agenix path would not exist &lt;strong&gt;yet&lt;/strong&gt;. This had to do with the Prometheus Nix module validating the generated configuration yaml (see &lt;a href="https://mynixos.com/nixpkgs/option/services.prometheus.checkConfig"&gt;here&lt;/a&gt;).&lt;/p&gt;</content><category term="nix"/><category term="linux"/><category term="nix"/><category term="security"/><category term="technology"/></entry><entry><title>Converting Archlinux with BTRFS into NixOS</title><link href="https://michal.parusinski.me/arch-btrfs-into-nixos.html" rel="alternate"/><published>2024-08-24T11:39:00+02:00</published><updated>2026-11-10T14:57:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2024-08-24:/arch-btrfs-into-nixos.html</id><summary type="html">&lt;p&gt;How to convert an Arch Linux system using a &lt;span class="caps"&gt;BTRFS&lt;/span&gt; filesystem into a NixOS system without reformatting or using a &lt;span class="caps"&gt;USB&lt;/span&gt; live&amp;nbsp;distro.&lt;/p&gt;</summary><content type="html">&lt;p&gt;Recently I have converted my laptop from Arch Linux into NixOS without reformatting or plugging a &lt;span class="caps"&gt;USB&lt;/span&gt; live distro and kept my home partition as is. This was done from the existing Arch Linux&amp;nbsp;install.&lt;/p&gt;
+&lt;p&gt;The former system was installed on top of a &lt;span class="caps"&gt;BTRFS&lt;/span&gt; root sub-volume. I use that to my advantage. These steps are for NixOS specifically but in principle could be done with other&amp;nbsp;distributions.&lt;/p&gt;
+&lt;h2 id="former-setup"&gt;Former setup&lt;a class="headerlink" href="#former-setup" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The former setup is Arch installed on top of &lt;span class="caps"&gt;BTRFS&lt;/span&gt; with full disk encryption with systemd-boot (on &lt;span class="caps"&gt;EFI&lt;/span&gt;). Two sub-volumes were used&amp;nbsp;: &lt;code&gt;root&lt;/code&gt; and &lt;code&gt;home&lt;/code&gt; used respectively&amp;nbsp;for &lt;code&gt;/&lt;/code&gt; and &lt;code&gt;/home/&lt;/code&gt;. The layout can be summarised&amp;nbsp;by&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;lsblk&lt;/span&gt;
+&lt;span class="n"&gt;NAME&lt;/span&gt;&lt;span class="w"&gt;         &lt;/span&gt;&lt;span class="nl"&gt;MAJ&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="nf"&gt;MIN&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;RM&lt;/span&gt;&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="k"&gt;SIZE&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;RO&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;TYPE&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="n"&gt;MOUNTPOINTS&lt;/span&gt;
+&lt;span class="n"&gt;zram0&lt;/span&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="mi"&gt;253&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt;     &lt;/span&gt;&lt;span class="mi"&gt;8&lt;/span&gt;&lt;span class="n"&gt;G&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;disk&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="o"&gt;[&lt;/span&gt;&lt;span class="n"&gt;SWAP&lt;/span&gt;&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;span class="n"&gt;nvme0n1&lt;/span&gt;&lt;span class="w"&gt;      &lt;/span&gt;&lt;span class="mi"&gt;259&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;476&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="mi"&gt;9&lt;/span&gt;&lt;span class="n"&gt;G&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;disk&lt;/span&gt;
+&lt;span class="err"&gt;├─&lt;/span&gt;&lt;span class="n"&gt;nvme0n1p1&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;259&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="mi"&gt;512&lt;/span&gt;&lt;span class="n"&gt;M&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;part&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;boot&lt;/span&gt;
+&lt;span class="err"&gt;└─&lt;/span&gt;&lt;span class="n"&gt;nvme0n1p2&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;259&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;476&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="mi"&gt;4&lt;/span&gt;&lt;span class="n"&gt;G&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;part&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="err"&gt;└─&lt;/span&gt;&lt;span class="n"&gt;cryptdev&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;254&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;476&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="mi"&gt;4&lt;/span&gt;&lt;span class="n"&gt;G&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;crypt&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;home&lt;/span&gt;
+&lt;span class="w"&gt;                                        &lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;
+&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;btrfs&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;subvolume&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;list&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;
+&lt;span class="n"&gt;ID&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;256&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;gen&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2394&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;top&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;level&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;5&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;path&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;root&lt;/span&gt;
+&lt;span class="n"&gt;ID&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;257&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;gen&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2394&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;top&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;level&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;5&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;path&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;home&lt;/span&gt;
+&lt;span class="p"&gt;(...&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;some&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;lines&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;are&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;omitted&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;here&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The goal will be to create a&amp;nbsp;new &lt;code&gt;root&lt;/code&gt; sub-volume for NixOS&amp;nbsp;called &lt;code&gt;nixos_root&lt;/code&gt;&lt;/p&gt;
+&lt;h2 id="installing-nixos-tools"&gt;Installing NixOS tools&lt;a class="headerlink" href="#installing-nixos-tools" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;First we need to get nix tools; this is done by installing nix the normal&amp;nbsp;way.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sh &amp;lt;(curl -L https://nixos.org/nix/install) --daemon
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Reopen the shell and install NixOS installation&amp;nbsp;tools.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;nix&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;channel&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;add&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;https&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="o"&gt;//&lt;/span&gt;&lt;span class="n"&gt;nixos&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;org&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;channels&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;nixos&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mf"&gt;24.05&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;nixpkgs&lt;/span&gt;
+&lt;span class="n"&gt;nix&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;env&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'&amp;lt;nixpkgs&amp;gt;'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;iA&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;nixos&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;install&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;tools&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h2 id="prepare-environment"&gt;Prepare environment&lt;a class="headerlink" href="#prepare-environment" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Just like a regular &lt;span class="caps"&gt;CLI&lt;/span&gt; install we are going to&amp;nbsp;prepare &lt;code&gt;/mnt/&lt;/code&gt; to host the future system (which happens to be on the same disk as the current system). Please adapt the following steps to your disk layout&amp;nbsp;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;mount /dev/mapper/cryptdev /btr_pool
+btrfs subvolume create /btr_pool/nixos_root
+mount -o subvol=nixos_root,compress=zstd,ssd,space_cache=v2,noatime /dev/mapper/cryptdev /mnt
+mkdir /mnt/home &amp;amp;&amp;amp; mount -o subvol=home,compress=zstd,ssd,space_cache=v2,noatime /dev/mapper/cryptdev /mnt/home
+mkdir /mnt/boot &amp;amp;&amp;amp; mount /dev/nvme0n1p1 /mnt/boot
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h2 id="install-nixos"&gt;Install NixOS&lt;a class="headerlink" href="#install-nixos" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;First prepare the NixOS configuration files:&amp;nbsp;* &lt;code&gt;/mnt/etc/nixos/hardware-configuration.nix&lt;/code&gt; * &lt;code&gt;/mnt/etc/nixos/configuration.nix&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;This is almost identical to a regular install of NixOS from a live NixOS environment. It just requires some path&amp;nbsp;modification.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;PATH="$PATH" NIX_PATH="$NIX_PATH" &lt;span class="sb"&gt;`which nixos-install`&lt;/span&gt; --root /mnt
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;You can now reboot to the new system. I had to run a command from NixOS to make nix commands work. Basically update the channel&amp;nbsp;files:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;nix-channel --update
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;In principle at boot time you should be able to choose between the old system (Arch Linux) and the new system (NixOS). If you do keep both systems keep in mind NixOS might modify the location of files&amp;nbsp;like &lt;code&gt;~/.bashrc&lt;/code&gt;.&lt;/p&gt;</content><category term="nix"/><category term="Linux"/><category term="nix"/><category term="BTRFS"/><category term="archlinux"/><category term="technology"/></entry><entry><title>Converting docker containers into AppImages</title><link href="https://michal.parusinski.me/converting-docker-containers-into-appimages.html" rel="alternate"/><published>2022-09-03T16:00:00+02:00</published><updated>2026-11-10T10:43:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2022-09-03:/converting-docker-containers-into-appimages.html</id><summary type="html">&lt;p&gt;In Linux, packages are the conventional way to distribute software. These packages are usually made of executable files, scripts and various other files. Examples include RPMs and Deb archives. While very useful, these packaging formats have a downside: they are distribution specific. Even if two distributions use the same packaging …&lt;/p&gt;</summary><content type="html">&lt;p&gt;In Linux, packages are the conventional way to distribute software. These packages are usually made of executable files, scripts and various other files. Examples include RPMs and Deb archives. While very useful, these packaging formats have a downside: they are distribution specific. Even if two distributions use the same packaging format, for instance Ubuntu and Debian, they are not compatible. Even further, packages may not be compatible between two different releases of the same Linux distribution, for instance Debian stable and Debian unstable. Consequently software, on Linux, needs to be built for every combination of Linux distribution / releases out&amp;nbsp;there.&lt;/p&gt;
+&lt;p&gt;For simple open source software, like terminal applications, this isn’t usually a big issue, as volunteers can usually take the code and release it for the distribution of their choice making small adjustments to the code (at least in principle). For more complicated software and proprietary software this is trickier. However there is a solution to this problem: open source developers have created various universal packaging formats. The main ones are Flatpak, Snaps and AppImage. But there are many others, technically Docker is also a means to distribute software. One can also count Steam distributables, if you think about it. And even Nix packages are in some way distribution agnostic as you can install Nix on many Linux&amp;nbsp;distributions.&lt;/p&gt;
+&lt;p&gt;I personally think AppImage lacks a little bit of love. It does not offer as many features as Flatpak or Snaps, which handle sand-boxing, software distribution, and sharing frameworks, but it is very simple and easy to grasp. AppImages are already fairly popular amongst Qt applications, Electron applications, and even some games like OpenRA. However there are few tools to create AppImages. So I decided to create another tool, which creates AppImages from Docker containers. Furthermore, there is plenty of documentation on creating Docker images and the collection of publicly available Docker images is very large. The tool’s name is docker2appimage, available on GitHub at &lt;a class="reference external" href="https://github.com/mparusinski/docker2appimage"&gt;https://github.com/mparusinski/docker2appimage&lt;/a&gt;.&lt;/p&gt;
+&lt;div class="section" id="using-docker2appimage"&gt;
+&lt;h2&gt;Using &lt;tt class="docutils literal"&gt;docker2appimage&lt;/tt&gt;&lt;/h2&gt;
+&lt;p&gt;If you have a container called &lt;tt class="docutils literal"&gt;relaxed_beaver&lt;/tt&gt;, to create an AppImage from this container, triggering the default command, you&amp;nbsp;run.&lt;/p&gt;
+&lt;pre class="literal-block"&gt;
+docker2appimage relaxed_beaver
+&lt;/pre&gt;
+&lt;p&gt;You can perform more complex tasks like requesting &lt;tt class="docutils literal"&gt;docker2appimage&lt;/tt&gt; to create an AppImage named &lt;tt class="docutils literal"&gt;&lt;span class="pre"&gt;alpine-ls&lt;/span&gt;&lt;/tt&gt; from the Alpine Docker image that calls &lt;tt class="docutils literal"&gt;ls&lt;/tt&gt;&lt;/p&gt;
+&lt;pre class="literal-block"&gt;
+docker2appimage -x ls --name alpine-ls -i alpine
+&lt;/pre&gt;
+&lt;p&gt;In order to work the tool requires the &lt;tt class="docutils literal"&gt;appimagetool&lt;/tt&gt; AppImage as well as &lt;tt class="docutils literal"&gt;imagemagick&lt;/tt&gt; to be installed on the system. The entire tool, in order to be portable, is a simple shell&amp;nbsp;script.&lt;/p&gt;
+&lt;p&gt;Here is an even more complex example where we create a universal binary for &lt;tt class="docutils literal"&gt;ripgrep&lt;/tt&gt; a popular alternative for&amp;nbsp;grep:&lt;/p&gt;
+&lt;pre class="literal-block"&gt;
+docker run -dit --name=ripgrep ubuntu bash
+docker exec -i ripgrep bash &amp;lt;&amp;lt;'EOF'
+  apt-get update
+  apt-get install -y ripgrep
+EOF
+docker2appimage -x rg ripgrep
+&lt;/pre&gt;
+&lt;p&gt;Most Docker images are server side software (e.g. nginx), &lt;span class="caps"&gt;OS&lt;/span&gt; containers (e.g. Alpine) and programming frameworks. Naturally &lt;tt class="docutils literal"&gt;docker2appimage&lt;/tt&gt; will fit well to create a &lt;span class="caps"&gt;CLI&lt;/span&gt;-only AppImage although it is possible to create &lt;span class="caps"&gt;GUI&lt;/span&gt; based AppImages as&amp;nbsp;well.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="section" id="shortcomings-and-next-steps"&gt;
+&lt;h2&gt;Shortcomings and next&amp;nbsp;steps&lt;/h2&gt;
+&lt;p&gt;There are some limitations of course. Many Docker images&amp;#8217; default commands are shells like &lt;tt class="docutils literal"&gt;bash&lt;/tt&gt;, &lt;tt class="docutils literal"&gt;sh&lt;/tt&gt;, … one might even include Python as a type of shell. AppImage works by using environment variables and Fuse to create a pseudo virtual environment; this virtual environment is then used to launch commands. As a result, handling shell commands is tricky and right now is not&amp;nbsp;supported.&lt;/p&gt;
+&lt;p&gt;The project is still under development to support many applications and Linux distributions. If you have some time and are curious do not hesitate to test the tool and report any bugs you&amp;nbsp;see.&lt;/p&gt;
+&lt;/div&gt;
+</content><category term="Linux, packaging, AppImage, Docker"/></entry><entry><title>Pixel Pal (PART 6) : Early progress reports</title><link href="https://michal.parusinski.me/pixel-pal-progress.html" rel="alternate"/><published>2021-05-07T23:59:00+02:00</published><updated>2026-11-08T16:19:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2021-05-07:/pixel-pal-progress.html</id><summary type="html">&lt;p&gt;This article is part of a series about upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. While this page is part 6, &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-data-augmentation.html"&gt;part 5 is available here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Pixel Pal is a project I have started to bring new life to old icon themes. Many old icon themes are in raster format and are …&lt;/p&gt;</summary><content type="html">&lt;p&gt;This article is part of a series about upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. While this page is part 6, &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-data-augmentation.html"&gt;part 5 is available here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Pixel Pal is a project I have started to bring new life to old icon themes. Many old icon themes are in raster format and are not suited to HiDPI screens. Currently, the only way to handle old icon themes is to turn one pixel into four or nine, but the result looks pixelated. The goal of this project is to use deep learning to upsample small icons into icons for HiDPI&amp;nbsp;screens.&lt;/p&gt;
+&lt;p&gt;There is some progress as this example&amp;nbsp;shows.&lt;/p&gt;
+&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Source 32 by 32 pixel version&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Target 64 by 64 pixel (ideal) version&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Neural network augmented output&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;img src="/images/pixelpal-example1-icon-32x32.png" alt="Original 32 by 32 pixel icon showing a non empty folder which served as input to the neural network." width="150" height="113"/&gt;&lt;/td&gt;&lt;td&gt;&lt;img src="/images/pixelpal-example1-icon-64x64.png" alt="Original 64 by 64 pixel icon showing a non empty folder which served as target to the neural network." width="150" height="113"/&gt;&lt;/td&gt;&lt;td&gt;&lt;img src="/images/pixelpal-example1-icon-augmented.png" alt="Upscaled 64 by 364 pixel icon showing a non empty folder which can produced by the neural network." width="150" height="113"/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;More examples can be found in the below &lt;span class="caps"&gt;PDF&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;a class="reference external" href="https://michal.parusinski.me/pdfs/report_progress_20200507.pdf"&gt;report_progress_20200507&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a class="reference external" href="https://michal.parusinski.me/pdfs/report_progress_20200507.pdf"&gt;Download&lt;/a&gt;&lt;/p&gt;
+</content><category term="Linux, HiDPI, PixelPal"/></entry><entry><title>Pixel Pal (PART 5) : Data augmentation</title><link href="https://michal.parusinski.me/pixel-pal-data-augmentation.html" rel="alternate"/><published>2020-04-25T14:18:00+02:00</published><updated>2026-11-08T15:53:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2020-04-25:/pixel-pal-data-augmentation.html</id><summary type="html">&lt;p&gt;This article is part of a series about upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. While this page is part 5, &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-training.html"&gt;part 4 is available here&lt;/a&gt; and &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-progress.html"&gt;part 6 is available here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Pixel Pal is a project I have started to bring new life to old icon themes. Many old icon themes …&lt;/p&gt;</summary><content type="html">&lt;p&gt;This article is part of a series about upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. While this page is part 5, &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-training.html"&gt;part 4 is available here&lt;/a&gt; and &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-progress.html"&gt;part 6 is available here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Pixel Pal is a project I have started to bring new life to old icon themes. Many old icon themes are in raster format and are not suited to HiDPI screens. Currently, the only way to handle old icon themes is to turn one pixel into four or nine, but the result looks pixelated. The goal of this project is to use deep learning to upsample small icons into icons for HiDPI&amp;nbsp;screens.&lt;/p&gt;
+&lt;p&gt;One of the big challenges in deep learning is getting enough data. Neural networks can easily have millions of parameters, and fine-tuning them requires a large quantity of data. Getting enough data is a challenge, but what makes it worse is that data alone is not enough: you need labelled data and, if possible, high-quality labelled&amp;nbsp;data.&lt;/p&gt;
+&lt;p&gt;When you don’t have enough data, you have a problem. There are many ways to tackle this&amp;nbsp;issue:&lt;/p&gt;
+&lt;ol class="arabic simple"&gt;
+&lt;li&gt;Reducing the number of parameters to learn. One way is to reuse the weights (parameters) from a model already trained on another task, and then retrain only parts of it. This is a form of transfer learning. For instance, &lt;a class="reference external" href="https://en.wikipedia.org/wiki/VGGNet"&gt;&lt;span class="caps"&gt;VGG&lt;/span&gt;-16&lt;/a&gt; is trained for general-purpose image classification. You can take this model and retrain only parts of it, assuming it generalises&amp;nbsp;well.&lt;/li&gt;
+&lt;li&gt;Training parts of the model on the input data alone using autoencoders. This is fairly technical. It is a model which compresses the input and then decompresses it with as little loss of quality as possible. Such a model is easier to train, because you usually have lots of input data (but not necessarily output data). Then you take the trained autoencoder and split it in two: the compression network and the decompression network. You can then work with the compressed features coming out of the compression network in place of the original input data. The benefit is that the compressed features are smaller. As a result, the network you need to train to map the compressed features to the output data is also smaller, and therefore simpler to&amp;nbsp;train.&lt;/li&gt;
+&lt;li&gt;Using data augmentation. This consists of building new data from the existing data, and it is especially good at producing neural networks that generalise well. Through data augmentation, you can tell a neural network what it should not rely on. For instance, one way to augment image data is to flip the image horizontally and vertically; this way, you can easily quadruple the amount of data available and tell the network it should not rely on the image being a certain way, like having shadows at the&amp;nbsp;bottom.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;For this project, I will rely on data augmentation. My training data set is around 9,000 images, which is fairly good for networks with tens of thousands of parameters. But through data augmentation, my neural network can do even better: by simply flipping horizontally and vertically, I can easily get around 36,000 images, which allows me to investigate deeper neural&amp;nbsp;networks.&lt;/p&gt;
+&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;em&gt;Modification&lt;/em&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;No horizontal flip&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Horizontal flip&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;No vertical flip&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;img src="/images/pixel-augmentation-original.png" alt="Original image of a black and white wifi icon with no modification applied" width="150" height="113"/&gt;&lt;/td&gt;&lt;td&gt;&lt;img src="/images/pixel-augmentation-horizontal-flip.png" alt="Original image of a black and white wifi icon flipped horizontally" width="150" height="113"/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Vertical flip&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;img src="/images/pixel-augmentation-vertical-flip.png" alt="Original image of a black and white wifi icon flipped vertically" width="150" height="113"/&gt;&lt;/td&gt;&lt;td&gt;&lt;img src="/images/pixel-augmentation-horizontal-and-vertical-flip.png" alt="Original image of a black and white wifi icon flipped horizontally and vertically" width="150" height="113"/&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</content><category term="Linux, HiDPI, PixelPal"/></entry><entry><title>Pixel Pal (PART 4) : Training a model</title><link href="https://michal.parusinski.me/pixel-pal-training.html" rel="alternate"/><published>2020-04-19T14:41:00+02:00</published><updated>2026-11-08T15:23:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2020-04-19:/pixel-pal-training.html</id><summary type="html">&lt;p&gt;This article is part of a series about upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. While this page is part 4, &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-metrics.html"&gt;part 3 is available here&lt;/a&gt; and &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-data-augmentation.html"&gt;part 5 is available here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Pixel Pal is a project I have started whose purpose is to bring new life to old icon themes. Many …&lt;/p&gt;</summary><content type="html">&lt;p&gt;This article is part of a series about upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. While this page is part 4, &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-metrics.html"&gt;part 3 is available here&lt;/a&gt; and &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-data-augmentation.html"&gt;part 5 is available here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Pixel Pal is a project I have started whose purpose is to bring new life to old icon themes. Many old icon themes are in raster format and are not available for HiDPI screens (their resolution is too small). Currently the only way to handle old icon themes is to turn one pixel into four or nine. But it looks pixelated. The goal of this project is to use deep learning to upsample small icons into icons for HiDPI&amp;nbsp;screens.&lt;/p&gt;
+&lt;p&gt;In this part I will be training models. To build and train models I will use _TensorFlow: &lt;a class="reference external" href="https://www.tensorflow.org/"&gt;https://www.tensorflow.org/&lt;/a&gt; and _Keras: &lt;a class="reference external" href="https://keras.io/"&gt;https://keras.io/&lt;/a&gt;. TensorFlow and Keras are at this point the industry standard for neural networks in Python. I won’t explain how to train networks in Keras. This is already widely covered. In this section I want to talk about a couple of important things to do when training to avoid wasting time (training well is time&amp;nbsp;consuming):&lt;/p&gt;
+&lt;ol class="arabic simple"&gt;
+&lt;li&gt;Output metrics during learning not just the loss to visualise the learning&amp;nbsp;live.&lt;/li&gt;
+&lt;li&gt;Use a validation dataset to measure the progress of learning on a dataset which is different from the training dataset. The point is to see the real progress of the learning and spot early issues like overfitting (or learning too&amp;nbsp;fast).&lt;/li&gt;
+&lt;li&gt;Use an early stopping callback : This will check the progress of the validation metrics and stop the learning if the training algorithm is no longer learning. This helps avoid leaving the training algorithm going on for&amp;nbsp;nothing.&lt;/li&gt;
+&lt;li&gt;Use checkpoints : This will save the model regularly and if your training crashes you can restart from where you&amp;nbsp;left.&lt;/li&gt;
+&lt;li&gt;Regularly save the output (as an image) of the neural network on fixed image inputs. This helps you visualise the progress of the&amp;nbsp;learning.&lt;/li&gt;
+&lt;/ol&gt;
+</content><category term="Linux, HiDPI, PixelPal"/></entry><entry><title>Pixel Pal (PART 3) : Measuring model quality</title><link href="https://michal.parusinski.me/pixel-pal-metrics.html" rel="alternate"/><published>2020-04-11T15:29:00+02:00</published><updated>2026-11-08T15:23:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2020-04-11:/pixel-pal-metrics.html</id><summary type="html">&lt;p&gt;This article is part of a series about upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. While this page is part 3, &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-gathering-data.html"&gt;part 2 is available here&lt;/a&gt; and &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-training.html"&gt;part 4 is available here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Pixel Pal is a project I have started whose purpose is to bring new life to old icon themes. Many …&lt;/p&gt;</summary><content type="html">&lt;p&gt;This article is part of a series about upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. While this page is part 3, &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-gathering-data.html"&gt;part 2 is available here&lt;/a&gt; and &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-training.html"&gt;part 4 is available here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Pixel Pal is a project I have started whose purpose is to bring new life to old icon themes. Many old icon themes are in raster format and are not available for HiDPI screens because the icons are low-resolution. Currently the only way to handle old icon themes is to resample them by the desired factor, but the icons look pixelated. The goal of this project is to upscale icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;In this part I will cover losses, metrics and targets. Before going on about training deep learning networks to upsample intelligently icon images, we need ways to measure whether our models are doing a good job. In particular, I need to know if a model does better than simply pixel&amp;nbsp;doubling.&lt;/p&gt;
+&lt;div class="figure"&gt;
+&lt;img alt="Low resolution 64 pixels by 64 pixels icon of a non empty folder" src="https://michal.parusinski.me/images/pixelpal-example1-icon-64x64.png" /&gt;
+&lt;/div&gt;
+&lt;div class="figure"&gt;
+&lt;img alt="Low resolution 32 pixels by 32 pixels icon of a non empty folder" src="https://michal.parusinski.me/images/pixelpal-example1-icon-32x32.png" /&gt;
+&lt;/div&gt;
+&lt;p&gt;The images above show side by side the same vector icon but the left icon was rasterised as a 32 by 32 pixel image and the right icon was rasterised as a 64 by 64 pixel image. Furthermore, the former was upsampled using pixel&amp;nbsp;doubling.&lt;/p&gt;
+&lt;p&gt;As you can see the two images are similar but not identical. I need some way to measure how similar the two are. Simply counting the number of identical pixels is problematic. Just because two pixels aren’t identical does not mean they are not similar. Counting the number of identical pixels as a metric will probably be too strict. So, for this project, I will rely on two metrics suggested in the following article: &lt;a class="reference external" href="https://medium.com/beyondminds/an-introduction-to-super-resolution-using-deep-learning-f60aff9a499d"&gt;An Introduction to Super Resolution using Deep Learning&lt;/a&gt;. The metrics in question are the&amp;nbsp;following:&lt;/p&gt;
+&lt;ol class="arabic simple"&gt;
+&lt;li&gt;&lt;a class="reference external" href="https://en.wikipedia.org/wiki/Peak_signal-to-noise_ratio"&gt;Peak Signal-to-Noise Ratio (&lt;span class="caps"&gt;PSNR&lt;/span&gt;)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="reference external" href="https://en.wikipedia.org/wiki/Structural_similarity"&gt;Structural Similarity (&lt;span class="caps"&gt;SSIM&lt;/span&gt;)&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;For reference the metrics for the pair of images above are&amp;nbsp;:&lt;/p&gt;
+&lt;ol class="arabic simple"&gt;
+&lt;li&gt;Peak Signal-to-Noise Ratio: 16.91&amp;nbsp;dB&lt;/li&gt;
+&lt;li&gt;Structural Similarity:&amp;nbsp;0.83&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Measuring how similar two images are is already a good start. It provides us an idea of how well our models are working. However, there are some limits to&amp;nbsp;metrics:&lt;/p&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Metrics are not always differentiable. However training neural networks requires a way to measure the distance between the desired output and the output the network is producing. This is where &lt;em&gt;losses&lt;/em&gt; come into&amp;nbsp;play.&lt;/li&gt;
+&lt;li&gt;You need to have some good baselines. In other words, the metric in itself is not useful; you need to have an objective, such as doing better than simple pixel doubling or bicubic&amp;nbsp;interpolation.&lt;/li&gt;
+&lt;li&gt;Metrics will be sensitive to the data you use. You may end up with images that are easy to upsample, and the metric may be deceptively good. This is why you should compute the metrics on the entire dataset and do some statistics on&amp;nbsp;it.&lt;/li&gt;
+&lt;li&gt;Metrics are not perfect. In the end we want something to be visually pleasing not something that maximises a mathematical function. This is why you should also visually inspect the output of a neural&amp;nbsp;network.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;To train the network, I will use a loss function. Loss functions are ways to measure the distance between the ideal output and the current output. In our case, I will use mean squared error as it is simple and fits our purpose. Always make sure you are using an appropriate loss&amp;nbsp;function.&lt;/p&gt;
+&lt;p&gt;My objective will be to perform better than straight upsampling via nearest-neighbour and bilinear&amp;nbsp;interpolation.&lt;/p&gt;
+</content><category term="Linux, HiDPI, PixelPal"/></entry><entry><title>Pixel Pal (PART 2) : Gathering data for Pixel Pal</title><link href="https://michal.parusinski.me/pixel-pal-gathering-data.html" rel="alternate"/><published>2020-02-15T10:24:00+01:00</published><updated>2026-11-08T15:22:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2020-02-15:/pixel-pal-gathering-data.html</id><summary type="html">&lt;p&gt;This article is part of a series about upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. While this page is part 2, &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-adapting-old-icon-themes-for-hidpi-screens.html"&gt;part 1 is available here&lt;/a&gt; and &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-metrics.html"&gt;part 3 is available here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Pixel Pal is a project I have started whose purpose is to bring new life to old icon themes. Many …&lt;/p&gt;</summary><content type="html">&lt;p&gt;This article is part of a series about upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. While this page is part 2, &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-adapting-old-icon-themes-for-hidpi-screens.html"&gt;part 1 is available here&lt;/a&gt; and &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-metrics.html"&gt;part 3 is available here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Pixel Pal is a project I have started whose purpose is to bring new life to old icon themes. Many old icon themes are in raster format and are not available for HiDPI screens because the icons are low-resolution. Currently the only way to handle old icon themes is to resample them by the desired factor, but the icons look pixelated. The goal of this project is to upscale icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;.&lt;/p&gt;
+&lt;p&gt;To solve this, I will use artificial intelligence and more precisely, deep learning. The idea is to train a neural network how to upsample icons in a manner that takes into account the shape of the underlying icon. In other words the idea is to do better than increasing the number of pixels. However, to train a neural network you need lots of data. In our case the data is a collection of icons for which we have both low resolution and HiDPI resolution&amp;nbsp;versions.&lt;/p&gt;
+&lt;p&gt;Thankfully, a lot of icon themes are available for which we have both. There are some&amp;nbsp;requirements:&lt;/p&gt;
+&lt;ol class="arabic simple"&gt;
+&lt;li&gt;The icon theme’s license needs to allow making derivatives. To be safe, I will stick to open source&amp;nbsp;licenses.&lt;/li&gt;
+&lt;li&gt;There needs to be enough data to train a network. However, I will intentionally not get too much data to explore data augmentation&amp;nbsp;techniques.&lt;/li&gt;
+&lt;li&gt;We need to have the ability to split data well in various sets: training, validation, test and real-world&amp;nbsp;data.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Let me explain the splitting of the data a little more by using an analogy. Training a network is a bit like taking a course at university. You get a lot of material through the course and at the end of the course there is a final exam. You are not allowed to see the final&amp;nbsp;exam.&lt;/p&gt;
+&lt;p&gt;The course material is your real training data, and the final exam is test data. The point of test data is to evaluate the real performance of the network. But the test data is not part of the course. For the test data I have another real-world data set which is there for me to use the network for the first time on a real task; in other words, non-course material. The real-world data will correspond to some old icon themes (&lt;span class="caps"&gt;OS&lt;/span&gt;/2, &lt;span class="caps"&gt;CDE&lt;/span&gt;).&lt;/p&gt;
+&lt;p&gt;Furthermore, real training data will be split. To use our analogy to learn the course and pass the final exam with a good grade you do practice tests. This is done by splitting our real training data into a smaller training data set and a validation data&amp;nbsp;set.&lt;/p&gt;
+&lt;p&gt;So, to recap, we have&amp;nbsp;:&lt;/p&gt;
+&lt;ol class="arabic simple"&gt;
+&lt;li&gt;Training data : Use for training the&amp;nbsp;network&lt;/li&gt;
+&lt;li&gt;Validation data : Use for evaluating the&amp;nbsp;training&lt;/li&gt;
+&lt;li&gt;Test data : Use for evaluating the performance of the&amp;nbsp;network&lt;/li&gt;
+&lt;li&gt;Real-world data : To test the use of the software on an actual use&amp;nbsp;case.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Let me explain a bit more about the use of real-world data. I have chosen two very old icon themes for which no &lt;span class="caps"&gt;SVG&lt;/span&gt; formats are available. This data set allows me to judge whether the project has been a success&amp;nbsp;qualitatively.&lt;/p&gt;
+&lt;p&gt;Because no &lt;span class="caps"&gt;SVG&lt;/span&gt; files are available an official metric can’t be calculated, which is why we need test data with &lt;span class="caps"&gt;SVG&lt;/span&gt; icons. Using old icons with no &lt;span class="caps"&gt;SVG&lt;/span&gt; file format will show whether using deep learning is actually useful for reviving old icon themes. The old icon themes are the official &lt;a class="reference external" href="https://en.wikipedia.org/wiki/Common_Desktop_Environment"&gt;&lt;span class="caps"&gt;CDE&lt;/span&gt;&lt;/a&gt; icon theme and the icon theme from &lt;a class="reference external" href="https://en.wikipedia.org/wiki/OS/2"&gt;&lt;span class="caps"&gt;OS&lt;/span&gt;/2&lt;/a&gt;.&lt;/p&gt;
+</content><category term="Linux, HiDPI, PixelPal"/></entry><entry><title>Pixel Pal (PART 1) : Adapting old icon themes for HiDPI screens</title><link href="https://michal.parusinski.me/pixel-pal-adapting-old-icon-themes-for-hidpi-screens.html" rel="alternate"/><published>2020-01-27T18:46:00+01:00</published><updated>2026-11-08T15:22:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2020-01-27:/pixel-pal-adapting-old-icon-themes-for-hidpi-screens.html</id><summary type="html">&lt;p&gt;I am starting a new open source project. The goal is to improve HiDPI support by upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;: old software relies on icon themes in raster format. These are not suitable for HiDPI screens. Low-resolution icons (e.g. 32×32) do not render well on HiDPI screens …&lt;/p&gt;</summary><content type="html">&lt;p&gt;I am starting a new open source project. The goal is to improve HiDPI support by upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;: old software relies on icon themes in raster format. These are not suitable for HiDPI screens. Low-resolution icons (e.g. 32×32) do not render well on HiDPI screens. The solution is to simply do pixel doubling, but this results in an ugly pixelated&amp;nbsp;look.&lt;/p&gt;
+&lt;div class="figure"&gt;
+&lt;img alt="Upscaled image of a file icon illustrating pixelated look" src="https://michal.parusinski.me/images/pixel-pal-part1-upscaled-icon.png" /&gt;
+&lt;/div&gt;
+&lt;p&gt;My new project will do better by upscaling icon themes with &lt;span class="caps"&gt;AI&lt;/span&gt;. Specifically by using super-resolution deep learning &lt;a class="reference external" href="https://arxiv.org/pdf/1808.03344.pdf"&gt;models&lt;/a&gt;. These neural networks rely on subtle statistical relations between the pixels of an image. For instance, corner pixels of an object have similar colour. Another example is that icons frequently feature lines and&amp;nbsp;curves.&lt;/p&gt;
+&lt;p&gt;A series of blog posts will detail the project’s progress. The next post &lt;a class="reference external" href="https://michal.parusinski.me/pixel-pal-gathering-data.html"&gt;here&lt;/a&gt; covers gathering&amp;nbsp;data.&lt;/p&gt;
+</content><category term="Linux, HiDPI, PixelPal"/></entry><entry><title>Popularity of Linux universal packaging formats</title><link href="https://michal.parusinski.me/snaps-flatpaks-appimages-which-one-is-ahead.html" rel="alternate"/><published>2019-01-13T13:28:00+01:00</published><updated>2026-11-07T19:14:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2019-01-13:/snaps-flatpaks-appimages-which-one-is-ahead.html</id><summary type="html">&lt;p&gt;Counting the number of applications distributed as Snaps, Flatpaks or AppImages as a measure of the popularity of Linux universal packaging formats, let’s see how much existing Linux software has moved to Snap, Flatpak or AppImage. It should give us an idea of how successful these new packaging formats …&lt;/p&gt;</summary><content type="html">&lt;p&gt;Counting the number of applications distributed as Snaps, Flatpaks or AppImages as a measure of the popularity of Linux universal packaging formats, let’s see how much existing Linux software has moved to Snap, Flatpak or AppImage. It should give us an idea of how successful these new packaging formats are with old open source&amp;nbsp;projects.&lt;/p&gt;
+&lt;div class="figure"&gt;
+&lt;img alt="Snap logo" src="https://michal.parusinski.me/images/snaps-format-logo-snap.png" /&gt;
+&lt;p class="caption"&gt;&lt;a class="reference external" href="https://snapcraft.io/"&gt;Snap&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="figure"&gt;
+&lt;img alt="Flatpak logo" src="https://michal.parusinski.me/images/snaps-format-logo-flatpak.png" /&gt;
+&lt;p class="caption"&gt;&lt;a class="reference external" href="https://blog.jimmac.eu/posts/flatpak-refresh/"&gt;Flatpak&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="figure"&gt;
+&lt;img alt="AppImage logo" src="https://michal.parusinski.me/images/snaps-format-logo-appimage.png" /&gt;
+&lt;p class="caption"&gt;&lt;a class="reference external" href="https://appimage.org/"&gt;AppImage&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Disclaimer&lt;/strong&gt;: Now I must be honest: answering this question is difficult and easily subjective. I tried being impartial and accurate but you should take everything I state with a grain of salt. Try researching on your&amp;nbsp;own.&lt;/p&gt;
+&lt;div class="section" id="counting-package-format-adoption"&gt;
+&lt;h2&gt;Counting package format&amp;nbsp;adoption&lt;/h2&gt;
+&lt;p&gt;Because counting on my own whether each piece of software on Linux is available as a Snap, as a Flatpak or as an AppImage is time-consuming, I decided to take a subset of popular Linux applications. To avoid putting personal bias in the list, I chose the set of software listed on &lt;a class="reference external" href="https://www.fossmint.com/most-used-linux-applications/"&gt;FossMint&lt;/a&gt;. Because &lt;em&gt;Google Drive and Evernote&lt;/em&gt; are not officially packaged for Linux, I have excluded them. This should give us a rough idea of the percentage of applications adopting universal packaging, and thus help evaluate the popularity of Linux universal packaging&amp;nbsp;formats.&lt;/p&gt;
+&lt;p&gt;Using this list, I searched for the&amp;nbsp;following:&lt;/p&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Are the projects officially adopting AppImage, Flatpak or Snaps as a means of distribution? In each case, I checked the project’s official&amp;nbsp;website.&lt;/li&gt;
+&lt;li&gt;Are AppImages, Flatpaks or Snaps available for the software in question, regardless of whether the project officially supports any of the&amp;nbsp;formats.&lt;/li&gt;
+&lt;li&gt;Are AppImages, Flatpak or Snaps shipping the latest&amp;nbsp;version?&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="section" id="what-do-the-numbers-say"&gt;
+&lt;h3&gt;What do the numbers&amp;nbsp;say&lt;/h3&gt;
+&lt;p&gt;About &lt;strong&gt;14% of projects officially distribute their software as AppImage, Flatpak or Snaps. Meaning that adoption is slow (the youngest of the three formats is 4 years old). Of the 14% (~10&lt;/strong&gt; applications) which moved to universal packaging, &lt;strong&gt;40% (~4) have adopted Flatpak, 40% (~4)&lt;/strong&gt; have adopted AppImage and &lt;strong&gt;20% (~2&lt;/strong&gt;) have adopted Snaps. However, because the sample of applications officially distributed as AppImages, Flatpaks and Snaps is so small, one should not conclude yet that Flatpak or AppImage is being more&amp;nbsp;successful.&lt;/p&gt;
+&lt;p&gt;Concerning whether software is being made available as Snaps, Flatpaks or AppImages, AppImage appears to be last with about &lt;strong&gt;37%. Snaps and Flatpak are ahead with respectively about 46%&lt;/strong&gt; and &lt;strong&gt;47%&lt;/strong&gt; adoption rates respectively. AppImage project’s insistence on &lt;a class="reference external" href="https://docs.appimage.org/packaging-guide/upstream.html"&gt;upstream packaging&lt;/a&gt; explains this discrepancy. Overall, this means Snaps and Flatpaks are being more successful, but only because volunteers (not officially associated with open source software projects) package popular Linux software as Snaps and&amp;nbsp;Flatpaks.&lt;/p&gt;
+&lt;p&gt;Concerning whether we have the latest version packaged in each format, we see a big lead for Snaps. About &lt;strong&gt;60% of the Snaps provided ship the latest version, 53%&lt;/strong&gt; of the Flatpaks provided ship the latest version and only &lt;strong&gt;37.5%&lt;/strong&gt; of AppImages ship the latest version. Because &lt;em&gt;probonopd&lt;/em&gt;, one of the main developers behind AppImage, created most AppImage bundles and has not been updating them for more than a year, the number of up-to-date AppImage bundles is fairly low. The numbers are healthier for Snaps and Flatpaks but it is still far from 100 percent. Many volunteers who originally packaged software as Snaps, Flatpaks or AppImages have stopped updating them, meaning a lot of the software is out of&amp;nbsp;date.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="section" id="so-which-one-is-ahead"&gt;
+&lt;h3&gt;So which one is ahead&amp;nbsp;?&lt;/h3&gt;
+&lt;p&gt;Based on this list I don’t think one can claim Snaps is way ahead; if anything, it appears to be strongly in competition with Flatpak. One should not conclude AppImage is losing steam either, AppImage is doing well, with &lt;strong&gt;634&lt;/strong&gt; applications distributed as AppImage according to AppImageHub and many developers choosing AppImage as the official format for Linux. A lot of software is distributed today as Snaps, as Flatpaks and as AppImages by enthusiasts, because projects are not officially adopting either format. This means we will still need to rely on maintainers to distribute and maintain software as Snaps, Flatpak or&amp;nbsp;AppImages.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="section" id="whats-holding-back-any-of-snaps-flatpak-or-appimage"&gt;
+&lt;h2&gt;What’s holding back any of Snaps, Flatpak or&amp;nbsp;AppImage?&lt;/h2&gt;
+&lt;p&gt;What stops developers from using Snaps, Flatpaks or AppImages? I searched various forums and GitHub for answers. Here are some of the main&amp;nbsp;reasons:&lt;/p&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;&lt;strong&gt;Lack of time, resources or motivation:&lt;/strong&gt; This is one of the main reasons preventing adoption of a package format. See for instance the following links: &lt;a class="reference external" href="https://github.com/albertlauncher/albert/issues/407"&gt;1&lt;/a&gt; , &lt;a class="reference external" href="https://sourceforge.net/p/freecol/improvement-requests/218/"&gt;2&lt;/a&gt; , &lt;a class="reference external" href="https://github.com/freeorion/freeorion/issues/1236"&gt;3&lt;/a&gt; , &lt;a class="reference external" href="https://github.com/f4exb/sdrangel/issues/113"&gt;4&lt;/a&gt; . Hobbyists, who have limited time to work on their projects, are reluctant to learn or build for a new packaging&amp;nbsp;format.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Not even packaged:&lt;/strong&gt; Many software projects are not even doing the packaging on Linux themselves. They assume maintainers will package for&amp;nbsp;them.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Software no longer developed&lt;/strong&gt; : Lots of software are no longer maintained. For instance, &lt;em&gt;Frozen Bubble&lt;/em&gt; was last updated in 2010 whilst &lt;em&gt;Banshee&lt;/em&gt; was last updated in 2014. It is hard to expect projects with no developers to magically create a Snap, Flatpak or&amp;nbsp;AppImage.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lack of agreement over which format to use&lt;/strong&gt; : This is not frequent but fairly telling. How come there are &lt;strong&gt;3&lt;/strong&gt; competing universal packaging formats? &lt;em&gt;RStudio&lt;/em&gt; &lt;a class="reference external" href="https://github.com/rstudio/rstudio/issues/3079"&gt;could not agree&lt;/a&gt; over which format to&amp;nbsp;use.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Lots of people in the Linux community criticise Snaps, Flatpak and AppImage on technical grounds and disagree with the philosophy of universal packaging, but ironically this didn’t show up much as a reason not to support Snaps, Flatpak or AppImage. I think the people complaining about universal packaging are usually not software developers; the criticism comes more from system administrators, Linux distribution developers/maintainers and users who choose Linux for its&amp;nbsp;security.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="section" id="conclusion"&gt;
+&lt;h2&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;Overall, traditional Linux software appears reluctant to adopt Snap/Flatpak/AppImage. So, in terms of the popularity of Linux universal packaging formats, I’d say it is still fair&amp;nbsp;game.&lt;/p&gt;
+&lt;/div&gt;
+</content><category term="Linux"/></entry><entry><title>Made it to the front page of EGC 2018</title><link href="https://michal.parusinski.me/made-it-to-the-front-page-of-egc-2018.html" rel="alternate"/><published>2018-05-19T17:03:00+02:00</published><updated>2018-05-19T17:03:00+02:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2018-05-19:/made-it-to-the-front-page-of-egc-2018.html</id><content type="html">&lt;p&gt;&lt;img alt="image0" src="https://egc2018.it/files/news/images/36335495032-1491322fcf-o.th_870x446.jpg" /&gt;&lt;/p&gt;
+&lt;p&gt;Apparently I made it to the front page of the European Go Congress 2018
+(Pisa) web&amp;nbsp;page.&lt;/p&gt;
+&lt;p&gt;&lt;a class="reference external" href="https://egc2018.it/en/news/view/id-32.html"&gt;&lt;span class="caps"&gt;EGC&lt;/span&gt;&amp;#8217;s&amp;nbsp;article&lt;/a&gt;&lt;/p&gt;
+</content><category term="Non classé"/></entry><entry><title>What to learn from the Cambridge Analytica story</title><link href="https://michal.parusinski.me/what-to-learn-from-the-cambridge-analytica-story.html" rel="alternate"/><published>2018-03-30T12:14:00+02:00</published><updated>2018-03-30T12:14:00+02:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2018-03-30:/what-to-learn-from-the-cambridge-analytica-story.html</id><summary type="html">&lt;p&gt;If you are using Facebook and intend to keep using it the Cambridge
+Analytica
+&lt;a class="reference external" href="https://arstechnica.com/tech-policy/2018/03/facebooks-cambridge-analytica-scandal-explained/"&gt;story&lt;/a&gt;
+can teach a few good practices to protect your privacy. Now of course
+nothing will be as safe as not having a Facebook account but there are
+sensible steps. Also I won&amp;#8217;t mention typical …&lt;/p&gt;</summary><content type="html">&lt;p&gt;If you are using Facebook and intend to keep using it the Cambridge
+Analytica
+&lt;a class="reference external" href="https://arstechnica.com/tech-policy/2018/03/facebooks-cambridge-analytica-scandal-explained/"&gt;story&lt;/a&gt;
+can teach a few good practices to protect your privacy. Now of course
+nothing will be as safe as not having a Facebook account but there are
+sensible steps. Also I won&amp;#8217;t mention typical security and privacy
+settings recommendations because there are already many websites treating
+this (for instance
+&lt;a class="reference external" href="https://www.techradar.com/how-to/internet/facebook-privacy-and-security-tips-1307505"&gt;https://www.techradar.com/how-to/internet/facebook-privacy-and-security-tips-1307505&lt;/a&gt;).&lt;/p&gt;
+&lt;ol class="arabic simple"&gt;
+&lt;li&gt;&lt;strong&gt;Avoid using apps or&lt;/strong&gt; &lt;strong&gt;answering quizzes:&lt;/strong&gt; These may look benign
+but some of them are aimed at harvesting data. In the scandal it
+appears some apps could access your friend&amp;#8217;s data as well. At least
+Facebook claims that accessing the friend&amp;#8217;s data part is&amp;nbsp;fixed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Keep your number of friends low&lt;/strong&gt;: Facebook clearly wants the
+opposite by constantly suggesting friends but friends on Facebook are
+precisely what Cambridge Analytica used to access so many accounts.
+They only surveyed 250000 accounts but through their friends they got
+access to 50 million accounts. In principle Facebook doesn&amp;#8217;t let
+third parties access friends&amp;#8217; data anymore but having people you don&amp;#8217;t
+know (well) or trust in your Facebook friend list is a risk. So ask
+yourself do you really need to have 1000&amp;nbsp;friends?&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Treat Facebook data as public even&lt;/strong&gt; &lt;strong&gt;if you set tight privacy
+options&lt;/strong&gt;: There are a couple of reasons for this. Firstly Facebook
+isn&amp;#8217;t in the business of keeping data completely hidden, secure and
+private. To survive as a company they need to sell access to some of
+that data to clients like advertisers. As a company they have to walk
+a fine line between privacy demanded by their users and openness
+demanded by their clients. Preventing malicious access to data in
+those conditions is especially difficult. Add in the fact that
+Facebook developers and admins despite being some of the best in the
+world aren&amp;#8217;t perfect, they operate a complex website and mistakes
+happen. Malicious access to Facebook data has happened and will
+probably happen again. Secondly Facebook has a popularity curse.
+Their website and data are one of the primary targets on the whole
+internet for hacking. The treasure is just too valuable to many
+malicious hackers and not just random individuals but also big
+companies and governments. Finally there is the problem of mass
+exposure. When you interact on Facebook, you tend to interact with
+hundreds or even thousands of people. Facebook is not like a
+discussion in your living room but more like a permanent public
+rally. Now you can mitigate this to some extent with the privacy
+settings but it isn&amp;#8217;t as simple as it sounds. They&amp;#8217;re complex and
+have serious limitations in practice (see
+.&lt;a class="reference external" href="https://www.eff.org/deeplinks/2010/04/facebook-timeline"&gt;https://www.eff.org/deeplinks/2010/04/facebook-timeline&lt;/a&gt;). So even
+if Facebook is secure it is hard to guarantee all your Facebook
+friends access Facebook securely (many people have malware on their
+computer). To summarise it is far harder to restrict access to your
+content on Facebook than you might think, so it might be wise to
+treat it as public&amp;nbsp;discourse.&lt;/li&gt;
+&lt;/ol&gt;
+</content><category term="Non classé"/></entry><entry><title>New blog | Nouveau blog</title><link href="https://michal.parusinski.me/bonjour-tout-le-monde.html" rel="alternate"/><published>2018-01-06T18:37:00+01:00</published><updated>2018-01-06T18:37:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2018-01-06:/bonjour-tout-le-monde.html</id><summary type="html">&lt;p&gt;Hello, for 2018 I am restarting my blog from scratch. In part because in
+the transition from WordPress to Pelican and because of my own silly
+mistakes I lost a lot of&amp;nbsp;content.&lt;/p&gt;
+&lt;p&gt;Bonjour, pour 2018 je recommence mon blog à partir de zéro. En partie
+parce que durant la …&lt;/p&gt;</summary><content type="html">&lt;p&gt;Hello, for 2018 I am restarting my blog from scratch. In part because in
+the transition from WordPress to Pelican and because of my own silly
+mistakes I lost a lot of&amp;nbsp;content.&lt;/p&gt;
+&lt;p&gt;Bonjour, pour 2018 je recommence mon blog à partir de zéro. En partie
+parce que durant la transition de WordPress à Pelican et à cause de mes
+propres stupides erreurs j&amp;#8217;ai perdu du&amp;nbsp;contenu.&lt;/p&gt;
+</content><category term="Non classé"/></entry></feed>

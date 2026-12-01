@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Michal Parusinski - nix</title><link href="https://michal.parusinski.me/" rel="alternate"/><link href="https://michal.parusinski.me/feeds/nix.atom.xml" rel="self"/><id>https://michal.parusinski.me/</id><updated>2026-11-10T15:38:00+01:00</updated><subtitle>
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+</subtitle><entry><title>Managing databases users using nix</title><link href="https://michal.parusinski.me/manage-db-users-with-nix.html" rel="alternate"/><published>2025-02-11T12:00:00+01:00</published><updated>2026-10-14T13:18:00+02:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2025-02-11:/manage-db-users-with-nix.html</id><summary type="html">&lt;p&gt;How to manage data users, specifically for MySQL/MariaDB using Nix. The process involved declaring user configurations, creating scripts to apply configurations and automating the process with&amp;nbsp;systemd.&lt;/p&gt;</summary><content type="html">&lt;p&gt;Recently I had the following challenge: manage database (robotic) users using Nix. More specifically I wanted to declare a list of MariaDB/MySQL users, alongside passwords, and permissions using Nix. And while Nix has some options for this&amp;nbsp;(e.g. &lt;code&gt;services.mysql.ensureUsers.*.name&lt;/code&gt;). Some aspects can’t be declared with Nix options like the credentials or their permissions for given&amp;nbsp;databases.&lt;/p&gt;
+&lt;p&gt;There is a way to solve this using Nix using three steps: 1. Declaring the user configuration in an object 2. Creating Nix-packaged scripts that will apply a configuration to the database 3. Creating a systemd unit that runs the previous scripts when&amp;nbsp;appropriate&lt;/p&gt;
+&lt;p&gt;In this article I will go into details on how this is done. Note: although I focus on MySQL/MariaDB, the underlying principles can be applied for PostgreSQL, Redis,&amp;nbsp;…&lt;/p&gt;
+&lt;h1 id="declaring-the-user-configuration"&gt;Declaring the user configuration&lt;a class="headerlink" href="#declaring-the-user-configuration" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;The first step is to encapsulate the information required for configuring a user in a Nix object (key-value dictionary). In my case it looks like&amp;nbsp;this&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;dbUsecaseConfig = {
+  database = "usecase_db";
+  passwordFile = config.age.secrets.usecasePass.path;
+  username = "usecase_username";
+  hostname = "usecase_hostname";
+};
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Should be self explanatory.&amp;nbsp;Note &lt;code&gt;passwordFile&lt;/code&gt; is a path to a file, here I&amp;nbsp;use &lt;code&gt;agenix&lt;/code&gt; to manage secrets, which decrypts the password file with adequate permissions to prevent leaks (see article about &lt;a href="https://michal.parusinski.me/managing-secrets-in-nix-using-agenix.html"&gt;agenix&lt;/a&gt;).&lt;/p&gt;
+&lt;h1 id="set-up-script-to-apply-configuration"&gt;Set up script to apply configuration&lt;a class="headerlink" href="#set-up-script-to-apply-configuration" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;The second step is to create a script that applies the configuration. This is done&amp;nbsp;using &lt;code&gt;pkgs.writeShellScript&lt;/code&gt; which generates a shell script and stores it as a Nix component&amp;nbsp;(under &lt;code&gt;/nix/store/&lt;/code&gt;).&lt;/p&gt;
+&lt;p&gt;The syntax of the&amp;nbsp;function&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;writeShellScript "file-name"
+  ''
+  Content of the file
+  '';
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The file name here is not very important. The content of the script, however, is. To make this modular, I use a function that takes a configuration as input and produces a corresponding shell&amp;nbsp;script:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;applyMySQLConf&lt;span class="w"&gt; &lt;/span&gt;=
+&lt;span class="w"&gt;  &lt;/span&gt;{
+&lt;span class="w"&gt;    &lt;/span&gt;database,
+&lt;span class="w"&gt;    &lt;/span&gt;passwordFile,
+&lt;span class="w"&gt;    &lt;/span&gt;username,
+&lt;span class="w"&gt;    &lt;/span&gt;hostname
+&lt;span class="w"&gt;  &lt;/span&gt;}:
+&lt;span class="w"&gt;  &lt;/span&gt;pkgs.writeShellScript&lt;span class="w"&gt; &lt;/span&gt;"applyMySQLConf"
+&lt;span class="w"&gt;    &lt;/span&gt;''
+&lt;span class="w"&gt;      &lt;/span&gt;PASSWORD=$(cat&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;passwordFile&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;)
+&lt;span class="w"&gt;      &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mariadb&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;/bin/mysql&lt;span class="w"&gt; &lt;/span&gt;-u&lt;span class="w"&gt; &lt;/span&gt;root&lt;span class="w"&gt; &lt;/span&gt;-e&lt;span class="w"&gt; &lt;/span&gt;"GRANT&lt;span class="w"&gt; &lt;/span&gt;ALL&lt;span class="w"&gt; &lt;/span&gt;PRIVILEGES&lt;span class="w"&gt; &lt;/span&gt;ON&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;database&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;.*&lt;span class="w"&gt; &lt;/span&gt;TO&lt;span class="w"&gt; &lt;/span&gt;'&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;username&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;'@'&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;hostname&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;'&lt;span class="w"&gt; &lt;/span&gt;IDENTIFIED&lt;span class="w"&gt; &lt;/span&gt;BY&lt;span class="w"&gt; &lt;/span&gt;'&lt;span class="nv"&gt;$PASSWORD&lt;/span&gt;';"
+&lt;span class="w"&gt;    &lt;/span&gt;'';
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The details will depend on the use case. For instance for a PostgreSQL database the actual commands used in the script will&amp;nbsp;change.&lt;/p&gt;
+&lt;p&gt;To generate a script for a given configuration will look like&amp;nbsp;this:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;dbUsecaseConfig = {
+  database = "usecase_db";
+  passwordFile = config.age.secrets.usecasePass.path;
+  username = "usecase_username";
+  hostname = "usecase_hostname";
+};
+usecaseConfScript = applyMySQLConf dbUsecaseConfig;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h1 id="automatically-apply-the-configuration-using-systemd"&gt;Automatically apply the configuration using systemd&lt;a class="headerlink" href="#automatically-apply-the-configuration-using-systemd" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;Now, we have a script which applies a configuration, but nothing actually runs the script. This is solved by using systemd services&amp;nbsp;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;systemd.services.apply-mysql-conf&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;  &lt;/span&gt;description&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;"Apply&lt;span class="w"&gt; &lt;/span&gt;MySQL&lt;span class="w"&gt; &lt;/span&gt;configurations";
+&lt;span class="w"&gt;  &lt;/span&gt;wants&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;"mysql.service"&lt;span class="w"&gt; &lt;/span&gt;];
+&lt;span class="w"&gt;  &lt;/span&gt;wantedBy&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;"multi-user.target"&lt;span class="w"&gt; &lt;/span&gt;];
+&lt;span class="w"&gt;  &lt;/span&gt;serviceConfig&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;    &lt;/span&gt;PermissionsStartOnly&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;true;
+&lt;span class="w"&gt;    &lt;/span&gt;RemainAfterExit&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;true;
+&lt;span class="w"&gt;    &lt;/span&gt;ExecStart&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;''
+&lt;span class="w"&gt;      &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;usecaseConfScript&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;
+&lt;span class="w"&gt;      &lt;/span&gt;...
+&lt;span class="w"&gt;    &lt;/span&gt;'';
+&lt;span class="w"&gt;  &lt;/span&gt;};
+};
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;I personally use one systemd service to apply all configurations for the database. You may prefer using multiple systemd unit&amp;nbsp;files.&lt;/p&gt;
+&lt;h1 id="creating-a-nix-module"&gt;Creating a Nix module&lt;a class="headerlink" href="#creating-a-nix-module" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;It is good practice to create NixOS modules as it allows the code to be reusable and better&amp;nbsp;organised.&lt;/p&gt;
+&lt;p&gt;A NixOS module is created by adding&amp;nbsp;a &lt;code&gt;path/to/module.nix&lt;/code&gt; file.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
+  # Content of the module
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;More specifically the module will define a NixOS option&amp;nbsp;called &lt;code&gt;mysqlInitialConfiguration&lt;/code&gt; so it can be used in&amp;nbsp;the &lt;code&gt;configuration.nix&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
+  options.mysqlInitialConfiguration = {
+    enable = lib.mkEnableOption "Activate initial MySQL configuration";
+    configurations = lib.mkOption = {
+      default = [ ];
+      description = ''
+        List of initial MySQL configurations
+        For instance :
+        [
+          {
+            database = "usecase_db";
+            passwordFile = config.age.secrets.usecasePass.path;
+            username = "usecase_username";
+            hostname = "usecase_hostname";
+          }
+        ]
+      '';
+    };
+  };
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Now this defines the NixOS option but not what happens when it is enabled and configured. To do so we need to add&amp;nbsp;the &lt;code&gt;config&lt;/code&gt; part of&amp;nbsp;the &lt;code&gt;option&lt;/code&gt; which applies a configuration based&amp;nbsp;on &lt;code&gt;option&lt;/code&gt;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+{
+  options.mysqlInitialConfiguration = {
+    enable = lib.mkEnableOption "Activate initial MySQL configuration";
+    configurations = lib.mkOption = {
+      default = [ ];
+      description = ''
+        List of initial MySQL configurations
+        For instance :
+        [
+          {
+            database = "usecase_db";
+            passwordFile = config.age.secrets.usecasePass.path;
+            username = "usecase_username";
+            hostname = "usecase_hostname";
+          }
+        ]
+      '';
+    };
+  };
+
+  config = lib.mkIf config.mysqlInitialConfiguration {
+    # Actual configuration
+  };
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Now we add the actual configuration (systemd files, scripts, …) and for practical reasons use&amp;nbsp;the &lt;code&gt;let ... in ...&lt;/code&gt; Nix&amp;nbsp;clause.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+&lt;span class="w"&gt;  &lt;/span&gt;lib,
+&lt;span class="w"&gt;  &lt;/span&gt;config,
+&lt;span class="w"&gt;  &lt;/span&gt;pkgs,
+&lt;span class="w"&gt;  &lt;/span&gt;...
+}:
+let
+&lt;span class="w"&gt;  &lt;/span&gt;applyMySQLConf&lt;span class="w"&gt; &lt;/span&gt;=
+&lt;span class="w"&gt;    &lt;/span&gt;{
+&lt;span class="w"&gt;      &lt;/span&gt;database,
+&lt;span class="w"&gt;      &lt;/span&gt;passwordFile,
+&lt;span class="w"&gt;      &lt;/span&gt;username,
+&lt;span class="w"&gt;      &lt;/span&gt;hostname,
+&lt;span class="w"&gt;    &lt;/span&gt;}:
+&lt;span class="w"&gt;    &lt;/span&gt;pkgs.writeShellScript&lt;span class="w"&gt; &lt;/span&gt;"applyMySQLConf"&lt;span class="w"&gt; &lt;/span&gt;''
+&lt;span class="w"&gt;      &lt;/span&gt;PASSWORD=$(cat&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;passwordFile&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;)
+&lt;span class="w"&gt;      &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mariadb&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;/bin/mysql&lt;span class="w"&gt; &lt;/span&gt;-u&lt;span class="w"&gt; &lt;/span&gt;root&lt;span class="w"&gt; &lt;/span&gt;-e&lt;span class="w"&gt; &lt;/span&gt;"GRANT&lt;span class="w"&gt; &lt;/span&gt;ALL&lt;span class="w"&gt; &lt;/span&gt;PRIVILEGES&lt;span class="w"&gt; &lt;/span&gt;ON&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;database&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;.*&lt;span class="w"&gt; &lt;/span&gt;TO&lt;span class="w"&gt; &lt;/span&gt;'&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;username&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;'@'&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;hostname&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;'&lt;span class="w"&gt; &lt;/span&gt;IDENTIFIED&lt;span class="w"&gt; &lt;/span&gt;BY&lt;span class="w"&gt; &lt;/span&gt;'&lt;span class="nv"&gt;$PASSWORD&lt;/span&gt;';"
+&lt;span class="w"&gt;    &lt;/span&gt;'';
+
+&lt;span class="w"&gt;  &lt;/span&gt;#&lt;span class="w"&gt; &lt;/span&gt;Function&lt;span class="w"&gt; &lt;/span&gt;taking&lt;span class="w"&gt; &lt;/span&gt;a&lt;span class="w"&gt; &lt;/span&gt;list&lt;span class="w"&gt; &lt;/span&gt;as&lt;span class="w"&gt; &lt;/span&gt;input&lt;span class="w"&gt; &lt;/span&gt;and&lt;span class="w"&gt; &lt;/span&gt;returns&lt;span class="w"&gt; &lt;/span&gt;a&lt;span class="w"&gt; &lt;/span&gt;string
+&lt;span class="w"&gt;  &lt;/span&gt;genSystemdScript&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;list:&lt;span class="w"&gt; &lt;/span&gt;lib.strings.concatStrings&lt;span class="w"&gt; &lt;/span&gt;(map&lt;span class="w"&gt; &lt;/span&gt;(conf:&lt;span class="w"&gt; &lt;/span&gt;applyMySQLConf&lt;span class="w"&gt; &lt;/span&gt;conf&lt;span class="w"&gt; &lt;/span&gt;+&lt;span class="w"&gt; &lt;/span&gt;"\n")&lt;span class="w"&gt; &lt;/span&gt;list);
+&lt;span class="w"&gt;  &lt;/span&gt;systemdScript&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;pkgs.writeShellScript&lt;span class="w"&gt; &lt;/span&gt;"mysqlInitialConfiguration"&lt;span class="w"&gt; &lt;/span&gt;''
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;genSystemdScript&lt;/span&gt; &lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;configurations&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;'';
+
+&lt;span class="w"&gt;  &lt;/span&gt;cfg&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;config.mysqlInitialConfiguration;
+in
+{
+&lt;span class="w"&gt;  &lt;/span&gt;options.mysqlInitialConfiguration&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;    &lt;/span&gt;#&lt;span class="w"&gt; &lt;/span&gt;...
+&lt;span class="w"&gt;  &lt;/span&gt;};
+
+&lt;span class="w"&gt;  &lt;/span&gt;config&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;lib.mkIf&lt;span class="w"&gt; &lt;/span&gt;config.mysqlInitialConfiguration&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;    &lt;/span&gt;systemd.services.mysqlInitialConfiguration&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;      &lt;/span&gt;description&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;"Initial&lt;span class="w"&gt; &lt;/span&gt;MySQL&lt;span class="w"&gt; &lt;/span&gt;configuration";
+&lt;span class="w"&gt;      &lt;/span&gt;wants&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;"mysql.service"&lt;span class="w"&gt; &lt;/span&gt;];
+&lt;span class="w"&gt;      &lt;/span&gt;wantedBy&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;"multi-user.target"&lt;span class="w"&gt; &lt;/span&gt;];
+&lt;span class="w"&gt;      &lt;/span&gt;serviceConfig&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;{
+&lt;span class="w"&gt;        &lt;/span&gt;PermissionsStartOnly&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;true;
+&lt;span class="w"&gt;        &lt;/span&gt;RemainAfterExit&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;true;
+&lt;span class="w"&gt;        &lt;/span&gt;ExecStart&lt;span class="w"&gt; &lt;/span&gt;=&lt;span class="w"&gt; &lt;/span&gt;"&lt;span class="cp"&gt;${&lt;/span&gt;&lt;span class="n"&gt;systemdScript&lt;/span&gt;&lt;span class="cp"&gt;}&lt;/span&gt;";
+&lt;span class="w"&gt;      &lt;/span&gt;};
+&lt;span class="w"&gt;    &lt;/span&gt;};
+&lt;span class="w"&gt;  &lt;/span&gt;};
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Note&amp;nbsp;that &lt;code&gt;config.mysqlInitialConfiguration&lt;/code&gt; is replaced&amp;nbsp;with &lt;code&gt;cfg&lt;/code&gt; in&amp;nbsp;the &lt;code&gt;config&lt;/code&gt; part.&lt;/p&gt;
+&lt;p&gt;Now the new option can be used in&amp;nbsp;the &lt;code&gt;configuration.nix&lt;/code&gt; file as&amp;nbsp;follows:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+  # ...
+}:
+{
+  # ...
+  imports = [
+    # ...
+    ./path/to/mysql/module.nix
+    # ...
+  ];
+  # ...
+  mysqlInitialConfiguration.enable = true;
+  mysqlInitialConfiguration.configurations = [
+    {
+      database = "usecase_db";
+      passwordFile = config.age.secrets.usecasePass.path;
+      username = "usecase_username";
+      hostname = "usecase_hostname";
+    }
+  ];
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h1 id="summary"&gt;Summary&lt;a class="headerlink" href="#summary" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;In this article I show how to apply MySQL user configuration automatically using Nix and put all of this in a&amp;nbsp;module.&lt;/p&gt;</content><category term="nix"/><category term="pelican"/><category term="nix"/><category term="linux"/><category term="technology"/></entry><entry><title>Publishing a pelican website using nix</title><link href="https://michal.parusinski.me/publish-website-using-nix.html" rel="alternate"/><published>2025-01-19T12:00:00+01:00</published><updated>2026-11-10T15:38:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2025-01-19:/publish-website-using-nix.html</id><summary type="html">&lt;p&gt;How to publish a static website using Nix, specifically a website generated with Pelican and managed with Nix&amp;nbsp;Flakes.&lt;/p&gt;</summary><content type="html">&lt;p&gt;This website is statically generated using &lt;a href="https://getpelican.com/"&gt;Pelican&lt;/a&gt; and development on the website is done via &lt;a href="https://nixos.wiki/wiki/Flakes"&gt;Nix flakes&lt;/a&gt;. Here is how&amp;nbsp;:&lt;/p&gt;
+&lt;h1 id="overview"&gt;Overview&lt;a class="headerlink" href="#overview" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;I use Pelican to publish this website. Pelican is a Python based command line tool to generate a static website. Pelican requires writing the articles in reStructuredText or Markdown and placing these files in a folder which I&amp;nbsp;call &lt;code&gt;content&lt;/code&gt;. To generate the website I simply run a&amp;nbsp;command&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pelican -r content -o output -s pelicanconf.py
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;I will not cover the details on how to install Pelican. In the above command I specify the source&amp;nbsp;folder &lt;code&gt;content&lt;/code&gt;,&amp;nbsp;the &lt;code&gt;output&lt;/code&gt; destination folder and finally a configuration file&amp;nbsp;called &lt;code&gt;pelicanconf.py&lt;/code&gt; that contains various website information like the name of the website, the locale or the&amp;nbsp;theming.&lt;/p&gt;
+&lt;p&gt;While Pelican is simple, it still requires a lot of small steps every time you want to publish an article. Which is why I use Nix to automate as much as possible to leave as little&amp;nbsp;friction.&lt;/p&gt;
+&lt;p&gt;I will explain how I use Nix flakes to manage dependencies, build the website and run it locally. I will leave publishing for a possible future&amp;nbsp;article.&lt;/p&gt;
+&lt;h1 id="creating-a-development-environment-nix-shell"&gt;Creating a development environment (nix-shell)&lt;a class="headerlink" href="#creating-a-development-environment-nix-shell" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;The purpose of a Nix shell is to have a shell environment where all the tooling is installed and one can develop various helper scripts (e.g. script to run the website&amp;nbsp;locally).&lt;/p&gt;
+&lt;p&gt;First I create&amp;nbsp;the &lt;code&gt;flake.nix&lt;/code&gt; file:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="n"&gt;description&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Simple blog project"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;inputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;nixpkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"github:NixOS/nixpkgs/nixos-24.11"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="n"&gt;outputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;}:&lt;/span&gt; &lt;span class="n"&gt;let&lt;/span&gt;
+        &lt;span class="n"&gt;system&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"x86_64-linux"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="n"&gt;pkgs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;inherit&lt;/span&gt; &lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+        &lt;span class="n"&gt;deps&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;with&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+            &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;python3&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;withPackages&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;markdown&lt;/span&gt; &lt;span class="p"&gt;]))&lt;/span&gt;
+        &lt;span class="p"&gt;];&lt;/span&gt;
+    &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;devShells&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mkShell&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;buildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;deps&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Basically this tells how to make a shell environment with Pelican installed and Markdown support. It can be invoked like&amp;nbsp;this:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;nix develop
+pelican -r ./content -o ./dev-output -s pelicanconf.py
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;However, this may not work for everyone because I use an external&amp;nbsp;theme.&lt;/p&gt;
+&lt;p&gt;When it is not a flake project (i.e the project root does not have&amp;nbsp;a &lt;code&gt;flake.nix&lt;/code&gt;) we turn the external dependency into a derivation &lt;em&gt;from scratch&lt;/em&gt;. This can be done&amp;nbsp;using &lt;code&gt;fetchFromGitHub&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="n"&gt;description&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Simple blog project"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;inputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;nixpkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"github:NixOS/nixpkgs/nixos-24.11"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="n"&gt;outputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;}:&lt;/span&gt; &lt;span class="n"&gt;let&lt;/span&gt;
+        &lt;span class="n"&gt;system&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"x86_64-linux"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="n"&gt;pkgs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;inherit&lt;/span&gt; &lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+        &lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;fetchFromGitHub&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;owner&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"alexandrevicenzi"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;repo&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Flex"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;rev&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"master"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;sha256&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"sha256-I/WEqFMZbnJvX4NMeqB+o9LzD4im1BwOwgaqqDqbL2s="&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+        &lt;span class="n"&gt;deps&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;with&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+            &lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt;
+            &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;python3&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;withPackages&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;markdown&lt;/span&gt; &lt;span class="p"&gt;]))&lt;/span&gt;
+        &lt;span class="p"&gt;];&lt;/span&gt;
+    &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;devShells&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mkShell&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;buildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;deps&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;shellHook&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;''&lt;/span&gt;
+              &lt;span class="n"&gt;export&lt;/span&gt; &lt;span class="n"&gt;PELICAN_THEME&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+            &lt;span class="s1"&gt;''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Now after&amp;nbsp;running &lt;code&gt;nix develop&lt;/code&gt; I can access the path to the theme via the environment variable &lt;strong&gt;PELICAN_THEME&lt;/strong&gt; (which happens to be what I use&amp;nbsp;in &lt;code&gt;pelicanconf.py&lt;/code&gt;).&lt;/p&gt;
+&lt;h1 id="building-the-website"&gt;Building the website&lt;a class="headerlink" href="#building-the-website" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;Next step is to implement the build step. This is done by specifying&amp;nbsp;the &lt;code&gt;packages.${system}.default&lt;/code&gt; output derivation. Now
+by building the website, I mean generating the static files, not running a local instance. Running the website locally will be explained&amp;nbsp;later.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="n"&gt;description&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Simple blog project"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="n"&gt;inputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;nixpkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"github:NixOS/nixpkgs/nixos-24.11"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="n"&gt;outputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;}:&lt;/span&gt; &lt;span class="n"&gt;let&lt;/span&gt;
+        &lt;span class="n"&gt;system&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"x86_64-linux"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="n"&gt;pkgs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;nixpkgs&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;inherit&lt;/span&gt; &lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+        &lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;fetchFromGitHub&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;owner&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"alexandrevicenzi"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;repo&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Flex"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;rev&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"master"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;sha256&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"sha256-I/WEqFMZbnJvX4NMeqB+o9LzD4im1BwOwgaqqDqbL2s="&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+        &lt;span class="n"&gt;deps&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;with&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+            &lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt;
+            &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;python3&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;withPackages&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt; &lt;span class="n"&gt;ps&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;markdown&lt;/span&gt; &lt;span class="p"&gt;]))&lt;/span&gt;
+        &lt;span class="p"&gt;];&lt;/span&gt;
+    &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="n"&gt;devShells&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mkShell&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;buildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;deps&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;shellHook&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;''&lt;/span&gt;
+              &lt;span class="n"&gt;export&lt;/span&gt; &lt;span class="n"&gt;PELICAN_THEME&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+            &lt;span class="s1"&gt;''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+        &lt;span class="n"&gt;packages&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;system&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;default&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pkgs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;stdenv&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;mkDerivation&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="n"&gt;name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"my-website"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;src&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="o"&gt;./.&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;nativeBuildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;deps&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;buildPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;''&lt;/span&gt;
+                &lt;span class="n"&gt;export&lt;/span&gt; &lt;span class="n"&gt;PELICAN_THEME&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="n"&gt;pelican&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;flex&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;theme&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+                &lt;span class="n"&gt;pelican&lt;/span&gt; &lt;span class="n"&gt;content&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;o&lt;/span&gt; &lt;span class="n"&gt;output&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt; &lt;span class="n"&gt;pelicanconf&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;py&lt;/span&gt;
+            &lt;span class="s1"&gt;''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="n"&gt;installPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;''&lt;/span&gt;
+                &lt;span class="n"&gt;mkdir&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;p&lt;/span&gt; &lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="n"&gt;out&lt;/span&gt;
+                &lt;span class="n"&gt;cp&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;r&lt;/span&gt; &lt;span class="n"&gt;output&lt;/span&gt;&lt;span class="o"&gt;/*&lt;/span&gt; &lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="n"&gt;out&lt;/span&gt;
+            &lt;span class="s1"&gt;''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Just like a Makefile we specify how to &lt;em&gt;build&lt;/em&gt; the project using&amp;nbsp;the &lt;code&gt;buildPhase&lt;/code&gt; and how to install using&amp;nbsp;the &lt;code&gt;installPhase&lt;/code&gt;; all of this&amp;nbsp;within &lt;code&gt;stdenv.mkDerivation&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;There is however one problem with this derivation. It fetches all the files instead of only the files it needs. To fix this I use &lt;a href="https://github.com/hercules-ci/gitignore.nix"&gt;gitignore.nix&lt;/a&gt; which filters the source folder using the .gitignore&amp;nbsp;file.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="ss"&gt;description&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"Simple blog project"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="ss"&gt;inputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        nixpkgs&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="ss"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"github:NixOS/nixpkgs/nixos-24.11"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="ss"&gt;gitignore&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="ss"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"github:hercules-ci/gitignore.nix"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            inputs&lt;span class="o"&gt;.&lt;/span&gt;nixpkgs&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="ss"&gt;follows&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"nixpkgs"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="ss"&gt;outputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; self&lt;span class="p"&gt;,&lt;/span&gt; nixpkgs&lt;span class="p"&gt;,&lt;/span&gt; gitignore &lt;span class="p"&gt;}:&lt;/span&gt; &lt;span class="k"&gt;let&lt;/span&gt;
+        &lt;span class="c1"&gt;# ... previous code omitted ...&lt;/span&gt;
+        &lt;span class="ss"&gt;deps&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;with&lt;/span&gt; pkgs&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+            pelican-flex-theme
+            &lt;span class="p"&gt;(&lt;/span&gt;python3&lt;span class="o"&gt;.&lt;/span&gt;withPackages &lt;span class="p"&gt;(&lt;/span&gt;ps&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; ps&lt;span class="o"&gt;.&lt;/span&gt;pelican ps&lt;span class="o"&gt;.&lt;/span&gt;markdown &lt;span class="p"&gt;]))&lt;/span&gt;
+        &lt;span class="p"&gt;];&lt;/span&gt;
+        &lt;span class="k"&gt;inherit&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;gitignore&lt;span class="o"&gt;.&lt;/span&gt;lib&lt;span class="p"&gt;)&lt;/span&gt; gitignoreSource&lt;span class="p"&gt;;&lt;/span&gt;
+    &lt;span class="k"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="c1"&gt;# ... previous code omitted ...&lt;/span&gt;
+        packages&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;system&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="ss"&gt;default&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; pkgs&lt;span class="o"&gt;.&lt;/span&gt;stdenv&lt;span class="o"&gt;.&lt;/span&gt;mkDerivation &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="ss"&gt;name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"my-website"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;src&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; gitignoreSource &lt;span class="l"&gt;./.&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;nativeBuildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; deps&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;buildPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s s-Multiline"&gt;''&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                export PELICAN_THEME=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;pelican-flex-theme&lt;span class="si"&gt;}&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                pelican content -o output -s pelicanconf.py&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;            ''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;installPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s s-Multiline"&gt;''&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                mkdir -p $out&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                cp -r output/* $out&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;            ''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Now you can build the website by running the&amp;nbsp;command&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;nix build
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;You can access the website in&amp;nbsp;the &lt;code&gt;result&lt;/code&gt; folder (which is a link to the created derivation in the nix&amp;nbsp;store).&lt;/p&gt;
+&lt;h1 id="launching-the-website-locally"&gt;Launching the website locally&lt;a class="headerlink" href="#launching-the-website-locally" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;To run it locally we define an application in the Nix flake file. To run the website locally will be done in three steps : 1. Create a shell script to run the website (using Nix of course) 2. Define an application&amp;nbsp;in &lt;code&gt;flake.nix&lt;/code&gt; 3. Make the shell script and the package a dependency of the&amp;nbsp;application&lt;/p&gt;
+&lt;p&gt;Here is how it is&amp;nbsp;done:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="c1"&gt;# ... inputs ...&lt;/span&gt;
+    &lt;span class="ss"&gt;outputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; self&lt;span class="p"&gt;,&lt;/span&gt; nixpkgs&lt;span class="p"&gt;,&lt;/span&gt; gitignore &lt;span class="p"&gt;}:&lt;/span&gt; &lt;span class="k"&gt;let&lt;/span&gt;
+        &lt;span class="c1"&gt;# ... previous code omitted ...&lt;/span&gt;
+        &lt;span class="ss"&gt;deps&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;with&lt;/span&gt; pkgs&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
+            pelican-flex-theme
+            &lt;span class="p"&gt;(&lt;/span&gt;python3&lt;span class="o"&gt;.&lt;/span&gt;withPackages &lt;span class="p"&gt;(&lt;/span&gt;ps&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; ps&lt;span class="o"&gt;.&lt;/span&gt;pelican ps&lt;span class="o"&gt;.&lt;/span&gt;markdown &lt;span class="p"&gt;]))&lt;/span&gt;
+        &lt;span class="p"&gt;];&lt;/span&gt;
+        &lt;span class="k"&gt;inherit&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;gitignore&lt;span class="o"&gt;.&lt;/span&gt;lib&lt;span class="p"&gt;)&lt;/span&gt; gitignoreSource&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="ss"&gt;static-website&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; pkgs&lt;span class="o"&gt;.&lt;/span&gt;stdenv&lt;span class="o"&gt;.&lt;/span&gt;mkDerivation &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="ss"&gt;name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"my-website"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;src&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; gitignoreSource &lt;span class="l"&gt;./.&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;nativeBuildInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; deps&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;buildPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s s-Multiline"&gt;''&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                export PELICAN_THEME=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;pelican-flex-theme&lt;span class="si"&gt;}&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                pelican content -o output -s pelicanconf.py&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;            ''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;installPhase&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s s-Multiline"&gt;''&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                mkdir -p $out&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                cp -r output/* $out&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;            ''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;};&lt;/span&gt;
+    &lt;span class="k"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+        &lt;span class="c1"&gt;# ... previous code omitted ...&lt;/span&gt;
+        packages&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;system&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="ss"&gt;default&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; static-website&lt;span class="p"&gt;;&lt;/span&gt;
+        apps&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;system&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="ss"&gt;default&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;let&lt;/span&gt;
+            &lt;span class="ss"&gt;serv&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; pkgs&lt;span class="o"&gt;.&lt;/span&gt;writeShellApplication &lt;span class="p"&gt;{&lt;/span&gt;
+                &lt;span class="ss"&gt;name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"serve"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+                &lt;span class="ss"&gt;runtimeInputs&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt; static-website &lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;++&lt;/span&gt; deps&lt;span class="p"&gt;;&lt;/span&gt;
+                &lt;span class="ss"&gt;text&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s s-Multiline"&gt;''&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                    pelican --relative-urls -p 8080 -l &lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;static-website&lt;span class="si"&gt;}&lt;/span&gt;
+&lt;span class="s s-Multiline"&gt;                ''&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="p"&gt;};&lt;/span&gt;
+        &lt;span class="k"&gt;in&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+            &lt;span class="ss"&gt;type&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s2"&gt;"app"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+            &lt;span class="ss"&gt;program&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;" &lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;serv&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;/bin/serve"&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+        &lt;span class="p"&gt;}&lt;/span&gt;
+    &lt;span class="p"&gt;};&lt;/span&gt;
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;In the above code we refactor the code by moving the package definition into&amp;nbsp;the &lt;code&gt;static-website&lt;/code&gt; variable in&amp;nbsp;the &lt;code&gt;let ... in ...&lt;/code&gt; clause. We also create a sub-component as a shell application derivation&amp;nbsp;called &lt;code&gt;serv&lt;/code&gt; which simply runs the Pelican local&amp;nbsp;server.&lt;/p&gt;
+&lt;p&gt;To run the website locally simply&amp;nbsp;do&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;nix run
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;img alt="Screenshot of the blog's home page served locally by the Pelican dev server" src="images/pelican-flake-static-website.png" /&gt;&lt;/p&gt;
+&lt;h2 id="updating-the-website"&gt;Updating the website&lt;a class="headerlink" href="#updating-the-website" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Now if you make changes to your website (e.g. add a new article Markdown file) you may not see the changes after&amp;nbsp;running &lt;code&gt;nix run&lt;/code&gt; or &lt;code&gt;nix build&lt;/code&gt;, the most likely reason for this is that flakes track the latest state of the git repository; meaning you may need&amp;nbsp;to &lt;code&gt;git add&lt;/code&gt; files for changes to be&amp;nbsp;reflected.&lt;/p&gt;
+&lt;h1 id="summary"&gt;Summary&lt;a class="headerlink" href="#summary" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;In this article I show how to use Nix flakes to manage the development life-cycle of a statically generated website using&amp;nbsp;Pelican.&lt;/p&gt;
+&lt;p&gt;Nix flakes are used to manage the development environment (like virtual environments in Python), build the website (like&amp;nbsp;in &lt;code&gt;make build&lt;/code&gt;) and run the website locally (like&amp;nbsp;a &lt;code&gt;docker run&lt;/code&gt;).&lt;/p&gt;</content><category term="nix"/><category term="pelican"/><category term="nix"/><category term="linux"/><category term="technology"/></entry><entry><title>Managing secrets in Nix using Agenix</title><link href="https://michal.parusinski.me/managing-secrets-in-nix-using-agenix.html" rel="alternate"/><published>2024-10-25T21:26:00+02:00</published><updated>2026-11-10T15:10:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2024-10-25:/managing-secrets-in-nix-using-agenix.html</id><summary type="html">&lt;p&gt;How to manage secrets in a Nix configuration using Agenix, a tool built on top of&amp;nbsp;the &lt;code&gt;age&lt;/code&gt; encryption&amp;nbsp;tool.&lt;/p&gt;</summary><content type="html">&lt;p&gt;If tomorrow my laptop were to go up in flames, I would lose two things. First I would lose my data, and this is what backups are for. The second thing I would lose is my configuration (software installed, network setup, …). Nix offers a way to preserve this (assuming the configuration is replicated externally like&amp;nbsp;GitHub).&lt;/p&gt;
+&lt;p&gt;But storing one’s configuration in Nix comes with challenges. One of those challenges is how to handle secrets. Some parts of the configuration are tied to secrets : passwords, keys, &lt;span class="caps"&gt;API&lt;/span&gt; tokens, … . The question is how to manage this. Usually it requires some form of&amp;nbsp;cryptography.&lt;/p&gt;
+&lt;h1 id="how-i-store-my-nix-configuration"&gt;How I store my Nix configuration&lt;a class="headerlink" href="#how-i-store-my-nix-configuration" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;Before I explain Agenix, I think it is worth explaining how I manage my Nix configuration on the various machines I have installed Nix. This is because Agenix integrates with my Nix configuration, and Agenix makes more sense in&amp;nbsp;context.&lt;/p&gt;
+&lt;p&gt;Here is the file layout of my Nix configuration over at&amp;nbsp;(GitHub)[https://github.com/mparusinski/nix-config/]&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;.
+├── build.sh
+├── flake.lock
+├── flake.nix
+├── modules
+│   ├── nixos
+│   │   ├── users.nix
+│   │   ├── ...
+│   │   └── gc.nix
+│   └── home-manager
+│       ├── git.nix
+│       ├── ...
+│       └── zsh.nix
+└── hosts
+    ├── dell-precision-7530
+    │   ├── configuration.nix
+    │   ├── hardware-configuration.nix
+    │   └── home.nix
+    └── wsl1
+        ├── configuration.nix
+        └── home.nix
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;There are two parts each divided into two sub-parts : * The build system built on top of Nix and Flakes&amp;nbsp;* &lt;code&gt;flake.nix&lt;/code&gt; and &lt;code&gt;flake.lock&lt;/code&gt; describe how to build a Nix configuration on a given system.&amp;nbsp;* &lt;code&gt;build.sh&lt;/code&gt; which launches the appropriate Nix build command for the underlying system. * Nix modules which define the system configuration&amp;nbsp;* &lt;code&gt;modules&lt;/code&gt; defines reusable configuration code across various systems&amp;nbsp;* &lt;code&gt;hosts&lt;/code&gt; defines configuration for given&amp;nbsp;systems.&lt;/p&gt;
+&lt;p&gt;Naively secrets (passwords, keys, &lt;span class="caps"&gt;API&lt;/span&gt; tokens, …) would be stored in plain text somewhere in the files mentioned&amp;nbsp;here.&lt;/p&gt;
+&lt;h1 id="agenix-explained"&gt;Agenix explained&lt;a class="headerlink" href="#agenix-explained" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;To include secrets safely in a Git repository storing configuration there are multiple options. A common choice is to externalise secrets. Essentially storing them not in Git. That could be simple files one has to place manually, key vaults, etc. But in that case you can’t simply replicate configuration unless you maintain those secrets. Another choice is to encrypt the secrets beforehand, and, it has to be said, making sure the encryption key does not end up in&amp;nbsp;Git.&lt;/p&gt;
+&lt;p&gt;Agenix offers a way to include those secrets encrypted in Git. Furthermore Agenix is aware of actors involved. By actors I mean the repository maintainer, i.e. you, the systems that will have to decrypt the secrets,&amp;nbsp;…&lt;/p&gt;
+&lt;p&gt;Agenix is built on top of &lt;a href="https://github.com/FiloSottile/age"&gt;age&lt;/a&gt; which is an encryption tool. Its particularity is that age-encrypted secrets can have multiple recipients and can use &lt;span class="caps"&gt;SSH&lt;/span&gt; asymmetric encryption (a key for encryption, a key for decryption). Agenix&amp;nbsp;uses &lt;code&gt;age&lt;/code&gt; to make the secret decryptable by authorised actors : you and the systems (which have their own &lt;span class="caps"&gt;SSH&lt;/span&gt; keys) that need to access the secrets and no one&amp;nbsp;else.&lt;/p&gt;
+&lt;p&gt;To be used Agenix needs to be installed to encrypt secrets but you also need to specify the Nix configuration to set up Agenix (so it can manage secrets) which amounts to having it installed, the secrets specified and when to use&amp;nbsp;them.&lt;/p&gt;
+&lt;h1 id="managing-secrets"&gt;Managing secrets&lt;a class="headerlink" href="#managing-secrets" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;The first step is to install Nix. In my case I am using flakes so I followed the steps from &lt;a href="https://github.com/ryantm/agenix?tab=readme-ov-file#install-module-via-flakes"&gt;install guide for flakes&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;For more details about using flakes for your NixOS configuration see this &lt;a href="https://nixos-and-flakes.thiscute.world/nixos-with-flakes/nixos-with-flakes-enabled"&gt;link&lt;/a&gt; If you want to pass Agenix to your configuration module file (usually&amp;nbsp;named &lt;code&gt;configuration.nix&lt;/code&gt;) you need to specify&amp;nbsp;the &lt;code&gt;specialArgs = { inherit inputs; }&lt;/code&gt; option when&amp;nbsp;calling &lt;code&gt;nixpkgs.lib.nixosSystem&lt;/code&gt;. To check if Agenix is correctly installed&amp;nbsp;run &lt;code&gt;agenix -h&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Now that Agenix is installed the next step is to set up secrets. Inside your Nix configuration folder do the&amp;nbsp;following&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;mkdir secrets
+cd secrets
+touch secrets.nix
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;This means that&amp;nbsp;the &lt;code&gt;secrets.nix&lt;/code&gt; file will be version controlled. And start editing&amp;nbsp;the &lt;code&gt;secrets.nix&lt;/code&gt; file.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nv"&gt;let&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;#&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;SSH&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;public&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;keys&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;of&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;the&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;users&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;who&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;will&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;be&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;adding&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;secrets&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;through&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;agenix&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;john&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJCizmOo5KevfHd6pqwxVjgvVYWv4Az5TbAclvuhF2AC"&lt;/span&gt;&lt;span class="c1"&gt;;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;users&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;john&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;]&lt;span class="c1"&gt;;&lt;/span&gt;
+
+&lt;span class="w"&gt;  &lt;/span&gt;#&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;SSH&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;public&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;keys&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;of&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;the&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;systems&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;who&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;will&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;need&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;to&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;access&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;the&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;secrets&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;webserver&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDA1+TbC/tXsVAKUjSzipoC0ibOgSWuNvzVdb8Xxwi0T"&lt;/span&gt;&lt;span class="c1"&gt;;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="nv"&gt;systems&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;[&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;webserver&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;]&lt;span class="c1"&gt;;&lt;/span&gt;
+&lt;span class="nv"&gt;in&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;{
+&lt;span class="w"&gt;    &lt;/span&gt;#&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;Specify&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;for&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;each&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;secret&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;who&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;has&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;access&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;to&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;it&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="s2"&gt;"apikey.age"&lt;/span&gt;.&lt;span class="nv"&gt;publicKeys&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;users&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;++&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;systems&lt;/span&gt;&lt;span class="c1"&gt;;&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Once this is done you can create the secret files. In the above example that&amp;nbsp;would &lt;code&gt;agenix -e apikey.age&lt;/code&gt;. This file contains the encrypted secret to be&amp;nbsp;used.&lt;/p&gt;
+&lt;p&gt;Once you have done you will need to specify the secrets twice in the configuration Nix files: once to declare the secret with the location of the age encrypted file, the second time to link the secret to some configuration&amp;nbsp;item.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;{
+  # configuration.nix
+  # ...
+  age.secrets.apikey.file = relativepathto/secrets/apikey.age;
+  # ...
+  # some service requiring the above secret
+  services.special.config.adminFile = config.age.secrets.apikey.path;
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h1 id="limitations"&gt;Limitations&lt;a class="headerlink" href="#limitations" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;From my experience sometimes Agenix does not always work smoothly with Nix. For instance in one case the Nix build system would invalidate a Prometheus configuration because the Agenix path would not exist &lt;strong&gt;yet&lt;/strong&gt;. This had to do with the Prometheus Nix module validating the generated configuration yaml (see &lt;a href="https://mynixos.com/nixpkgs/option/services.prometheus.checkConfig"&gt;here&lt;/a&gt;).&lt;/p&gt;</content><category term="nix"/><category term="linux"/><category term="nix"/><category term="security"/><category term="technology"/></entry><entry><title>Converting Archlinux with BTRFS into NixOS</title><link href="https://michal.parusinski.me/arch-btrfs-into-nixos.html" rel="alternate"/><published>2024-08-24T11:39:00+02:00</published><updated>2026-11-10T14:57:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2024-08-24:/arch-btrfs-into-nixos.html</id><summary type="html">&lt;p&gt;How to convert an Arch Linux system using a &lt;span class="caps"&gt;BTRFS&lt;/span&gt; filesystem into a NixOS system without reformatting or using a &lt;span class="caps"&gt;USB&lt;/span&gt; live&amp;nbsp;distro.&lt;/p&gt;</summary><content type="html">&lt;p&gt;Recently I have converted my laptop from Arch Linux into NixOS without reformatting or plugging a &lt;span class="caps"&gt;USB&lt;/span&gt; live distro and kept my home partition as is. This was done from the existing Arch Linux&amp;nbsp;install.&lt;/p&gt;
+&lt;p&gt;The former system was installed on top of a &lt;span class="caps"&gt;BTRFS&lt;/span&gt; root sub-volume. I use that to my advantage. These steps are for NixOS specifically but in principle could be done with other&amp;nbsp;distributions.&lt;/p&gt;
+&lt;h2 id="former-setup"&gt;Former setup&lt;a class="headerlink" href="#former-setup" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The former setup is Arch installed on top of &lt;span class="caps"&gt;BTRFS&lt;/span&gt; with full disk encryption with systemd-boot (on &lt;span class="caps"&gt;EFI&lt;/span&gt;). Two sub-volumes were used&amp;nbsp;: &lt;code&gt;root&lt;/code&gt; and &lt;code&gt;home&lt;/code&gt; used respectively&amp;nbsp;for &lt;code&gt;/&lt;/code&gt; and &lt;code&gt;/home/&lt;/code&gt;. The layout can be summarised&amp;nbsp;by&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;lsblk&lt;/span&gt;
+&lt;span class="n"&gt;NAME&lt;/span&gt;&lt;span class="w"&gt;         &lt;/span&gt;&lt;span class="nl"&gt;MAJ&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="nf"&gt;MIN&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;RM&lt;/span&gt;&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="k"&gt;SIZE&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;RO&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;TYPE&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="n"&gt;MOUNTPOINTS&lt;/span&gt;
+&lt;span class="n"&gt;zram0&lt;/span&gt;&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="mi"&gt;253&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt;     &lt;/span&gt;&lt;span class="mi"&gt;8&lt;/span&gt;&lt;span class="n"&gt;G&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;disk&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="o"&gt;[&lt;/span&gt;&lt;span class="n"&gt;SWAP&lt;/span&gt;&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;span class="n"&gt;nvme0n1&lt;/span&gt;&lt;span class="w"&gt;      &lt;/span&gt;&lt;span class="mi"&gt;259&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;476&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="mi"&gt;9&lt;/span&gt;&lt;span class="n"&gt;G&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;disk&lt;/span&gt;
+&lt;span class="err"&gt;├─&lt;/span&gt;&lt;span class="n"&gt;nvme0n1p1&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;259&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="mi"&gt;512&lt;/span&gt;&lt;span class="n"&gt;M&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;part&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;boot&lt;/span&gt;
+&lt;span class="err"&gt;└─&lt;/span&gt;&lt;span class="n"&gt;nvme0n1p2&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;259&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;476&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="mi"&gt;4&lt;/span&gt;&lt;span class="n"&gt;G&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;part&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="err"&gt;└─&lt;/span&gt;&lt;span class="n"&gt;cryptdev&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;254&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;476&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="mi"&gt;4&lt;/span&gt;&lt;span class="n"&gt;G&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;crypt&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;home&lt;/span&gt;
+&lt;span class="w"&gt;                                        &lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;
+&lt;span class="err"&gt;$&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;btrfs&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;subvolume&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;list&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;
+&lt;span class="n"&gt;ID&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;256&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;gen&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2394&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;top&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;level&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;5&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;path&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;root&lt;/span&gt;
+&lt;span class="n"&gt;ID&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;257&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;gen&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2394&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;top&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;level&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;5&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;path&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;home&lt;/span&gt;
+&lt;span class="p"&gt;(...&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;some&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;lines&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;are&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;omitted&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;here&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The goal will be to create a&amp;nbsp;new &lt;code&gt;root&lt;/code&gt; sub-volume for NixOS&amp;nbsp;called &lt;code&gt;nixos_root&lt;/code&gt;&lt;/p&gt;
+&lt;h2 id="installing-nixos-tools"&gt;Installing NixOS tools&lt;a class="headerlink" href="#installing-nixos-tools" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;First we need to get nix tools; this is done by installing nix the normal&amp;nbsp;way.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;sh &amp;lt;(curl -L https://nixos.org/nix/install) --daemon
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Reopen the shell and install NixOS installation&amp;nbsp;tools.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;nix&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;channel&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;add&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;https&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="o"&gt;//&lt;/span&gt;&lt;span class="n"&gt;nixos&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;org&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;channels&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;nixos&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mf"&gt;24.05&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;nixpkgs&lt;/span&gt;
+&lt;span class="n"&gt;nix&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;env&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'&amp;lt;nixpkgs&amp;gt;'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;iA&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;nixos&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;install&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;tools&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h2 id="prepare-environment"&gt;Prepare environment&lt;a class="headerlink" href="#prepare-environment" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Just like a regular &lt;span class="caps"&gt;CLI&lt;/span&gt; install we are going to&amp;nbsp;prepare &lt;code&gt;/mnt/&lt;/code&gt; to host the future system (which happens to be on the same disk as the current system). Please adapt the following steps to your disk layout&amp;nbsp;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;mount /dev/mapper/cryptdev /btr_pool
+btrfs subvolume create /btr_pool/nixos_root
+mount -o subvol=nixos_root,compress=zstd,ssd,space_cache=v2,noatime /dev/mapper/cryptdev /mnt
+mkdir /mnt/home &amp;amp;&amp;amp; mount -o subvol=home,compress=zstd,ssd,space_cache=v2,noatime /dev/mapper/cryptdev /mnt/home
+mkdir /mnt/boot &amp;amp;&amp;amp; mount /dev/nvme0n1p1 /mnt/boot
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h2 id="install-nixos"&gt;Install NixOS&lt;a class="headerlink" href="#install-nixos" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;First prepare the NixOS configuration files:&amp;nbsp;* &lt;code&gt;/mnt/etc/nixos/hardware-configuration.nix&lt;/code&gt; * &lt;code&gt;/mnt/etc/nixos/configuration.nix&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;This is almost identical to a regular install of NixOS from a live NixOS environment. It just requires some path&amp;nbsp;modification.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;PATH="$PATH" NIX_PATH="$NIX_PATH" &lt;span class="sb"&gt;`which nixos-install`&lt;/span&gt; --root /mnt
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;You can now reboot to the new system. I had to run a command from NixOS to make nix commands work. Basically update the channel&amp;nbsp;files:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;nix-channel --update
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;In principle at boot time you should be able to choose between the old system (Arch Linux) and the new system (NixOS). If you do keep both systems keep in mind NixOS might modify the location of files&amp;nbsp;like &lt;code&gt;~/.bashrc&lt;/code&gt;.&lt;/p&gt;</content><category term="nix"/><category term="Linux"/><category term="nix"/><category term="BTRFS"/><category term="archlinux"/><category term="technology"/></entry></feed>

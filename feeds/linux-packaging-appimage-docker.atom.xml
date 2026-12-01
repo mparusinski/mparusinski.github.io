@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Michal Parusinski - Linux, packaging, AppImage, Docker</title><link href="https://michal.parusinski.me/" rel="alternate"/><link href="https://michal.parusinski.me/feeds/linux-packaging-appimage-docker.atom.xml" rel="self"/><id>https://michal.parusinski.me/</id><updated>2026-11-10T10:43:00+01:00</updated><subtitle>
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+</subtitle><entry><title>Converting docker containers into AppImages</title><link href="https://michal.parusinski.me/converting-docker-containers-into-appimages.html" rel="alternate"/><published>2022-09-03T16:00:00+02:00</published><updated>2026-11-10T10:43:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2022-09-03:/converting-docker-containers-into-appimages.html</id><summary type="html">&lt;p&gt;In Linux, packages are the conventional way to distribute software. These packages are usually made of executable files, scripts and various other files. Examples include RPMs and Deb archives. While very useful, these packaging formats have a downside: they are distribution specific. Even if two distributions use the same packaging …&lt;/p&gt;</summary><content type="html">&lt;p&gt;In Linux, packages are the conventional way to distribute software. These packages are usually made of executable files, scripts and various other files. Examples include RPMs and Deb archives. While very useful, these packaging formats have a downside: they are distribution specific. Even if two distributions use the same packaging format, for instance Ubuntu and Debian, they are not compatible. Even further, packages may not be compatible between two different releases of the same Linux distribution, for instance Debian stable and Debian unstable. Consequently software, on Linux, needs to be built for every combination of Linux distribution / releases out&amp;nbsp;there.&lt;/p&gt;
+&lt;p&gt;For simple open source software, like terminal applications, this isn’t usually a big issue, as volunteers can usually take the code and release it for the distribution of their choice making small adjustments to the code (at least in principle). For more complicated software and proprietary software this is trickier. However there is a solution to this problem: open source developers have created various universal packaging formats. The main ones are Flatpak, Snaps and AppImage. But there are many others, technically Docker is also a means to distribute software. One can also count Steam distributables, if you think about it. And even Nix packages are in some way distribution agnostic as you can install Nix on many Linux&amp;nbsp;distributions.&lt;/p&gt;
+&lt;p&gt;I personally think AppImage lacks a little bit of love. It does not offer as many features as Flatpak or Snaps, which handle sand-boxing, software distribution, and sharing frameworks, but it is very simple and easy to grasp. AppImages are already fairly popular amongst Qt applications, Electron applications, and even some games like OpenRA. However there are few tools to create AppImages. So I decided to create another tool, which creates AppImages from Docker containers. Furthermore, there is plenty of documentation on creating Docker images and the collection of publicly available Docker images is very large. The tool’s name is docker2appimage, available on GitHub at &lt;a class="reference external" href="https://github.com/mparusinski/docker2appimage"&gt;https://github.com/mparusinski/docker2appimage&lt;/a&gt;.&lt;/p&gt;
+&lt;div class="section" id="using-docker2appimage"&gt;
+&lt;h2&gt;Using &lt;tt class="docutils literal"&gt;docker2appimage&lt;/tt&gt;&lt;/h2&gt;
+&lt;p&gt;If you have a container called &lt;tt class="docutils literal"&gt;relaxed_beaver&lt;/tt&gt;, to create an AppImage from this container, triggering the default command, you&amp;nbsp;run.&lt;/p&gt;
+&lt;pre class="literal-block"&gt;
+docker2appimage relaxed_beaver
+&lt;/pre&gt;
+&lt;p&gt;You can perform more complex tasks like requesting &lt;tt class="docutils literal"&gt;docker2appimage&lt;/tt&gt; to create an AppImage named &lt;tt class="docutils literal"&gt;&lt;span class="pre"&gt;alpine-ls&lt;/span&gt;&lt;/tt&gt; from the Alpine Docker image that calls &lt;tt class="docutils literal"&gt;ls&lt;/tt&gt;&lt;/p&gt;
+&lt;pre class="literal-block"&gt;
+docker2appimage -x ls --name alpine-ls -i alpine
+&lt;/pre&gt;
+&lt;p&gt;In order to work the tool requires the &lt;tt class="docutils literal"&gt;appimagetool&lt;/tt&gt; AppImage as well as &lt;tt class="docutils literal"&gt;imagemagick&lt;/tt&gt; to be installed on the system. The entire tool, in order to be portable, is a simple shell&amp;nbsp;script.&lt;/p&gt;
+&lt;p&gt;Here is an even more complex example where we create a universal binary for &lt;tt class="docutils literal"&gt;ripgrep&lt;/tt&gt; a popular alternative for&amp;nbsp;grep:&lt;/p&gt;
+&lt;pre class="literal-block"&gt;
+docker run -dit --name=ripgrep ubuntu bash
+docker exec -i ripgrep bash &amp;lt;&amp;lt;'EOF'
+  apt-get update
+  apt-get install -y ripgrep
+EOF
+docker2appimage -x rg ripgrep
+&lt;/pre&gt;
+&lt;p&gt;Most Docker images are server side software (e.g. nginx), &lt;span class="caps"&gt;OS&lt;/span&gt; containers (e.g. Alpine) and programming frameworks. Naturally &lt;tt class="docutils literal"&gt;docker2appimage&lt;/tt&gt; will fit well to create a &lt;span class="caps"&gt;CLI&lt;/span&gt;-only AppImage although it is possible to create &lt;span class="caps"&gt;GUI&lt;/span&gt; based AppImages as&amp;nbsp;well.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="section" id="shortcomings-and-next-steps"&gt;
+&lt;h2&gt;Shortcomings and next&amp;nbsp;steps&lt;/h2&gt;
+&lt;p&gt;There are some limitations of course. Many Docker images&amp;#8217; default commands are shells like &lt;tt class="docutils literal"&gt;bash&lt;/tt&gt;, &lt;tt class="docutils literal"&gt;sh&lt;/tt&gt;, … one might even include Python as a type of shell. AppImage works by using environment variables and Fuse to create a pseudo virtual environment; this virtual environment is then used to launch commands. As a result, handling shell commands is tricky and right now is not&amp;nbsp;supported.&lt;/p&gt;
+&lt;p&gt;The project is still under development to support many applications and Linux distributions. If you have some time and are curious do not hesitate to test the tool and report any bugs you&amp;nbsp;see.&lt;/p&gt;
+&lt;/div&gt;
+</content><category term="Linux, packaging, AppImage, Docker"/></entry></feed>

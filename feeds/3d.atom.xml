@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Michal Parusinski - 3D</title><link href="https://michal.parusinski.me/" rel="alternate"/><link href="https://michal.parusinski.me/feeds/3d.atom.xml" rel="self"/><id>https://michal.parusinski.me/</id><updated>2026-11-10T15:01:00+01:00</updated><subtitle>
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+</subtitle><entry><title>A Kennel in Blender</title><link href="https://michal.parusinski.me/a-kennel-in-blender.html" rel="alternate"/><published>2026-10-02T17:05:00+02:00</published><updated>2026-11-10T15:01:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2026-10-02:/a-kennel-in-blender.html</id><summary type="html">&lt;p&gt;A detailed record of my work learning Blender and building a virtual textured&amp;nbsp;Kennel&lt;/p&gt;</summary><content type="html">&lt;p&gt;About a year ago I started experimenting with all kinds of graphical stuff. From simply learning how to draw with pencils of varying hardness, to figuring out how to use digital tools like Krita or Inkscape. Recently I decided to give Blender a three-dimensional&amp;nbsp;try.&lt;/p&gt;
+&lt;h2 id="project"&gt;Project&lt;a class="headerlink" href="#project" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;I find that the best way to learn a tool is to try a simple project. For me, in honour of my Shetland sheepdog, I chose to create a virtual kennel. In my opinion it is the perfect beginner’s task. It is more complex than a cube/cylinder variant but the geometry stays straightforward. Not every face is parallel; there are multiple objects and extrusions to be done,&amp;nbsp;…&lt;/p&gt;
+&lt;h2 id="creating-the-objects"&gt;Creating the objects&lt;a class="headerlink" href="#creating-the-objects" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The first step was to turn the starting cube into a house-shaped object using basic editing tools including the loop cut&amp;nbsp;tool.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct" src="/images/kennel-1-object.webm"&gt;
+    Your browser does not support the video tag — &lt;a href="/images/kennel-1-object.webm"&gt;download the clip&lt;/a&gt;.
+  &lt;/video&gt;
+  &lt;figcaption&gt;Blender object showing a bulky house-like construct&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;So far it is just a big bulky block; the desired kennel needs an opening. To create an opening, I created additional objects (one cylinder and one elongated cube) which I then used to extrude the original object using a boolean modifier. Basically I cut a hole. Finally I added a second object to be the roof, which I placed on the first object using&amp;nbsp;snapping.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct with an extruded hole" src="/images/kennel-4-roof.webm"&gt;
+    Your browser does not support the video tag — &lt;a href="/images/kennel-4-roof.webm"&gt;download the clip&lt;/a&gt;.
+  &lt;/video&gt;
+  &lt;figcaption&gt;Blender object showing a bulky house-like construct with an extruded hole&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h2 id="adding-textures"&gt;Adding textures&lt;a class="headerlink" href="#adding-textures" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The next step is to add textures to the two objects. I chose to make the base wooden and use red roof tiles for the roof. I downloaded the assets from &lt;a href="https://ambientcg.com/"&gt;https://ambientcg.com/&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Applying textures is quite straightforward. It is mostly dragging and dropping texture files into Blender and connecting the different boxes appropriately. It is almost as simple as putting the red wire into the red socket, blue wire into the blue socket, once you understand the purpose of various&amp;nbsp;files.&lt;/p&gt;
+&lt;p&gt;Applying a texture is not just mapping an image to a 3D structure. There are other files like normal mapping which will fake bumps and dents in the lighting without adding details to the&amp;nbsp;object.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="View of Blender's texture mapping" src="images/kennel-3-texture.webp" /&gt;&lt;/p&gt;
+&lt;p&gt;Texture mapping doesn’t always work on the first try. The roof, for instance, was&amp;nbsp;stretched.&lt;/p&gt;
+&lt;h3 id="fixing-textures-through-uv-unwrapping"&gt;Fixing textures through &lt;span class="caps"&gt;UV&lt;/span&gt; unwrapping&lt;a class="headerlink" href="#fixing-textures-through-uv-unwrapping" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;The roof looks just wrong. That is because when mapping the texture to the roof, the right side has a large chunk of the image but the left gets a small chunk which ends up being&amp;nbsp;stretched.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct with an extruded hole, and stretched texture applied" src="/images/kennel-5-texture-problem.webm"&gt;
+    Your browser does not support the video tag — &lt;a href="/images/kennel-5-texture-problem.webm"&gt;download the clip&lt;/a&gt;.
+  &lt;/video&gt;
+  &lt;figcaption&gt;Blender object showing a bulky house-like construct with an extruded hole, and stretched texture applied&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;The reason for that is how texture is mapped onto the object. This process is called &lt;span class="caps"&gt;UV&lt;/span&gt; unwrapping. To fix the unwrapping, I identified the face that was squashed and stretched it&amp;nbsp;out.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;video controls style="width: 100%; height: auto;" aria-label="Highlighting the UV unwrapping process for texture" src="/images/kennel-6-fixing-uv-unwrapping.webm"&gt;
+    Your browser does not support the video tag — &lt;a href="/images/kennel-6-fixing-uv-unwrapping.webm"&gt;download the clip&lt;/a&gt;.
+  &lt;/video&gt;
+  &lt;figcaption&gt;Highlighting the &lt;span class="caps"&gt;UV&lt;/span&gt; unwrapping process for texture&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;Finally, this fixes the unwrapping and how the texture&amp;nbsp;looks.&lt;/p&gt;
+&lt;figure&gt;
+  &lt;video controls style="width: 100%; height: auto;" aria-label="Blender object showing a bulky house-like construct with an extruded hole, and texture applied well" src="/images/kennel-7-uv-unwrapped.webm"&gt;
+    Your browser does not support the video tag — &lt;a href="/images/kennel-7-uv-unwrapped.webm"&gt;download the clip&lt;/a&gt;.
+  &lt;/video&gt;
+  &lt;figcaption&gt;Blender object showing a bulky house-like construct with an extruded hole, and texture applied well&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h2 id="publishing-to-the-web"&gt;Publishing to the web&lt;a class="headerlink" href="#publishing-to-the-web" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;To export my asset, I decided to create a &lt;span class="caps"&gt;GLB&lt;/span&gt; file to then incorporate it into a web-friendly tool. The challenge here is to avoid huge web-unfriendly files. To achieve this, I used compression (in my case Draco compression) and updated my textures to 1K formats instead of 4K. On more complex models, there is more to do (see &lt;a href="https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html"&gt;https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html&lt;/a&gt;). Here is the&amp;nbsp;result:&lt;/p&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"&gt;&lt;/script&gt;
+
+&lt;p&gt;&lt;model-viewer src="/images/kennel2-web.glb" alt="Web 3D viewer for Blender kennel model" camera-controls auto-rotate style="width: 100%; height: 350px;"&gt;&lt;/model-viewer&gt;&lt;/p&gt;</content><category term="3D"/><category term="3D"/><category term="art"/><category term="blender"/><category term="technology"/></entry></feed>

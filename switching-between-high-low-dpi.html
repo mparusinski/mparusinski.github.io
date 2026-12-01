@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/stylesheet/style.min.css">
+
+
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+          href="https://michal.parusinski.me/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/solid.css">
+
+
+  <link rel="icon" href="http://127.0.1:8000/images/favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="http://127.0.1:8000/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="http://127.0.1:8000/images/favicon.ico" type="image/x-icon">
+
+  <!-- Chrome, Firefox OS and Opera -->
+  <meta name="theme-color" content="#333333">
+  <!-- Windows Phone -->
+  <meta name="msapplication-navbutton-color" content="#333333">
+  <!-- iOS Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Microsoft EDGE -->
+  <meta name="msapplication-TileColor" content="#333333">
+
+  <link href="https://michal.parusinski.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Michal Parusinski Atom">
+
+  <link href="https://michal.parusinski.me/feeds/all.rss.xml" type="application/rss+xml" rel="alternate" title="Michal Parusinski RSS">
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Michal Parusinski" />
+<meta name="description" content="I have created scripts to help automatically switch between low DPI and high DPI settings in XMonad which comes in handy on a high DPI laptop that may be connected to low DPI monitors" />
+<meta name="keywords" content="xmonad, highdpi, lowdpi, linux, technology">
+
+
+  <meta property="og:site_name" content="Michal Parusinski"/>
+  <meta property="og:title" content="Switching between High DPI and Low DPI in XMonad"/>
+  <meta property="og:description" content="I have created scripts to help automatically switch between low DPI and high DPI settings in XMonad which comes in handy on a high DPI laptop that may be connected to low DPI monitors"/>
+  <meta property="og:locale" content="en_IE"/>
+  <meta property="og:url" content="https://michal.parusinski.me/switching-between-high-low-dpi.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2025-03-05 12:00:00+01:00"/>
+  <meta property="article:modified_time" content="2026-10-14 13:16:00+02:00"/>
+  <meta property="article:author" content="https://michal.parusinski.me/author/michal-parusinski.html">
+  <meta property="article:section" content="xmonad"/>
+  <meta property="article:tag" content="xmonad"/>
+  <meta property="article:tag" content="highdpi"/>
+  <meta property="article:tag" content="lowdpi"/>
+  <meta property="article:tag" content="linux"/>
+  <meta property="article:tag" content="technology"/>
+  <meta property="og:image" content="http://127.0.1:8000/images/profile.jpg">
+
+  <title>Michal Parusinski &ndash; Switching between High DPI and Low DPI in XMonad</title>
+
+
+</head>
+<body class="light-theme">
+
+<aside>
+  <div>
+    <a href="https://michal.parusinski.me/">
+      <img src="http://127.0.1:8000/images/profile.jpg" alt="Michal Parusinski" title="Michal Parusinski">
+    </a>
+
+    <h1>
+      <a href="https://michal.parusinski.me/">Michal Parusinski</a>
+    </h1>
+
+    <p>
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+</p>
+
+
+    <nav>
+      <ul class="list">
+
+
+            <li>
+              <a target="_self"
+                 href="https://michal.parusinski.me/pages/about.html#about">
+                About&nbsp;Me
+              </a>
+            </li>
+
+      </ul>
+    </nav>
+
+    <ul class="social">
+      <li>
+        <a class="sc-envelope"
+rel="me"           href="mailto:michal@parusinski.me"
+           target="_blank">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="https://www.linkedin.com/in/michalparusinski/"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-github"
+           href="https://github.com/mparusinski"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-rss"
+           href="/feeds/all.atom.xml"
+           target="_blank">
+          <i class="fa-solid fa-rss"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-mastodon"
+rel="me"           href="https://mastodon.art/@mparus"
+           target="_blank">
+          <i class="fa-brands fa-mastodon"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-instagram"
+           href="https://www.instagram.com/michalparusinski/"
+           target="_blank">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+<nav>
+  <a href="https://michal.parusinski.me/">Home</a>
+
+  <a href="/archives.html">Archives</a>
+  <a href="/categories.html">Categories</a>
+  <a href="/tags.html">Tags</a>
+
+  <a href="https://michal.parusinski.me/feeds/all.atom.xml">Atom</a>
+
+  <a href="https://michal.parusinski.me/feeds/all.rss.xml">RSS</a>
+</nav>
+
+<article class="single">
+  <header>
+      
+    <h1 id="switching-between-high-low-dpi">Switching between High <span class="caps">DPI</span> and Low <span class="caps">DPI</span> in&nbsp;XMonad</h1>
+    <p>
+      Posted on Wed 05 March 2025 in <a href="https://michal.parusinski.me/category/xmonad.html">xmonad</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <h1 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h1>
+<p>I enjoy using a tiling window manager on Linux. However it is hard to get it to work with my multiple monitor&nbsp;requirements.</p>
+<p>My situation can be described as follows: 1. I have multiple monitors, not all of them have the same <span class="caps">DPI</span>. 2. Not all of them are connected at the same time as I use a laptop. Sometimes I have no monitors, sometimes three. And I like to plug them while the session is open. 3. Whenever possible I would like to have the highest <span class="caps">DPI</span> setting&nbsp;possible.</p>
+<p><span class="caps">DPI</span> means dots per inch and loosely speaking refers to resolution. High <span class="caps">DPI</span> monitors have such a high resolution they require bigger fonts and&nbsp;upscaling.</p>
+<p>In general on Linux, Wayland based window managers and desktop environments, like <span class="caps">GNOME</span> or Hyprland handle high <span class="caps">DPI</span> settings the best. They support fractional scaling (for when monitors are halfway between low and high <span class="caps">DPI</span>). They work nicely with mixed setups as described&nbsp;above.</p>
+<p>However I am not yet satisfied with either <span class="caps">GNOME</span> (which isn’t a dynamic tiling window manager), or Hyprland (which seems to have a static approach to multiple monitors). And I haven’t tried Sway yet. In the future I plan to revisit Sway and Hyprland but in the meantime I wanted to get XMonad to work well because I like how XMonad handles multiple&nbsp;monitors.</p>
+<h1 id="finding-out-current-dpi">Finding out current <span class="caps">DPI</span><a class="headerlink" href="#finding-out-current-dpi" title="Permanent link">&para;</a></h1>
+<p>I wrote a simple script&nbsp;using <code>xdpyinfo</code> to fetch information about the current <span class="caps">DPI</span>:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+xdpyinfo<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>dots<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-s<span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="w"> </span><span class="s1">' '</span><span class="w"> </span>-f<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="w"> </span><span class="s1">'x'</span><span class="w"> </span>-f<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+
+<p>This will return a number giving the current <span class="caps">DPI</span> setting. The purpose of this script is to allow XMonad to tell the <span class="caps">DPI</span> setting and adapt accordingly. In my case I use it to tell which XMobar config to load (either a low <span class="caps">DPI</span> setting or a high <span class="caps">DPI</span>&nbsp;setting).</p>
+<h1 id="creating-configs-for-each-dpi-setting">Creating configs for each <span class="caps">DPI</span> setting<a class="headerlink" href="#creating-configs-for-each-dpi-setting" title="Permanent link">&para;</a></h1>
+<p>The main trick I use for multiple <span class="caps">DPI</span> settings is having multiple config files for each <span class="caps">DPI</span> config. The files I differentiate are:&nbsp;* <code>.xsession</code> files for loading Xft settings&nbsp;* <code>xmobarrc</code> files for the XMobar status bar (with different <span class="caps">DPI</span>&nbsp;settings)</p>
+<p>So for instance here are the two x session&nbsp;files</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Low <span class="caps">DPI</span></th>
+<th>High <span class="caps">DPI</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X Session file</td>
+<td><code>Xft.dpi: 96 Xft.autohint: 0 Xft.lcdfilter: lcddefault Xft.hintstyle: hintfull Xft.hinting: 1 Xft.antialias: 1 Xft.rgba: rgb</code></td>
+<td><code>Xft.dpi: 192 Xft.autohint: 0 Xft.lcdfilter: lcddefault Xft.hintstyle: hintfull Xft.hinting: 1 Xft.antialias: 1 Xft.rgba: rgb</code></td>
+</tr>
+<tr>
+<td>XMobar config</td>
+<td><code>Config { overrideRedirect = False , font = "Fira Code 12" , additionalFonts = [ "Font Awesome 6 Free Solid 12" , "Font Awesome 6 Brands 12" ] , bgColor = "#2E383C" , fgColor = "#D3C6AA" , dpi = 96 , position = TopH 30 , commands = [ Run Cpu [ "-L", "5" , "-H", "50" , "--high", "red" , "--low", "green" ] 10 , Run Battery [ "--template", ": % - " , "--" , "-O", "AC" , "-o", "Bat" , "--high", "green" , "--low", "red" ] 10 , Run Memory ["--template", "Mem: %"] 10 , Run Date "%a %Y-%m-%d %H:%M" "date" 10 , Run XMonadLog ] , sepChar = "%" , alignSep = "}{" , template = "%XMonadLog% }{ %battery% \| %cpu% \| %memory% \| %date% " }</code></td>
+<td><code>Config { overrideRedirect = False , font = "Fira Code 12" , additionalFonts = [ "Font Awesome 6 Free Solid 12" , "Font Awesome 6 Brands 12" ] , bgColor = "#2E383C" , fgColor = "#D3C6AA" , dpi = 192 , position = TopH 60 , commands = [ Run Cpu [ "-L", "5" , "-H", "50" , "--high", "red" , "--low", "green" ] 10 , Run Battery [ "--template", ": % - " , "--" , "-O", "AC" , "-o", "Bat" , "--high", "green" , "--low", "red" ] 10 , Run Memory ["--template", "Mem: %"] 10 , Run Date "%a %Y-%m-%d %H:%M" "date" 10 , Run XMonadLog ] , sepChar = "%" , alignSep = "}{" , template = "%XMonadLog% }{ %battery% \| %cpu% \| %memory% \| %date% " }</code></td>
+</tr>
+</tbody>
+</table>
+<p>The main notable thing is that the font <span class="caps">DPI</span> changes in both cases. The rest is not important in this&nbsp;context.</p>
+<h1 id="toggling-between-dpi-settings">Toggling between <span class="caps">DPI</span> settings<a class="headerlink" href="#toggling-between-dpi-settings" title="Permanent link">&para;</a></h1>
+<p>To switch between the two <span class="caps">DPI</span> settings, a second script is created&nbsp;:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+
+<span class="nv">DPI</span><span class="o">=</span><span class="k">$(</span>~/.local/bin/what-dpi.sh<span class="k">)</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$DPI</span><span class="s2">"</span><span class="w"> </span>-eq<span class="w"> </span><span class="s2">"192"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Switching to low DPI (96)"</span>
+<span class="w">    </span>xrdb<span class="w"> </span>-merge<span class="w"> </span>~/.config/xsession/xsession.lowdpi
+<span class="w">    </span>xrandr<span class="w"> </span>-s<span class="w"> </span>1920x1080
+<span class="k">else</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Switching to high DPI (192)"</span>
+<span class="w">    </span>xrdb<span class="w"> </span>-merge<span class="w"> </span>~/.config/xsession/xsession.hidpi
+<span class="w">    </span>xrandr<span class="w"> </span>-s<span class="w"> </span>3840x2160
+<span class="k">fi</span>
+</code></pre></div>
+
+<p>This script picks up the current <span class="caps">DPI</span> setting and applies the new setting matching the opposite <span class="caps">DPI</span> setting. It does two things : 1. Change the Xft settings for fonts 2. Change the screen&nbsp;resolution</p>
+<h1 id="incorporating-in-xmonad">Incorporating in XMonad<a class="headerlink" href="#incorporating-in-xmonad" title="Permanent link">&para;</a></h1>
+<p>Now we incorporate the logic into XMonad. First I define a data type (to follow good programming&nbsp;practices)</p>
+<div class="highlight"><pre><span></span><code>data DPI = HiDPI | LowDPI
+</code></pre></div>
+
+<p>I create a status bar hook that takes a <span class="caps">DPI</span> as an input (and monitor number) and creates the appropriate instances of&nbsp;XMobar:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">XMonad.Hooks.StatusBar</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">XMonad.Hooks.StatusBar.PP</span>
+
+<span class="n">mySB</span> <span class="n">num</span> <span class="n">dpi</span> <span class="o">=</span> <span class="n">statusBarProp</span> <span class="p">(</span> <span class="s2">"xmobar -x "</span> <span class="o">++</span> <span class="n">show</span> <span class="n">num</span> <span class="o">++</span> <span class="n">dpiConf</span> <span class="n">dpi</span><span class="p">)</span> <span class="p">(</span><span class="n">pure</span> <span class="n">myXmobarPP</span><span class="p">)</span>
+  <span class="n">where</span> <span class="n">dpiConf</span> <span class="n">LowDPI</span> <span class="o">=</span> <span class="s2">" ~/.config/xmobar/xmobarrc.lowdpi"</span>
+        <span class="n">dpiConf</span> <span class="n">HiDPI</span>  <span class="o">=</span> <span class="s2">" ~/.config/xmobar/xmobarrc.hidpi"</span>
+
+<span class="n">myXmobarPP</span> <span class="p">::</span> <span class="n">PP</span>
+<span class="n">myXmobarPP</span> <span class="o">=</span> <span class="k">def</span>
+<span class="w">  </span><span class="p">{</span> <span class="n">ppSep</span>             <span class="o">=</span> <span class="s2">" | "</span>
+  <span class="p">,</span> <span class="n">ppCurrent</span>         <span class="o">=</span> <span class="n">xmobarColor</span> <span class="s2">"#7FBBB3"</span> <span class="s2">""</span> <span class="o">.</span> <span class="n">wrap</span> <span class="s2">"["</span> <span class="s2">"]"</span>
+  <span class="p">,</span> <span class="n">ppVisible</span>         <span class="o">=</span> <span class="n">xmobarColor</span> <span class="s2">"#A7C080"</span> <span class="s2">""</span> <span class="o">.</span> <span class="n">wrap</span> <span class="s2">"["</span> <span class="s2">"]"</span>
+  <span class="p">,</span> <span class="n">ppHidden</span>          <span class="o">=</span> <span class="n">xmobarColor</span> <span class="s2">"#E67E80"</span> <span class="s2">""</span> <span class="o">.</span> <span class="n">wrap</span> <span class="s2">"("</span> <span class="s2">")"</span>
+  <span class="p">,</span> <span class="n">ppHiddenNoWindows</span> <span class="o">=</span> <span class="n">xmobarColor</span> <span class="s2">"#D3C6AA"</span> <span class="s2">""</span> <span class="o">.</span> <span class="n">wrap</span> <span class="s2">" "</span> <span class="s2">" "</span>
+  <span class="p">,</span> <span class="n">ppTitle</span>           <span class="o">=</span> <span class="n">xmobarColor</span> <span class="s2">"#D3C6AA"</span> <span class="s2">""</span> <span class="o">.</span> <span class="n">shorten</span> <span class="mi">60</span>
+  <span class="p">,</span> <span class="n">ppTitleSanitize</span>   <span class="o">=</span> <span class="n">xmobarStrip</span>
+  <span class="p">}</span>
+</code></pre></div>
+
+<p>I then hook this into the main&nbsp;script</p>
+<div class="highlight"><pre><span></span><code><span class="n">fetchDPI</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">IO</span><span class="w"> </span><span class="n">DPI</span>
+<span class="n">fetchDPI</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">do</span>
+<span class="nf">  </span><span class="p">(</span>_<span class="p">,</span><span class="w"> </span><span class="n">maybeOutH</span><span class="p">,</span><span class="w"> </span>_<span class="p">,</span><span class="w"> </span>_<span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">createProcess</span><span class="w"> </span><span class="n">shellCmd</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std_out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CreatePipe</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nf">maybe </span><span class="p">(</span><span class="kr">return</span><span class="w"> </span><span class="n">LowDPI</span><span class="p">)</span><span class="w"> </span><span class="n">processOut</span><span class="w"> </span><span class="n">maybeOutH</span>
+<span class="w">  </span><span class="n">where</span><span class="w"> </span><span class="n">shellCmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">shell</span><span class="w"> </span><span class="s">"~/.local/bin/what-dpi.sh"</span>
+<span class="w">        </span><span class="n">processOut</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">Handle</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">IO</span><span class="w"> </span><span class="n">DPI</span>
+<span class="w">        </span><span class="n">processOut</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">do</span>
+<span class="w">          </span><span class="n">output</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">hGetLine</span><span class="w"> </span><span class="n">h</span>
+<span class="w">          </span><span class="n">let</span><span class="w"> </span><span class="n">currDpi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readMaybe</span><span class="w"> </span><span class="n">output</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">Maybe</span><span class="w"> </span><span class="n">Int</span>
+<span class="w">          </span><span class="kr">return</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="n">maybe</span><span class="w"> </span><span class="n">HiDPI</span><span class="w"> </span><span class="n">intToDPIEnum</span><span class="w"> </span><span class="n">currDpi</span>
+<span class="w">          </span><span class="n">where</span><span class="w"> </span><span class="n">intToDPIEnum</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">192</span><span class="w"> </span><span class="n">then</span><span class="w"> </span><span class="n">HiDPI</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="n">LowDPI</span>
+
+<span class="n">main</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="nf">IO </span><span class="p">()</span>
+<span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">do</span>
+<span class="w">  </span><span class="n">dpi</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">fetchDPI</span>
+<span class="w">  </span><span class="n">xmonadMain</span><span class="w"> </span><span class="n">dpi</span>
+<span class="w">  </span><span class="n">where</span><span class="w"> </span><span class="n">xmonadMain</span><span class="w"> </span><span class="n">dpi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xmonad</span>
+<span class="w">                       </span><span class="n">.</span><span class="w"> </span><span class="n">ewmhFullscreen</span>
+<span class="w">                       </span><span class="n">.</span><span class="w"> </span><span class="n">ewmh</span>
+<span class="w">                       </span><span class="n">.</span><span class="w"> </span><span class="nf">withEasySB </span><span class="p">(</span><span class="n">mySB</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="n">dpi</span><span class="p">)</span><span class="w"> </span><span class="n">toggleStrutsKey</span>
+<span class="w">                       </span><span class="n">.</span><span class="w"> </span><span class="nf">withEasySB </span><span class="p">(</span><span class="n">mySB</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="n">dpi</span><span class="p">)</span><span class="w"> </span><span class="n">toggleStrutsKey</span>
+<span class="w">                       </span><span class="o">$</span><span class="w"> </span><span class="n">myConfig</span><span class="w"> </span><span class="n">dpi</span>
+<span class="w">                       </span><span class="n">where</span><span class="w"> </span><span class="n">toggleStrutsKey</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">XConfig</span><span class="w"> </span><span class="n">Layout</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">KeyMask</span><span class="p">,</span><span class="w"> </span><span class="n">KeySym</span><span class="p">)</span>
+<span class="w">                             </span><span class="n">toggleStrutsKey</span><span class="w"> </span><span class="n">XConfig</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">modMask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">myModMask</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">myModMask</span><span class="p">,</span><span class="w"> </span><span class="n">xK_b</span><span class="p">)</span>
+</code></pre></div>
+
+<p>So let’s explain what happens : 1. When XMonad launches it fetches the current <span class="caps">DPI</span> from&nbsp;the <code>what-dpi.sh</code> script. This part is done&nbsp;in <code>fetchDPI</code> and it is basically a lot of boilerplate code to start a process and return the <span class="caps">DPI</span> setting with lots of error off ramps to default to a low <span class="caps">DPI</span> setting (in exotic cases it is safer to assume low <span class="caps">DPI</span>) 2. Launch the status bar using withEasySB multiple times as we may have multiple monitors with the appropriate <span class="caps">DPI</span>&nbsp;setting.</p>
+<p>Now this allows XMonad upon start to adapt but not when monitors are plugged in or plugged out. For this I create a keyboard shortcut as&nbsp;follows</p>
+<div class="highlight"><pre><span></span><code><span class="nv">myKeys</span><span class="w">     </span><span class="o">=</span>
+<span class="w">  </span>[<span class="w"> </span><span class="ss">(</span><span class="s2">"M-v"</span>,<span class="w">                     </span><span class="nv">toggleSmartSpacing</span><span class="ss">)</span>
+<span class="w">  </span>,<span class="w"> </span><span class="ss">(</span><span class="s2">"&lt;XF86MonBrightnessUp&gt;"</span>,<span class="w">   </span><span class="nv">spawn</span><span class="w"> </span><span class="s2">"brightnessctl s +10%"</span><span class="ss">)</span>
+<span class="w">  </span>,<span class="w"> </span><span class="ss">(</span><span class="s2">"&lt;XF86MonBrightnessDown&gt;"</span>,<span class="w"> </span><span class="nv">spawn</span><span class="w"> </span><span class="s2">"brightnessctl s 10-%"</span><span class="ss">)</span>
+<span class="w">  </span>,<span class="w"> </span><span class="ss">(</span><span class="s2">"&lt;XF86AudioRaiseVolume&gt;"</span>,<span class="w">  </span><span class="nv">raiseVolume</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="ss">())</span>
+<span class="w">  </span>,<span class="w"> </span><span class="ss">(</span><span class="s2">"&lt;XF86AudioLowerVolume&gt;"</span>,<span class="w">  </span><span class="nv">lowerVolume</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="ss">())</span>
+<span class="w">  </span>,<span class="w"> </span><span class="ss">(</span><span class="s2">"&lt;XF86AudioMute&gt;"</span>,<span class="w">         </span><span class="nv">toggleMute</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="ss">())</span>
+<span class="w">  </span>,<span class="w"> </span><span class="ss">(</span><span class="s2">"C-&lt;Print&gt;"</span>,<span class="w">               </span><span class="nv">spawn</span><span class="w"> </span><span class="s2">"scrot -s"</span><span class="ss">)</span>
+<span class="w">  </span>,<span class="w"> </span><span class="ss">(</span><span class="s2">"C-'"</span>,<span class="w">                     </span><span class="nv">spawn</span><span class="w"> </span><span class="s2">"~/.local/bin/switch-dpi.sh; killall xmobar; xmonad --restart"</span><span class="ss">)</span>
+<span class="w">  </span>]
+</code></pre></div>
+
+<p>Here I add a keyboard shortcut Control-’ to request a <span class="caps">DPI</span> switch, kill XMobar and restart&nbsp;XMonad.</p>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="https://michal.parusinski.me/tag/xmonad.html">xmonad</a>
+      <a href="https://michal.parusinski.me/tag/highdpi.html">highdpi</a>
+      <a href="https://michal.parusinski.me/tag/lowdpi.html">lowdpi</a>
+      <a href="https://michal.parusinski.me/tag/linux.html">linux</a>
+      <a href="https://michal.parusinski.me/tag/technology.html">technology</a>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>
+  &copy; 2026  - This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/deed.en_US" target="_blank">Creative Commons Attribution-ShareAlike</a>
+</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a> using <a href="http://bit.ly/flex-pelican" target="_blank">Flex</a> theme
+</p><p>
+  <a rel="license"
+     href="http://creativecommons.org/licenses/by-sa/4.0/"
+     target="_blank">
+    <img alt="Creative Commons License"
+         title="Creative Commons License"
+         style="border-width:0"
+           src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png"
+         width="80"
+         height="15"/>
+  </a>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Michal Parusinski ",
+  "url" : "https://michal.parusinski.me",
+  "image": "http://127.0.1:8000/images/profile.jpg",
+  "description": "Personal Blog"
+}
+</script>
+</body>
+</html>

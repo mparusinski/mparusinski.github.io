@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/stylesheet/style.min.css">
+
+
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+          href="https://michal.parusinski.me/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://michal.parusinski.me/theme/font-awesome/css/solid.css">
+
+
+  <link rel="icon" href="http://127.0.1:8000/images/favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="http://127.0.1:8000/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="http://127.0.1:8000/images/favicon.ico" type="image/x-icon">
+
+  <!-- Chrome, Firefox OS and Opera -->
+  <meta name="theme-color" content="#333333">
+  <!-- Windows Phone -->
+  <meta name="msapplication-navbutton-color" content="#333333">
+  <!-- iOS Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Microsoft EDGE -->
+  <meta name="msapplication-TileColor" content="#333333">
+
+  <link href="https://michal.parusinski.me/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Michal Parusinski Atom">
+
+  <link href="https://michal.parusinski.me/feeds/all.rss.xml" type="application/rss+xml" rel="alternate" title="Michal Parusinski RSS">
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Michal Parusinski" />
+<meta name="description" content="In Linux, packages are the conventional way to distribute software. These packages are usually made of executable files, scripts and various other files. Examples include RPMs and Deb archives. While very useful, these packaging formats have a downside: they are distribution specific. Even if two distributions use the same packaging …" />
+<meta name="keywords" content="">
+
+
+  <meta property="og:site_name" content="Michal Parusinski"/>
+  <meta property="og:title" content="Converting docker containers into AppImages"/>
+  <meta property="og:description" content="In Linux, packages are the conventional way to distribute software. These packages are usually made of executable files, scripts and various other files. Examples include RPMs and Deb archives. While very useful, these packaging formats have a downside: they are distribution specific. Even if two distributions use the same packaging …"/>
+  <meta property="og:locale" content="en_IE"/>
+  <meta property="og:url" content="https://michal.parusinski.me/converting-docker-containers-into-appimages.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2022-09-03 16:00:00+02:00"/>
+  <meta property="article:modified_time" content="2026-11-10 10:43:00+01:00"/>
+  <meta property="article:author" content="https://michal.parusinski.me/author/michal-parusinski.html">
+  <meta property="article:section" content="Linux, packaging, AppImage, Docker"/>
+  <meta property="og:image" content="http://127.0.1:8000/images/profile.jpg">
+
+  <title>Michal Parusinski &ndash; Converting docker containers into AppImages</title>
+
+
+</head>
+<body class="light-theme">
+
+<aside>
+  <div>
+    <a href="https://michal.parusinski.me/">
+      <img src="http://127.0.1:8000/images/profile.jpg" alt="Michal Parusinski" title="Michal Parusinski">
+    </a>
+
+    <h1>
+      <a href="https://michal.parusinski.me/">Michal Parusinski</a>
+    </h1>
+
+    <p>
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+</p>
+
+
+    <nav>
+      <ul class="list">
+
+
+            <li>
+              <a target="_self"
+                 href="https://michal.parusinski.me/pages/about.html#about">
+                About&nbsp;Me
+              </a>
+            </li>
+
+      </ul>
+    </nav>
+
+    <ul class="social">
+      <li>
+        <a class="sc-envelope"
+rel="me"           href="mailto:michal@parusinski.me"
+           target="_blank">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-linkedin"
+           href="https://www.linkedin.com/in/michalparusinski/"
+           target="_blank">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-github"
+           href="https://github.com/mparusinski"
+           target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-rss"
+           href="/feeds/all.atom.xml"
+           target="_blank">
+          <i class="fa-solid fa-rss"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-mastodon"
+rel="me"           href="https://mastodon.art/@mparus"
+           target="_blank">
+          <i class="fa-brands fa-mastodon"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-instagram"
+           href="https://www.instagram.com/michalparusinski/"
+           target="_blank">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+<nav>
+  <a href="https://michal.parusinski.me/">Home</a>
+
+  <a href="/archives.html">Archives</a>
+  <a href="/categories.html">Categories</a>
+  <a href="/tags.html">Tags</a>
+
+  <a href="https://michal.parusinski.me/feeds/all.atom.xml">Atom</a>
+
+  <a href="https://michal.parusinski.me/feeds/all.rss.xml">RSS</a>
+</nav>
+
+<article class="single">
+  <header>
+      
+    <h1 id="converting-docker-containers-into-appimages">Converting docker containers into&nbsp;AppImages</h1>
+    <p>
+      Posted on Sat 03 September 2022 in <a href="https://michal.parusinski.me/category/linux-packaging-appimage-docker.html">Linux, packaging, AppImage, Docker</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>In Linux, packages are the conventional way to distribute software. These packages are usually made of executable files, scripts and various other files. Examples include RPMs and Deb archives. While very useful, these packaging formats have a downside: they are distribution specific. Even if two distributions use the same packaging format, for instance Ubuntu and Debian, they are not compatible. Even further, packages may not be compatible between two different releases of the same Linux distribution, for instance Debian stable and Debian unstable. Consequently software, on Linux, needs to be built for every combination of Linux distribution / releases out&nbsp;there.</p>
+<p>For simple open source software, like terminal applications, this isn’t usually a big issue, as volunteers can usually take the code and release it for the distribution of their choice making small adjustments to the code (at least in principle). For more complicated software and proprietary software this is trickier. However there is a solution to this problem: open source developers have created various universal packaging formats. The main ones are Flatpak, Snaps and AppImage. But there are many others, technically Docker is also a means to distribute software. One can also count Steam distributables, if you think about it. And even Nix packages are in some way distribution agnostic as you can install Nix on many Linux&nbsp;distributions.</p>
+<p>I personally think AppImage lacks a little bit of love. It does not offer as many features as Flatpak or Snaps, which handle sand-boxing, software distribution, and sharing frameworks, but it is very simple and easy to grasp. AppImages are already fairly popular amongst Qt applications, Electron applications, and even some games like OpenRA. However there are few tools to create AppImages. So I decided to create another tool, which creates AppImages from Docker containers. Furthermore, there is plenty of documentation on creating Docker images and the collection of publicly available Docker images is very large. The tool’s name is docker2appimage, available on GitHub at <a class="reference external" href="https://github.com/mparusinski/docker2appimage">https://github.com/mparusinski/docker2appimage</a>.</p>
+<div class="section" id="using-docker2appimage">
+<h2>Using <tt class="docutils literal">docker2appimage</tt></h2>
+<p>If you have a container called <tt class="docutils literal">relaxed_beaver</tt>, to create an AppImage from this container, triggering the default command, you&nbsp;run.</p>
+<pre class="literal-block">
+docker2appimage relaxed_beaver
+</pre>
+<p>You can perform more complex tasks like requesting <tt class="docutils literal">docker2appimage</tt> to create an AppImage named <tt class="docutils literal"><span class="pre">alpine-ls</span></tt> from the Alpine Docker image that calls <tt class="docutils literal">ls</tt></p>
+<pre class="literal-block">
+docker2appimage -x ls --name alpine-ls -i alpine
+</pre>
+<p>In order to work the tool requires the <tt class="docutils literal">appimagetool</tt> AppImage as well as <tt class="docutils literal">imagemagick</tt> to be installed on the system. The entire tool, in order to be portable, is a simple shell&nbsp;script.</p>
+<p>Here is an even more complex example where we create a universal binary for <tt class="docutils literal">ripgrep</tt> a popular alternative for&nbsp;grep:</p>
+<pre class="literal-block">
+docker run -dit --name=ripgrep ubuntu bash
+docker exec -i ripgrep bash &lt;&lt;'EOF'
+  apt-get update
+  apt-get install -y ripgrep
+EOF
+docker2appimage -x rg ripgrep
+</pre>
+<p>Most Docker images are server side software (e.g. nginx), <span class="caps">OS</span> containers (e.g. Alpine) and programming frameworks. Naturally <tt class="docutils literal">docker2appimage</tt> will fit well to create a <span class="caps">CLI</span>-only AppImage although it is possible to create <span class="caps">GUI</span> based AppImages as&nbsp;well.</p>
+</div>
+<div class="section" id="shortcomings-and-next-steps">
+<h2>Shortcomings and next&nbsp;steps</h2>
+<p>There are some limitations of course. Many Docker images&#8217; default commands are shells like <tt class="docutils literal">bash</tt>, <tt class="docutils literal">sh</tt>, … one might even include Python as a type of shell. AppImage works by using environment variables and Fuse to create a pseudo virtual environment; this virtual environment is then used to launch commands. As a result, handling shell commands is tricky and right now is not&nbsp;supported.</p>
+<p>The project is still under development to support many applications and Linux distributions. If you have some time and are curious do not hesitate to test the tool and report any bugs you&nbsp;see.</p>
+</div>
+
+  </div>
+  <div class="tag-cloud">
+    <p>
+    </p>
+  </div>
+
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>
+  &copy; 2026  - This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/deed.en_US" target="_blank">Creative Commons Attribution-ShareAlike</a>
+</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a> using <a href="http://bit.ly/flex-pelican" target="_blank">Flex</a> theme
+</p><p>
+  <a rel="license"
+     href="http://creativecommons.org/licenses/by-sa/4.0/"
+     target="_blank">
+    <img alt="Creative Commons License"
+         title="Creative Commons License"
+         style="border-width:0"
+           src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png"
+         width="80"
+         height="15"/>
+  </a>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Michal Parusinski ",
+  "url" : "https://michal.parusinski.me",
+  "image": "http://127.0.1:8000/images/profile.jpg",
+  "description": "Personal Blog"
+}
+</script>
+</body>
+</html>

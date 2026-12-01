@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Michal Parusinski - Linux</title><link href="https://michal.parusinski.me/" rel="alternate"/><link href="https://michal.parusinski.me/feeds/linux.atom.xml" rel="self"/><id>https://michal.parusinski.me/</id><updated>2026-11-10T15:33:00+01:00</updated><subtitle>
+Software engineer 💻️ by daylight ☀️
+Graphical artist 🎨 by moonlight 🌙
+</subtitle><entry><title>Switching systemd-boot to GRUB on Archlinux</title><link href="https://michal.parusinski.me/swap-systemd-boot-with-grub.html" rel="alternate"/><published>2025-08-14T12:00:00+02:00</published><updated>2026-11-10T15:33:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2025-08-14:/swap-systemd-boot-with-grub.html</id><summary type="html">&lt;p&gt;Switching systemd-boot to &lt;span class="caps"&gt;GRUB&lt;/span&gt; on Archlinux so I can use tools snapper to create snapshots before updating&amp;nbsp;archlinux&lt;/p&gt;</summary><content type="html">&lt;p&gt;I intend to use &lt;span class="caps"&gt;BTRFS&lt;/span&gt; snapshots, snapper and pac-snap to be able to roll back Arch Linux if an update goes wrong. However, currently it uses systemd-boot and the tools I intend to use require &lt;span class="caps"&gt;GRUB&lt;/span&gt;.&lt;/p&gt;
+&lt;h1 id="requirements"&gt;Requirements&lt;a class="headerlink" href="#requirements" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;This tutorial is only meant for &lt;span class="caps"&gt;UEFI&lt;/span&gt; systems. It requires an &lt;span class="caps"&gt;EFI&lt;/span&gt; partition mounted&amp;nbsp;under &lt;code&gt;/boot&lt;/code&gt; with enough disk space (in my case 512 &lt;span class="caps"&gt;MB&lt;/span&gt; should be&amp;nbsp;enough).&lt;/p&gt;
+&lt;p&gt;Install &lt;code&gt;efibootmgr&lt;/code&gt; to validate&amp;nbsp;changes&lt;/p&gt;
+&lt;h1 id="swapping-to-grub-with-btrfs-support"&gt;Swapping to &lt;span class="caps"&gt;GRUB&lt;/span&gt; with &lt;span class="caps"&gt;BTRFS&lt;/span&gt; support&lt;a class="headerlink" href="#swapping-to-grub-with-btrfs-support" title="Permanent link"&gt;&amp;para;&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;Install &lt;code&gt;grub&lt;/code&gt; and&amp;nbsp;run&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;grub&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;install&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;target&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;x86_64&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;efi&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;efi&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;directory&lt;/span&gt;&lt;span class="o"&gt;=/&lt;/span&gt;&lt;span class="n"&gt;boot&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;bootloader&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;GRUB&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Edit the&amp;nbsp;file &lt;code&gt;/etc/default/grub&lt;/code&gt; and copy over the relevant fields from the systemd boot loader usually found&amp;nbsp;under &lt;code&gt;/boot/loader/entries/arch.conf&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;For instance if your systemd-boot config looks like&amp;nbsp;this&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;title   Arch Linux
+linux   /vmlinuz-linux
+initrd  /intel-ucode.img
+initrd  /initramfs-linux.img
+options cryptdevice=UUID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:crypt root=/dev/mapper/crypt rootflags=subvol=arch_root splash rw
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;You need to copy&amp;nbsp;the &lt;code&gt;options&lt;/code&gt; field&amp;nbsp;to &lt;code&gt;GRUB_CMDLINE_LINUX&lt;/code&gt; but do not&amp;nbsp;copy &lt;code&gt;root&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Then generate the &lt;span class="caps"&gt;GRUB&lt;/span&gt;&amp;nbsp;configuration &lt;code&gt;grub-mkconfig -o /boot/grub/grub.cfg&lt;/code&gt; and check the content of the&amp;nbsp;file.&lt;/p&gt;</content><category term="Linux"/><category term="archlinux"/><category term="Linux"/><category term="technology"/></entry><entry><title>Popularity of Linux universal packaging formats</title><link href="https://michal.parusinski.me/snaps-flatpaks-appimages-which-one-is-ahead.html" rel="alternate"/><published>2019-01-13T13:28:00+01:00</published><updated>2026-11-07T19:14:00+01:00</updated><author><name>Michal Parusinski</name></author><id>tag:michal.parusinski.me,2019-01-13:/snaps-flatpaks-appimages-which-one-is-ahead.html</id><summary type="html">&lt;p&gt;Counting the number of applications distributed as Snaps, Flatpaks or AppImages as a measure of the popularity of Linux universal packaging formats, let’s see how much existing Linux software has moved to Snap, Flatpak or AppImage. It should give us an idea of how successful these new packaging formats …&lt;/p&gt;</summary><content type="html">&lt;p&gt;Counting the number of applications distributed as Snaps, Flatpaks or AppImages as a measure of the popularity of Linux universal packaging formats, let’s see how much existing Linux software has moved to Snap, Flatpak or AppImage. It should give us an idea of how successful these new packaging formats are with old open source&amp;nbsp;projects.&lt;/p&gt;
+&lt;div class="figure"&gt;
+&lt;img alt="Snap logo" src="https://michal.parusinski.me/images/snaps-format-logo-snap.png" /&gt;
+&lt;p class="caption"&gt;&lt;a class="reference external" href="https://snapcraft.io/"&gt;Snap&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="figure"&gt;
+&lt;img alt="Flatpak logo" src="https://michal.parusinski.me/images/snaps-format-logo-flatpak.png" /&gt;
+&lt;p class="caption"&gt;&lt;a class="reference external" href="https://blog.jimmac.eu/posts/flatpak-refresh/"&gt;Flatpak&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="figure"&gt;
+&lt;img alt="AppImage logo" src="https://michal.parusinski.me/images/snaps-format-logo-appimage.png" /&gt;
+&lt;p class="caption"&gt;&lt;a class="reference external" href="https://appimage.org/"&gt;AppImage&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Disclaimer&lt;/strong&gt;: Now I must be honest: answering this question is difficult and easily subjective. I tried being impartial and accurate but you should take everything I state with a grain of salt. Try researching on your&amp;nbsp;own.&lt;/p&gt;
+&lt;div class="section" id="counting-package-format-adoption"&gt;
+&lt;h2&gt;Counting package format&amp;nbsp;adoption&lt;/h2&gt;
+&lt;p&gt;Because counting on my own whether each piece of software on Linux is available as a Snap, as a Flatpak or as an AppImage is time-consuming, I decided to take a subset of popular Linux applications. To avoid putting personal bias in the list, I chose the set of software listed on &lt;a class="reference external" href="https://www.fossmint.com/most-used-linux-applications/"&gt;FossMint&lt;/a&gt;. Because &lt;em&gt;Google Drive and Evernote&lt;/em&gt; are not officially packaged for Linux, I have excluded them. This should give us a rough idea of the percentage of applications adopting universal packaging, and thus help evaluate the popularity of Linux universal packaging&amp;nbsp;formats.&lt;/p&gt;
+&lt;p&gt;Using this list, I searched for the&amp;nbsp;following:&lt;/p&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;Are the projects officially adopting AppImage, Flatpak or Snaps as a means of distribution? In each case, I checked the project’s official&amp;nbsp;website.&lt;/li&gt;
+&lt;li&gt;Are AppImages, Flatpaks or Snaps available for the software in question, regardless of whether the project officially supports any of the&amp;nbsp;formats.&lt;/li&gt;
+&lt;li&gt;Are AppImages, Flatpak or Snaps shipping the latest&amp;nbsp;version?&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="section" id="what-do-the-numbers-say"&gt;
+&lt;h3&gt;What do the numbers&amp;nbsp;say&lt;/h3&gt;
+&lt;p&gt;About &lt;strong&gt;14% of projects officially distribute their software as AppImage, Flatpak or Snaps. Meaning that adoption is slow (the youngest of the three formats is 4 years old). Of the 14% (~10&lt;/strong&gt; applications) which moved to universal packaging, &lt;strong&gt;40% (~4) have adopted Flatpak, 40% (~4)&lt;/strong&gt; have adopted AppImage and &lt;strong&gt;20% (~2&lt;/strong&gt;) have adopted Snaps. However, because the sample of applications officially distributed as AppImages, Flatpaks and Snaps is so small, one should not conclude yet that Flatpak or AppImage is being more&amp;nbsp;successful.&lt;/p&gt;
+&lt;p&gt;Concerning whether software is being made available as Snaps, Flatpaks or AppImages, AppImage appears to be last with about &lt;strong&gt;37%. Snaps and Flatpak are ahead with respectively about 46%&lt;/strong&gt; and &lt;strong&gt;47%&lt;/strong&gt; adoption rates respectively. AppImage project’s insistence on &lt;a class="reference external" href="https://docs.appimage.org/packaging-guide/upstream.html"&gt;upstream packaging&lt;/a&gt; explains this discrepancy. Overall, this means Snaps and Flatpaks are being more successful, but only because volunteers (not officially associated with open source software projects) package popular Linux software as Snaps and&amp;nbsp;Flatpaks.&lt;/p&gt;
+&lt;p&gt;Concerning whether we have the latest version packaged in each format, we see a big lead for Snaps. About &lt;strong&gt;60% of the Snaps provided ship the latest version, 53%&lt;/strong&gt; of the Flatpaks provided ship the latest version and only &lt;strong&gt;37.5%&lt;/strong&gt; of AppImages ship the latest version. Because &lt;em&gt;probonopd&lt;/em&gt;, one of the main developers behind AppImage, created most AppImage bundles and has not been updating them for more than a year, the number of up-to-date AppImage bundles is fairly low. The numbers are healthier for Snaps and Flatpaks but it is still far from 100 percent. Many volunteers who originally packaged software as Snaps, Flatpaks or AppImages have stopped updating them, meaning a lot of the software is out of&amp;nbsp;date.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="section" id="so-which-one-is-ahead"&gt;
+&lt;h3&gt;So which one is ahead&amp;nbsp;?&lt;/h3&gt;
+&lt;p&gt;Based on this list I don’t think one can claim Snaps is way ahead; if anything, it appears to be strongly in competition with Flatpak. One should not conclude AppImage is losing steam either, AppImage is doing well, with &lt;strong&gt;634&lt;/strong&gt; applications distributed as AppImage according to AppImageHub and many developers choosing AppImage as the official format for Linux. A lot of software is distributed today as Snaps, as Flatpaks and as AppImages by enthusiasts, because projects are not officially adopting either format. This means we will still need to rely on maintainers to distribute and maintain software as Snaps, Flatpak or&amp;nbsp;AppImages.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="section" id="whats-holding-back-any-of-snaps-flatpak-or-appimage"&gt;
+&lt;h2&gt;What’s holding back any of Snaps, Flatpak or&amp;nbsp;AppImage?&lt;/h2&gt;
+&lt;p&gt;What stops developers from using Snaps, Flatpaks or AppImages? I searched various forums and GitHub for answers. Here are some of the main&amp;nbsp;reasons:&lt;/p&gt;
+&lt;ul class="simple"&gt;
+&lt;li&gt;&lt;strong&gt;Lack of time, resources or motivation:&lt;/strong&gt; This is one of the main reasons preventing adoption of a package format. See for instance the following links: &lt;a class="reference external" href="https://github.com/albertlauncher/albert/issues/407"&gt;1&lt;/a&gt; , &lt;a class="reference external" href="https://sourceforge.net/p/freecol/improvement-requests/218/"&gt;2&lt;/a&gt; , &lt;a class="reference external" href="https://github.com/freeorion/freeorion/issues/1236"&gt;3&lt;/a&gt; , &lt;a class="reference external" href="https://github.com/f4exb/sdrangel/issues/113"&gt;4&lt;/a&gt; . Hobbyists, who have limited time to work on their projects, are reluctant to learn or build for a new packaging&amp;nbsp;format.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Not even packaged:&lt;/strong&gt; Many software projects are not even doing the packaging on Linux themselves. They assume maintainers will package for&amp;nbsp;them.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Software no longer developed&lt;/strong&gt; : Lots of software are no longer maintained. For instance, &lt;em&gt;Frozen Bubble&lt;/em&gt; was last updated in 2010 whilst &lt;em&gt;Banshee&lt;/em&gt; was last updated in 2014. It is hard to expect projects with no developers to magically create a Snap, Flatpak or&amp;nbsp;AppImage.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lack of agreement over which format to use&lt;/strong&gt; : This is not frequent but fairly telling. How come there are &lt;strong&gt;3&lt;/strong&gt; competing universal packaging formats? &lt;em&gt;RStudio&lt;/em&gt; &lt;a class="reference external" href="https://github.com/rstudio/rstudio/issues/3079"&gt;could not agree&lt;/a&gt; over which format to&amp;nbsp;use.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Lots of people in the Linux community criticise Snaps, Flatpak and AppImage on technical grounds and disagree with the philosophy of universal packaging, but ironically this didn’t show up much as a reason not to support Snaps, Flatpak or AppImage. I think the people complaining about universal packaging are usually not software developers; the criticism comes more from system administrators, Linux distribution developers/maintainers and users who choose Linux for its&amp;nbsp;security.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="section" id="conclusion"&gt;
+&lt;h2&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;Overall, traditional Linux software appears reluctant to adopt Snap/Flatpak/AppImage. So, in terms of the popularity of Linux universal packaging formats, I’d say it is still fair&amp;nbsp;game.&lt;/p&gt;
+&lt;/div&gt;
+</content><category term="Linux"/></entry></feed>
