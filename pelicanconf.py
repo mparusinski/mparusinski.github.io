@@ -19,7 +19,7 @@ SITEDESCRIPTION = "Personal Blog"
 SITEURL = (
     "https://michal.parusinski.me"
     if os.environ.get("ENV", "DEV") == "PRD"
-    else "http://127.0.1:8000"
+    else "http://127.0.0.1:8000"
 )
 SITELOGO = SITEURL + "/images/profile.jpg"
 FAVICON = SITEURL + "/images/favicon.ico"
