@@ -31,17 +31,11 @@ nix run
 
 # Build and publish
 
-Build the static site into `./result` (uses `publishconf.py`):
+Build the static site into `./result` (uses `publishconf.py`) and
+publish to GitHub Pages via `ghp-import`
 
 ```bash
-nix build
-```
-
-Publish to GitHub Pages by pushing the build to the `gh-pages` branch
-of this repository with `ghp-import` (included in the Nix shell):
-
-```bash
-ghp-import result -p -f -c michal.parusinski.me -m "publish: update site"
+nix develop --command tools/publish.sh
 ```
 
 This commits `./result` to the `gh-pages` branch and force-pushes it to
